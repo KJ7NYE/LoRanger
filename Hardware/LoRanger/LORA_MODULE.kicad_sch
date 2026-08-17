@@ -3223,12 +3223,6 @@
 		(uuid "a543e39d-a8ae-4089-98f1-a14dfb974547")
 	)
 	(junction
-		(at 101.6 157.48)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c4ee37d6-cdc1-4132-ba7a-b412098970a2")
-	)
-	(junction
 		(at 297.18 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3276,33 +3270,13 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 157.48) (xy 101.6 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "04f83bde-b0ea-4b1d-9add-02514816d0c6")
-	)
-	(wire
-		(pts
-			(xy 165.1 161.29) (xy 165.1 179.07)
+			(xy 165.1 144.78) (xy 165.1 179.07)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "0f3b30cd-0039-498c-8f66-7071a6c30c63")
-	)
-	(wire
-		(pts
-			(xy 146.05 53.34) (xy 146.05 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "106bb124-fff2-4a08-bd20-066900b15c42")
 	)
 	(wire
 		(pts
@@ -3436,16 +3410,6 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 41.91) (xy 146.05 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3edde8f5-b596-430c-9cee-59a0ce6e9245")
-	)
-	(wire
-		(pts
 			(xy 104.14 46.99) (xy 106.68 46.99)
 		)
 		(stroke
@@ -3476,7 +3440,7 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 157.48) (xy 101.6 157.48)
+			(xy 88.9 157.48) (xy 121.92 157.48)
 		)
 		(stroke
 			(width 0)
@@ -3626,16 +3590,6 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 41.91) (xy 146.05 41.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "897dc042-e018-43a1-96a5-7bd0e5e8c945")
-	)
-	(wire
-		(pts
 			(xy 123.19 44.45) (xy 123.19 46.99)
 		)
 		(stroke
@@ -3683,16 +3637,6 @@
 			(type default)
 		)
 		(uuid "9a875910-775a-45f5-88b2-da2b704ad884")
-	)
-	(wire
-		(pts
-			(xy 101.6 168.91) (xy 101.6 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f7cb49c-53ab-4f1a-b114-67e8c485e472")
 	)
 	(wire
 		(pts
@@ -3954,16 +3898,6 @@
 		)
 		(uuid "fbfb45f7-611e-47b3-9175-6106aeae8da7")
 	)
-	(wire
-		(pts
-			(xy 101.6 157.48) (xy 121.92 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd800b1b-7813-4428-893f-1378761d1a05")
-	)
 	(global_label "GPS_{RX}"
 		(shape input)
 		(at 173.99 184.15 180)
@@ -4025,6 +3959,30 @@
 		(uuid "4ed9b9f6-4026-48ca-a325-7da85dd7c198")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 165.4628 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "V_{SYS}"
+		(shape input)
+		(at 39.37 44.45 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "61f0e581-4761-4daa-b6fc-03f417bab1fc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 32.4393 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4228,30 +4186,6 @@
 			)
 		)
 	)
-	(global_label "V_{LOAD}"
-		(shape input)
-		(at 39.37 44.45 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "fe4c06fa-e142-4aca-b541-7308fa2be673")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 31.4716 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(symbol
 		(lib_id "power:GND")
 		(at 270.51 147.32 180)
@@ -4264,7 +4198,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "045c2a03-657f-4e53-acac-e4eb448be440")
-		(property "Reference" "#PWR077"
+		(property "Reference" "#PWR091"
 			(at 270.51 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -4324,83 +4258,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR077")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SparkFun-PowerSymbol:3.3V")
-		(at 152.4 144.78 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "06e1ef32-228d-423e-8259-44ae49732e7f")
-		(property "Reference" "#PWR071"
-			(at 152.4 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3.3V"
-			(at 152.4 141.224 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 152.4 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 152.4 144.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b172e5bd-c087-4d38-82e4-4a350f752902")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR071")
+					(reference "#PWR091")
 					(unit 1)
 				)
 			)
@@ -4419,7 +4277,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1d6114f0-71a7-41f4-8274-51dc5800c282")
-		(property "Reference" "R15"
+		(property "Reference" "R20"
 			(at 149.86 162.56 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4441,7 +4299,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "SparkFun-Resistor:R_0603_1608Metric"
+		(property "Footprint" "SparkFun-Resistor:R_0402_1005Metric"
 			(at 148.082 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -4484,6 +4342,39 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AVAILABILITY" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Current" ""
 			(at 152.4 163.83 90)
 			(hide yes)
@@ -4495,7 +4386,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
+		(property "Current Rating" ""
 			(at 152.4 163.83 90)
 			(hide yes)
 			(show_name no)
@@ -4506,7 +4397,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "DC Resistance" ""
 			(at 152.4 163.83 90)
 			(hide yes)
 			(show_name no)
@@ -4517,7 +4408,7 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
+		(property "DetVal" ""
 			(at 152.4 163.83 90)
 			(hide yes)
 			(show_name no)
@@ -4528,7 +4419,7 @@
 				)
 			)
 		)
-		(property "Field4" ""
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
 			(at 152.4 163.83 90)
 			(hide yes)
 			(show_name no)
@@ -4539,7 +4430,7 @@
 				)
 			)
 		)
-		(property "Field5" ""
+		(property "Drain Source Voltage (Vdss)" ""
 			(at 152.4 163.83 90)
 			(hide yes)
 			(show_name no)
@@ -4550,7 +4441,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
 			(at 152.4 163.83 90)
 			(hide yes)
 			(show_name no)
@@ -4561,7 +4452,84 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "0603WAF1001T5E"
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
 			(at 152.4 163.83 90)
 			(hide yes)
 			(show_name no)
@@ -4573,6 +4541,17 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 152.4 163.83 90)
 			(hide yes)
 			(show_name no)
@@ -4617,6 +4596,116 @@
 			)
 		)
 		(property "Output Voltage" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PACKAGE" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
 			(at 152.4 163.83 90)
 			(hide yes)
 			(show_name no)
@@ -4636,297 +4725,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "R15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SparkFun-Capacitor:2.2uF_0402_10V_10%")
-		(at 297.18 55.88 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "20f2655f-8832-406c-bbad-6fcb7724b6d1")
-		(property "Reference" "C23"
-			(at 293.37 52.07 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10uf"
-			(at 293.37 54.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
-			(at 297.18 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 295.91 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 297.18 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PROD_ID" "CAP-14232"
-			(at 298.45 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage" "25V"
-			(at 293.37 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Tolerance" "20%"
-			(at 293.37 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "LCSC" "C96446"
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" ""
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current" ""
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field4" ""
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field5" ""
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "CL10A106MA8NRNC"
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Minimum Cathode Current For Regulation" ""
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Operating Temperature" ""
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Current" ""
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Type" ""
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Voltage" ""
-			(at 297.18 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e9176f65-a3d3-4f36-9113-ad221dc447cc")
-		)
-		(pin "2"
-			(uuid "84fdb70b-9faa-4576-9323-3eb2e3ebb229")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C23")
+					(reference "R20")
 					(unit 1)
 				)
 			)
@@ -4943,7 +4742,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "23c5fd9a-7707-42fd-8645-90671ee3c055")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR078"
 			(at 69.85 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5002,7 +4801,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR062")
+					(reference "#PWR078")
 					(unit 1)
 				)
 			)
@@ -5020,7 +4819,7 @@
 		(in_pos_files yes)
 		(dnp yes)
 		(uuid "2d60e5b7-5725-433e-8aa1-4d0be357b9d0")
-		(property "Reference" "C21"
+		(property "Reference" "C28"
 			(at 248.92 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5109,7 +4908,29 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer_Name" ""
+		(property "Manufacturer" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AVAILABILITY" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
 			(at 252.73 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5131,7 +4952,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
+		(property "Current Rating" ""
 			(at 252.73 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5142,7 +4963,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "DC Resistance" ""
 			(at 252.73 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5153,7 +4974,7 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
+		(property "DetVal" ""
 			(at 252.73 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5164,7 +4985,7 @@
 				)
 			)
 		)
-		(property "Field4" ""
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
 			(at 252.73 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5175,7 +4996,7 @@
 				)
 			)
 		)
-		(property "Field5" ""
+		(property "Drain Source Voltage (Vdss)" ""
 			(at 252.73 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5186,7 +5007,95 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
 			(at 252.73 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5198,6 +5107,17 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 252.73 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5252,34 +5172,8 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "037b7400-33f3-4209-bc6c-9b8dbdd0a714")
-		)
-		(pin "2"
-			(uuid "e79af69f-320f-4939-bba3-98e385be9679")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C21")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SparkFun-PowerSymbol:3.3V")
-		(at 88.9 152.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4427d132-9c67-47d6-b72c-8a0884d1dc02")
-		(property "Reference" "#PWR063"
-			(at 88.9 156.21 0)
+		(property "PACKAGE" ""
+			(at 252.73 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5289,8 +5183,144 @@
 				)
 			)
 		)
-		(property "Value" "3.3V"
-			(at 88.9 148.844 0)
+		(property "PRICE" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "037b7400-33f3-4209-bc6c-9b8dbdd0a714")
+		)
+		(pin "2"
+			(uuid "e79af69f-320f-4939-bba3-98e385be9679")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
+					(reference "C28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:3.3V")
+		(at 152.4 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "39311a8e-ea34-41dd-9b1a-4752af6df794")
+		(property "Reference" "#PWR085"
+			(at 152.4 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3V_{GPS}"
+			(at 152.4 141.224 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5300,7 +5330,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 88.9 152.4 0)
+			(at 152.4 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5311,7 +5341,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 152.4 0)
+			(at 152.4 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5322,7 +5352,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 88.9 152.4 0)
+			(at 152.4 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5332,12 +5362,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c3d62ef1-535d-4a4d-8854-302d4d43f09e")
+			(uuid "3b3c10ad-520f-49ba-b8a4-9d2a72a10030")
 		)
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR063")
+					(reference "#PWR085")
 					(unit 1)
 				)
 			)
@@ -5355,7 +5385,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "44621764-4afc-4e70-8e61-d0e35138ba73")
-		(property "Reference" "C14"
+		(property "Reference" "C23"
 			(at 45.72 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5453,7 +5483,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
+		(property "Manufacturer" ""
 			(at 49.53 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -5464,7 +5494,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" ""
+		(property "AVAILABILITY" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
 			(at 49.53 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -5486,7 +5527,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
+		(property "Current Rating" ""
 			(at 49.53 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -5497,7 +5538,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "DC Resistance" ""
 			(at 49.53 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -5508,7 +5549,7 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
+		(property "DetVal" ""
 			(at 49.53 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -5519,7 +5560,7 @@
 				)
 			)
 		)
-		(property "Field4" ""
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
 			(at 49.53 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -5530,7 +5571,7 @@
 				)
 			)
 		)
-		(property "Field5" ""
+		(property "Drain Source Voltage (Vdss)" ""
 			(at 49.53 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -5541,7 +5582,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
 			(at 49.53 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -5552,7 +5593,84 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "CL10A106MA8NRNC"
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
 			(at 49.53 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -5564,6 +5682,17 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 49.53 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -5618,6 +5747,116 @@
 				)
 			)
 		)
+		(property "PACKAGE" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "710fb0ba-1571-45d1-8692-9fa6d74a9e4e")
 		)
@@ -5627,7 +5866,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C14")
+					(reference "C23")
 					(unit 1)
 				)
 			)
@@ -5644,7 +5883,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4a15472a-1b74-4df0-bd71-d1a72923ae7b")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR081"
 			(at 121.92 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -5703,83 +5942,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR066")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SparkFun-PowerSymbol:3.3V")
-		(at 212.09 148.59 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4cc45b89-1fe7-48c6-b244-7265525bdb2e")
-		(property "Reference" "#PWR074"
-			(at 212.09 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3.3V"
-			(at 212.09 145.034 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 212.09 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 212.09 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 212.09 148.59 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c5399f65-8e95-4548-8efa-c8068b976b84")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR074")
+					(reference "#PWR081")
 					(unit 1)
 				)
 			)
@@ -5796,7 +5959,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4cf28f00-5482-4c6f-8568-8b7179ff5838")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR076"
 			(at 49.53 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5855,7 +6018,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR060")
+					(reference "#PWR076")
 					(unit 1)
 				)
 			)
@@ -5925,6 +6088,28 @@
 				)
 			)
 		)
+		(property "AVAILABILITY" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Current" ""
 			(at 152.4 154.94 0)
 			(hide yes)
@@ -5936,7 +6121,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
+		(property "Current Rating" ""
 			(at 152.4 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -5947,7 +6132,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "DC Resistance" ""
 			(at 152.4 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -5958,7 +6143,7 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
+		(property "DetVal" ""
 			(at 152.4 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -5969,7 +6154,7 @@
 				)
 			)
 		)
-		(property "Field4" ""
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
 			(at 152.4 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -5980,7 +6165,106 @@
 				)
 			)
 		)
-		(property "Field5" ""
+		(property "Drain Source Voltage (Vdss)" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
 			(at 152.4 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -5992,6 +6276,17 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 152.4 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -6036,6 +6331,116 @@
 			)
 		)
 		(property "Output Voltage" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PACKAGE" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
 			(at 152.4 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -6117,7 +6522,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "GSM & GPRS & GPS Modules 9.7X10.1mm RoHS"
+		(property "Description" ""
 			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -6140,8 +6545,8 @@
 				(justify left top)
 			)
 		)
-		(property "Manufacturer_Name" "ZHONGKEWEI"
-			(at 190.5 661.29 0)
+		(property "LCSC" "C90770"
+			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6149,11 +6554,10 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left top)
 			)
 		)
-		(property "Manufacturer_Part_Number" ""
-			(at 190.5 761.29 0)
+		(property "Manufacturer" ""
+			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6161,11 +6565,10 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left top)
 			)
 		)
-		(property "Mouser Part Number" ""
-			(at 190.5 861.29 0)
+		(property "AVAILABILITY" ""
+			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6173,11 +6576,10 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left top)
 			)
 		)
-		(property "Mouser Price/Stock" ""
-			(at 190.5 961.29 0)
+		(property "Continuous Drain Current (Id)" ""
+			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6185,31 +6587,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left top)
-			)
-		)
-		(property "Arrow Part Number" ""
-			(at 190.5 1061.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Arrow Price/Stock" ""
-			(at 190.5 1161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
 			)
 		)
 		(property "Current" ""
@@ -6223,7 +6600,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
+		(property "Current Rating" ""
 			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -6234,7 +6611,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "DC Resistance" ""
 			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -6245,7 +6622,7 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
+		(property "DetVal" ""
 			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -6256,7 +6633,7 @@
 				)
 			)
 		)
-		(property "Field4" ""
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
 			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -6267,7 +6644,7 @@
 				)
 			)
 		)
-		(property "Field5" ""
+		(property "Drain Source Voltage (Vdss)" ""
 			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -6278,7 +6655,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C90770"
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
 			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -6289,7 +6666,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" " ZHONGKEWEI"
+		(property "Input Capacitance (Ciss@Vds)" ""
 			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -6300,7 +6677,73 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "ATGM336H-5N31"
+		(property "JLCPCB" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
 			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -6312,6 +6755,17 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -6356,6 +6810,116 @@
 			)
 		)
 		(property "Output Voltage" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PACKAGE" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
 			(at 224.79 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -6430,239 +6994,6 @@
 		)
 	)
 	(symbol
-		(lib_id "SparkFun-Resistor:4.7k_0402")
-		(at 261.62 168.91 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5e595732-c7b4-4cb6-bec3-06dd866055e1")
-		(property "Reference" "R16"
-			(at 261.62 162.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0"
-			(at 261.62 165.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "SparkFun-Resistor:R_0603_1608Metric"
-			(at 261.62 164.592 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
-			(at 261.62 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 261.62 168.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PROD_ID" "RES-15343"
-			(at 261.62 162.306 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current" ""
-			(at 261.62 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 261.62 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 261.62 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 261.62 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field4" ""
-			(at 261.62 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field5" ""
-			(at 261.62 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C21189"
-			(at 261.62 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "0603WAF0000T5E "
-			(at 261.62 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Minimum Cathode Current For Regulation" ""
-			(at 261.62 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Operating Temperature" ""
-			(at 261.62 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Current" ""
-			(at 261.62 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Type" ""
-			(at 261.62 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Voltage" ""
-			(at 261.62 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "eed4f7dd-a8af-42d5-84ac-76806fc9da9e")
-		)
-		(pin "2"
-			(uuid "9cd70ddd-29e1-4c26-b3ca-04fbddb14055")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "R16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "SparkFun-Capacitor:2.2uF_0402_10V_10%")
 		(at 322.58 55.88 0)
 		(mirror y)
@@ -6673,8 +7004,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5fa77b8e-3fcd-4481-8ccb-d803153425b3")
-		(property "Reference" "C25"
+		(uuid "5afa3703-27f5-42dc-8427-dcc7f7ca2c7e")
+		(property "Reference" "C32"
 			(at 318.77 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6696,7 +7027,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
+		(property "Footprint" "SparkFun-Capacitor:C_0805_2012Metric"
 			(at 322.58 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -6750,7 +7081,7 @@
 				(justify left)
 			)
 		)
-		(property "Tolerance" "20%"
+		(property "Tolerance" "10%"
 			(at 318.77 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6761,7 +7092,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C96446"
+		(property "LCSC" "C15850"
 			(at 322.58 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6772,7 +7103,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
+		(property "Manufacturer" ""
 			(at 322.58 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6783,7 +7114,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" ""
+		(property "AVAILABILITY" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
 			(at 322.58 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6805,7 +7147,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
+		(property "Current Rating" ""
 			(at 322.58 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6816,7 +7158,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "DC Resistance" ""
 			(at 322.58 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6827,7 +7169,7 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
+		(property "DetVal" ""
 			(at 322.58 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6838,7 +7180,7 @@
 				)
 			)
 		)
-		(property "Field4" ""
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
 			(at 322.58 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6849,7 +7191,7 @@
 				)
 			)
 		)
-		(property "Field5" ""
+		(property "Drain Source Voltage (Vdss)" ""
 			(at 322.58 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6860,7 +7202,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
 			(at 322.58 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6871,7 +7213,84 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "CL10A106MA8NRNC"
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
 			(at 322.58 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6883,6 +7302,17 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 322.58 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6937,16 +7367,590 @@
 				)
 			)
 		)
+		(property "PACKAGE" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "4e0481aa-546c-44f0-ade8-54a7dd227d01")
+			(uuid "3c0fc04f-efea-4f67-be6d-ac6fd54ebaa2")
 		)
 		(pin "2"
-			(uuid "1ddf9947-b5b4-4312-829d-b384100fb556")
+			(uuid "b8b3c6a8-bfcd-480a-abfb-bc72a3b47684")
 		)
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C25")
+					(reference "C32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-Resistor:4.7k_0402")
+		(at 261.62 168.91 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5e595732-c7b4-4cb6-bec3-06dd866055e1")
+		(property "Reference" "R21"
+			(at 261.62 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 261.62 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SparkFun-Resistor:R_0402_1005Metric"
+			(at 261.62 164.592 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+			(at 261.62 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 261.62 168.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-15343"
+			(at 261.62 162.306 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AVAILABILITY" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current Rating" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DC Resistance" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DetVal" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Drain Source Voltage (Vdss)" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Minimum Cathode Current For Regulation" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Operating Temperature" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Output Current" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Output Type" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Output Voltage" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PACKAGE" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eed4f7dd-a8af-42d5-84ac-76806fc9da9e")
+		)
+		(pin "2"
+			(uuid "9cd70ddd-29e1-4c26-b3ca-04fbddb14055")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
+					(reference "R21")
 					(unit 1)
 				)
 			)
@@ -6964,7 +7968,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "63bfe50e-d583-494f-8f56-c05f40aff3eb")
-		(property "Reference" "#PWR075"
+		(property "Reference" "#PWR089"
 			(at 252.73 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -7024,83 +8028,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR075")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SparkFun-PowerSymbol:GND")
-		(at 146.05 57.15 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "652d048e-83df-482e-888a-74d3bda519cb")
-		(property "Reference" "#PWR070"
-			(at 146.05 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 146.05 60.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 146.05 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 146.05 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 146.05 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "21c642fe-11e9-47aa-931b-1e139cdfa7d8")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR070")
+					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -7117,7 +8045,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6b372e94-0b65-48f6-a4ed-856952c7d66f")
-		(property "Reference" "R14"
+		(property "Reference" "R19"
 			(at 110.49 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7180,8 +8108,41 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 110.49 46.99 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AVAILABILITY" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Current" ""
-			(at 110.49 46.99 90)
+			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7191,8 +8152,8 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
-			(at 110.49 46.99 90)
+		(property "Current Rating" ""
+			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7202,8 +8163,8 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
-			(at 110.49 46.99 90)
+		(property "DC Resistance" ""
+			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7213,8 +8174,8 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
-			(at 110.49 46.99 90)
+		(property "DetVal" ""
+			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7224,8 +8185,8 @@
 				)
 			)
 		)
-		(property "Field4" ""
-			(at 110.49 46.99 90)
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
+			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7235,8 +8196,8 @@
 				)
 			)
 		)
-		(property "Field5" ""
-			(at 110.49 46.99 90)
+		(property "Drain Source Voltage (Vdss)" ""
+			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7246,8 +8207,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C23018"
-			(at 110.49 46.99 90)
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
+			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7257,8 +8218,85 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "0603WAF3901T5E"
-			(at 110.49 46.99 90)
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7269,7 +8307,18 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
-			(at 110.49 46.99 90)
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
+			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7280,7 +8329,7 @@
 			)
 		)
 		(property "Operating Temperature" ""
-			(at 110.49 46.99 90)
+			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7291,7 +8340,7 @@
 			)
 		)
 		(property "Output Current" ""
-			(at 110.49 46.99 90)
+			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7302,7 +8351,7 @@
 			)
 		)
 		(property "Output Type" ""
-			(at 110.49 46.99 90)
+			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7313,7 +8362,117 @@
 			)
 		)
 		(property "Output Voltage" ""
-			(at 110.49 46.99 90)
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PACKAGE" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7332,7 +8491,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "R14")
+					(reference "R19")
 					(unit 1)
 				)
 			)
@@ -7350,7 +8509,7 @@
 		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "740559b4-ebd5-447e-a063-1d5028bad2de")
-		(property "Reference" "U3"
+		(property "Reference" "U4"
 			(at 233.68 38.1 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7512,6 +8671,50 @@
 				(justify bottom)
 			)
 		)
+		(property "LCSC" "C411292"
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AVAILABILITY" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Current" ""
 			(at 233.68 58.42 0)
 			(hide yes)
@@ -7523,7 +8726,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
+		(property "Current Rating" ""
 			(at 233.68 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7534,7 +8737,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "DC Resistance" ""
 			(at 233.68 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7545,7 +8748,7 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
+		(property "DetVal" ""
 			(at 233.68 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7556,7 +8759,7 @@
 				)
 			)
 		)
-		(property "Field4" ""
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
 			(at 233.68 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7567,7 +8770,7 @@
 				)
 			)
 		)
-		(property "Field5" ""
+		(property "Drain Source Voltage (Vdss)" ""
 			(at 233.68 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7578,7 +8781,84 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "EBYTE"
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
 			(at 233.68 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7600,40 +8880,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C411292"
-			(at 233.68 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Chengdu Ebyte Elec Tech"
-			(at 233.68 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "E22-400M30S"
-			(at 233.68 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 233.68 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7678,6 +8936,116 @@
 			)
 		)
 		(property "Output Voltage" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PACKAGE" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
 			(at 233.68 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7757,7 +9125,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "U3")
+					(reference "U4")
 					(unit 1)
 				)
 			)
@@ -7775,7 +9143,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "74272ac3-b2c0-4b18-bc9e-6c87abfaa3df")
-		(property "Reference" "C18"
+		(property "Reference" "C26"
 			(at 118.11 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7873,7 +9241,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
+		(property "Manufacturer" ""
 			(at 121.92 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -7884,7 +9252,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" ""
+		(property "AVAILABILITY" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
 			(at 121.92 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -7906,7 +9285,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
+		(property "Current Rating" ""
 			(at 121.92 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -7917,7 +9296,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "DC Resistance" ""
 			(at 121.92 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -7928,7 +9307,7 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
+		(property "DetVal" ""
 			(at 121.92 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -7939,7 +9318,7 @@
 				)
 			)
 		)
-		(property "Field4" ""
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
 			(at 121.92 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -7950,7 +9329,7 @@
 				)
 			)
 		)
-		(property "Field5" ""
+		(property "Drain Source Voltage (Vdss)" ""
 			(at 121.92 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -7961,7 +9340,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
 			(at 121.92 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -7972,7 +9351,84 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "CL10A106MA8NRNC"
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
 			(at 121.92 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -7984,6 +9440,17 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 121.92 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -8038,6 +9505,116 @@
 				)
 			)
 		)
+		(property "PACKAGE" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5d851be4-1d5e-4826-91e4-d17dd532d732")
 		)
@@ -8047,7 +9624,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C18")
+					(reference "C26")
 					(unit 1)
 				)
 			)
@@ -8064,7 +9641,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7892f45b-adae-46ff-9ee7-1c0e912c10b9")
-		(property "Reference" "#PWR081"
+		(property "Reference" "#PWR095"
 			(at 322.58 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -8123,7 +9700,506 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR081")
+					(reference "#PWR095")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-Capacitor:2.2uF_0402_10V_10%")
+		(at 309.88 55.88 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "79de2b74-f7c5-4340-bd34-0ee39c0cbcc2")
+		(property "Reference" "C31"
+			(at 306.07 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uf"
+			(at 306.07 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "SparkFun-Capacitor:C_0805_2012Metric"
+			(at 309.88 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 308.61 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 309.88 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "CAP-14232"
+			(at 311.15 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 306.07 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 306.07 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AVAILABILITY" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current Rating" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DC Resistance" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DetVal" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Drain Source Voltage (Vdss)" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Minimum Cathode Current For Regulation" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Operating Temperature" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Output Current" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Output Type" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Output Voltage" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PACKAGE" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "88fe1816-0e28-4b7c-a450-da85fd4143b4")
+		)
+		(pin "2"
+			(uuid "57d51653-fbef-4994-a367-49630022864f")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
+					(reference "C31")
 					(unit 1)
 				)
 			)
@@ -8140,7 +10216,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "82e537fc-1c71-4941-9d04-a579818e6850")
-		(property "Reference" "#PWR078"
+		(property "Reference" "#PWR092"
 			(at 297.18 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -8199,7 +10275,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR078")
+					(reference "#PWR092")
 					(unit 1)
 				)
 			)
@@ -8216,7 +10292,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "85d2b469-c0dc-418b-8182-04ab680cea4c")
-		(property "Reference" "C19"
+		(property "Reference" "C27"
 			(at 137.16 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8238,7 +10314,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
+		(property "Footprint" "SparkFun-Capacitor:C_0402_1005Metric"
 			(at 133.35 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -8260,7 +10336,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 133.35 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8282,7 +10358,7 @@
 				)
 			)
 		)
-		(property "Voltage" "50V"
+		(property "Voltage" ""
 			(at 137.16 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8293,7 +10369,7 @@
 				(justify left)
 			)
 		)
-		(property "Tolerance" "10%"
+		(property "Tolerance" ""
 			(at 137.16 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8304,7 +10380,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C14663 "
+		(property "LCSC" ""
 			(at 133.35 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8315,7 +10391,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "YAGEO"
+		(property "Manufacturer" ""
 			(at 133.35 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8326,7 +10402,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" ""
+		(property "AVAILABILITY" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
 			(at 133.35 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8348,7 +10435,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
+		(property "Current Rating" ""
 			(at 133.35 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8359,7 +10446,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "DC Resistance" ""
 			(at 133.35 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8370,7 +10457,7 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
+		(property "DetVal" ""
 			(at 133.35 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8381,7 +10468,7 @@
 				)
 			)
 		)
-		(property "Field4" ""
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
 			(at 133.35 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8392,7 +10479,7 @@
 				)
 			)
 		)
-		(property "Field5" ""
+		(property "Drain Source Voltage (Vdss)" ""
 			(at 133.35 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8403,7 +10490,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
 			(at 133.35 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8414,7 +10501,84 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "CC0603KRX7R9BB104"
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
 			(at 133.35 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8426,6 +10590,17 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 133.35 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8480,6 +10655,116 @@
 				)
 			)
 		)
+		(property "PACKAGE" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "83d68ae8-125f-47ce-af22-cca89742544f")
 		)
@@ -8489,7 +10774,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C19")
+					(reference "C27")
 					(unit 1)
 				)
 			)
@@ -8506,7 +10791,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "85ee0ebc-15e6-42a5-82bc-29fecea7662a")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR080"
 			(at 88.9 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -8565,7 +10850,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR064")
+					(reference "#PWR080")
 					(unit 1)
 				)
 			)
@@ -8582,7 +10867,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "860f61ab-5934-4d6d-b2e3-b41b1e1f3b2d")
-		(property "Reference" "#PWR080"
+		(property "Reference" "#PWR094"
 			(at 309.88 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -8641,7 +10926,83 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR080")
+					(reference "#PWR094")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:3.3V")
+		(at 165.1 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8c6a7a0f-7805-4432-b711-2af855bb47dd")
+		(property "Reference" "#PWR086"
+			(at 165.1 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3V_{GPS}"
+			(at 165.1 141.224 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 165.1 144.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "686be6c3-f271-4951-a508-d3c81356c1b6")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
+					(reference "#PWR086")
 					(unit 1)
 				)
 			)
@@ -8659,7 +11020,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "94732e04-9eea-43b8-8c97-dbc55fb00a3e")
-		(property "Reference" "C15"
+		(property "Reference" "C24"
 			(at 66.04 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8757,7 +11118,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
+		(property "Manufacturer" ""
 			(at 69.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8768,7 +11129,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" ""
+		(property "AVAILABILITY" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
 			(at 69.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8790,7 +11162,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
+		(property "Current Rating" ""
 			(at 69.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8801,7 +11173,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "DC Resistance" ""
 			(at 69.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8812,7 +11184,7 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
+		(property "DetVal" ""
 			(at 69.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8823,7 +11195,7 @@
 				)
 			)
 		)
-		(property "Field4" ""
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
 			(at 69.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8834,7 +11206,7 @@
 				)
 			)
 		)
-		(property "Field5" ""
+		(property "Drain Source Voltage (Vdss)" ""
 			(at 69.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8845,7 +11217,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
 			(at 69.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8856,7 +11228,84 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "CL10A225KO8NNNC"
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
 			(at 69.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8868,6 +11317,17 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 69.85 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8922,6 +11382,116 @@
 				)
 			)
 		)
+		(property "PACKAGE" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "51db43fd-4bf1-42b1-8b42-950423c47fb5")
 		)
@@ -8931,7 +11501,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C15")
+					(reference "C24")
 					(unit 1)
 				)
 			)
@@ -9003,7 +11573,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" ""
+		(property "LCSC" "C2296"
 			(at 152.4 172.72 90)
 			(hide yes)
 			(show_name no)
@@ -9014,7 +11584,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Hubei KENTO Elec"
+		(property "AVAILABILITY" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
 			(at 152.4 172.72 90)
 			(hide yes)
 			(show_name no)
@@ -9036,7 +11617,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
+		(property "Current Rating" ""
 			(at 152.4 172.72 90)
 			(hide yes)
 			(show_name no)
@@ -9047,7 +11628,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "DC Resistance" ""
 			(at 152.4 172.72 90)
 			(hide yes)
 			(show_name no)
@@ -9058,7 +11639,7 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
+		(property "DetVal" ""
 			(at 152.4 172.72 90)
 			(hide yes)
 			(show_name no)
@@ -9069,7 +11650,7 @@
 				)
 			)
 		)
-		(property "Field4" ""
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
 			(at 152.4 172.72 90)
 			(hide yes)
 			(show_name no)
@@ -9080,7 +11661,7 @@
 				)
 			)
 		)
-		(property "Field5" ""
+		(property "Drain Source Voltage (Vdss)" ""
 			(at 152.4 172.72 90)
 			(hide yes)
 			(show_name no)
@@ -9091,7 +11672,95 @@
 				)
 			)
 		)
-		(property "LCSC" "C2296"
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
 			(at 152.4 172.72 90)
 			(hide yes)
 			(show_name no)
@@ -9103,6 +11772,17 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 152.4 172.72 90)
 			(hide yes)
 			(show_name no)
@@ -9157,7 +11837,106 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "KT-0805Y"
+		(property "PACKAGE" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
 			(at 152.4 172.72 90)
 			(hide yes)
 			(show_name no)
@@ -9250,72 +12029,6 @@
 				)
 			)
 		)
-		(property "Current" ""
-			(at 298.45 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 298.45 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 298.45 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 298.45 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field4" ""
-			(at 298.45 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field5" ""
-			(at 298.45 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "LCSC" "C6604735"
 			(at 298.45 152.4 0)
 			(hide yes)
@@ -9327,7 +12040,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Pulse Elec"
+		(property "Manufacturer" ""
 			(at 298.45 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -9338,7 +12051,183 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "W3011"
+		(property "AVAILABILITY" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current Rating" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DC Resistance" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DetVal" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Drain Source Voltage (Vdss)" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
 			(at 298.45 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -9350,6 +12239,17 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 298.45 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -9404,6 +12304,116 @@
 				)
 			)
 		)
+		(property "PACKAGE" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "fd922633-74bc-4018-b6ec-da3f611bd29f")
 		)
@@ -9433,7 +12443,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a3584e59-0029-4b48-98f5-4c40f77474b3")
-		(property "Reference" "#PWR076"
+		(property "Reference" "#PWR090"
 			(at 254 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -9492,7 +12502,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR076")
+					(reference "#PWR090")
 					(unit 1)
 				)
 			)
@@ -9509,7 +12519,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a3f9ccb7-91d0-4952-a3cc-65ca4e83f265")
-		(property "Reference" "#PWR068"
+		(property "Reference" "#PWR083"
 			(at 133.35 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -9568,7 +12578,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR068")
+					(reference "#PWR083")
 					(unit 1)
 				)
 			)
@@ -9586,7 +12596,7 @@
 		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "ac7ee463-2e32-4ce4-89a8-2d8e6ab369f6")
-		(property "Reference" "C22"
+		(property "Reference" "C29"
 			(at 274.32 158.7499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9675,7 +12685,29 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer_Name" ""
+		(property "Manufacturer" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "AVAILABILITY" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
 			(at 270.51 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9697,7 +12729,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
+		(property "Current Rating" ""
 			(at 270.51 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9708,7 +12740,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "DC Resistance" ""
 			(at 270.51 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9719,7 +12751,7 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
+		(property "DetVal" ""
 			(at 270.51 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9730,7 +12762,7 @@
 				)
 			)
 		)
-		(property "Field4" ""
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
 			(at 270.51 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9741,7 +12773,7 @@
 				)
 			)
 		)
-		(property "Field5" ""
+		(property "Drain Source Voltage (Vdss)" ""
 			(at 270.51 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9752,7 +12784,95 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
 			(at 270.51 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9764,6 +12884,17 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 270.51 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9818,6 +12949,116 @@
 				)
 			)
 		)
+		(property "PACKAGE" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9ab56ba4-341b-41a7-916d-808b2b75e09d")
 		)
@@ -9827,7 +13068,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C22")
+					(reference "C29")
 					(unit 1)
 				)
 			)
@@ -9844,7 +13085,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "aefed2d9-a79a-4080-a1f9-7eb73300519e")
-		(property "Reference" "C16"
+		(property "Reference" "C25"
 			(at 92.71 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9866,7 +13107,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
+		(property "Footprint" "SparkFun-Capacitor:C_0402_1005Metric"
 			(at 88.9 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -9888,7 +13129,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" ""
 			(at 88.9 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -9910,7 +13151,7 @@
 				)
 			)
 		)
-		(property "Voltage" "50V"
+		(property "Voltage" ""
 			(at 92.71 166.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9921,7 +13162,7 @@
 				(justify left)
 			)
 		)
-		(property "Tolerance" "10%"
+		(property "Tolerance" ""
 			(at 92.71 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9932,7 +13173,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C14663 "
+		(property "LCSC" ""
 			(at 88.9 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -9943,7 +13184,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "YAGEO"
+		(property "Manufacturer" ""
 			(at 88.9 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -9954,7 +13195,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" ""
+		(property "AVAILABILITY" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
 			(at 88.9 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -9976,7 +13228,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
+		(property "Current Rating" ""
 			(at 88.9 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -9987,7 +13239,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
+		(property "DC Resistance" ""
 			(at 88.9 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -9998,7 +13250,7 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
+		(property "DetVal" ""
 			(at 88.9 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -10009,7 +13261,7 @@
 				)
 			)
 		)
-		(property "Field4" ""
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
 			(at 88.9 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -10020,7 +13272,7 @@
 				)
 			)
 		)
-		(property "Field5" ""
+		(property "Drain Source Voltage (Vdss)" ""
 			(at 88.9 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -10031,7 +13283,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
 			(at 88.9 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -10042,7 +13294,84 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "CC0603KRX7R9BB104"
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
 			(at 88.9 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -10054,6 +13383,17 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 88.9 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -10108,6 +13448,116 @@
 				)
 			)
 		)
+		(property "PACKAGE" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ce83f5fb-9ac4-4f7c-9c81-dc9785817c20")
 		)
@@ -10117,7 +13567,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C16")
+					(reference "C25")
 					(unit 1)
 				)
 			)
@@ -10134,7 +13584,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b5a2a29a-0028-4e6e-93c3-408dd5658c41")
-		(property "Reference" "#PWR069"
+		(property "Reference" "#PWR084"
 			(at 133.35 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -10193,15 +13643,16 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR069")
+					(reference "#PWR084")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "SparkFun-Capacitor:1.0uF_0402_16V_10%")
-		(at 146.05 49.53 0)
+		(lib_id "SparkFun-Capacitor:2.2uF_0402_10V_10%")
+		(at 297.18 55.88 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10209,10 +13660,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c08854ed-bcc4-4da5-a26c-444184c08901")
-		(property "Reference" "C20"
-			(at 149.86 45.72 0)
+		(uuid "c04b6141-5019-4e5d-bfe2-2c67f13f9d74")
+		(property "Reference" "C30"
+			(at 293.37 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10222,8 +13672,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.0uF"
-			(at 149.86 48.26 0)
+		(property "Value" "10uf"
+			(at 293.37 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10233,8 +13683,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
-			(at 146.05 60.96 0)
+		(property "Footprint" "SparkFun-Capacitor:C_0805_2012Metric"
+			(at 297.18 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10245,7 +13695,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 146.05 63.5 0)
+			(at 295.91 72.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10256,7 +13706,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 146.05 49.53 0)
+			(at 297.18 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10265,8 +13715,8 @@
 				)
 			)
 		)
-		(property "PROD_ID" "CAP-14969"
-			(at 144.78 66.04 0)
+		(property "PROD_ID" "CAP-14232"
+			(at 298.45 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10276,8 +13726,8 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
-			(at 149.86 50.8 0)
+		(property "Voltage" "25V"
+			(at 293.37 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10288,7 +13738,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 149.86 53.34 0)
+			(at 293.37 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10298,8 +13748,8 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C15849"
-			(at 146.05 49.53 0)
+		(property "LCSC" "C15850"
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10309,8 +13759,8 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
-			(at 146.05 49.53 0)
+		(property "Manufacturer" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10320,8 +13770,19 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" ""
-			(at 146.05 49.53 0)
+		(property "AVAILABILITY" ""
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10332,7 +13793,7 @@
 			)
 		)
 		(property "Current" ""
-			(at 146.05 49.53 0)
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10342,8 +13803,8 @@
 				)
 			)
 		)
-		(property "Sim.Device" ""
-			(at 146.05 49.53 0)
+		(property "Current Rating" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10353,8 +13814,8 @@
 				)
 			)
 		)
-		(property "Sim.Pins" ""
-			(at 146.05 49.53 0)
+		(property "DC Resistance" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10364,8 +13825,8 @@
 				)
 			)
 		)
-		(property "Sim.Type" ""
-			(at 146.05 49.53 0)
+		(property "DetVal" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10375,8 +13836,8 @@
 				)
 			)
 		)
-		(property "Field4" ""
-			(at 146.05 49.53 0)
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10386,8 +13847,8 @@
 				)
 			)
 		)
-		(property "Field5" ""
-			(at 146.05 49.53 0)
+		(property "Drain Source Voltage (Vdss)" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10397,8 +13858,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 146.05 49.53 0)
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10408,8 +13869,8 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "CL10A105KB8NNNC "
-			(at 146.05 49.53 0)
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10419,8 +13880,8 @@
 				)
 			)
 		)
-		(property "Minimum Cathode Current For Regulation" ""
-			(at 146.05 49.53 0)
+		(property "JLCPCB" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10430,8 +13891,8 @@
 				)
 			)
 		)
-		(property "Operating Temperature" ""
-			(at 146.05 49.53 0)
+		(property "LCSC Part" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10441,8 +13902,8 @@
 				)
 			)
 		)
-		(property "Output Current" ""
-			(at 146.05 49.53 0)
+		(property "MF" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10452,8 +13913,8 @@
 				)
 			)
 		)
-		(property "Output Type" ""
-			(at 146.05 49.53 0)
+		(property "MP" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10463,8 +13924,8 @@
 				)
 			)
 		)
-		(property "Output Voltage" ""
-			(at 146.05 49.53 0)
+		(property "Manufacturer Part" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10474,133 +13935,8 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "56524fca-c4de-4e8b-a7e2-bfc822ba6b53")
-		)
-		(pin "2"
-			(uuid "79553f28-1cce-49f0-973f-4c91541aaf7b")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SparkFun-Capacitor:1.0uF_0402_16V_10%")
-		(at 101.6 165.1 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c6524c11-bab0-4d7e-8485-96689819532c")
-		(property "Reference" "C17"
-			(at 105.41 161.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1.0uF"
-			(at 105.41 163.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
-			(at 101.6 176.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 101.6 165.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PROD_ID" "CAP-14969"
-			(at 100.33 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage" "16V"
-			(at 105.41 166.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Tolerance" "10%"
-			(at 105.41 168.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "LCSC" "C15849"
-			(at 101.6 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
-			(at 101.6 165.1 0)
+		(property "Manufacturer_Name" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10611,95 +13947,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" ""
-			(at 101.6 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current" ""
-			(at 101.6 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 101.6 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 101.6 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 101.6 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field4" ""
-			(at 101.6 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field5" ""
-			(at 101.6 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 101.6 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "CL10A105KB8NNNC "
-			(at 101.6 165.1 0)
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10710,7 +13958,18 @@
 			)
 		)
 		(property "Minimum Cathode Current For Regulation" ""
-			(at 101.6 165.1 0)
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10721,7 +13980,7 @@
 			)
 		)
 		(property "Operating Temperature" ""
-			(at 101.6 165.1 0)
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10732,7 +13991,7 @@
 			)
 		)
 		(property "Output Current" ""
-			(at 101.6 165.1 0)
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10743,7 +14002,7 @@
 			)
 		)
 		(property "Output Type" ""
-			(at 101.6 165.1 0)
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10754,7 +14013,117 @@
 			)
 		)
 		(property "Output Voltage" ""
-			(at 101.6 165.1 0)
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PACKAGE" ""
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 297.18 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10765,15 +14134,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "a6d84e03-1c82-4447-83b8-483a993590a8")
+			(uuid "2be0f8d6-0149-4892-aff7-471b85b62262")
 		)
 		(pin "2"
-			(uuid "b150c40f-bcb6-4da1-8150-370eaa5f345e")
+			(uuid "9f46ef0d-b74b-4064-a605-e34ffab7a2b7")
 		)
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C17")
+					(reference "C30")
 					(unit 1)
 				)
 			)
@@ -10790,7 +14159,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c80d20d4-9664-4b30-9abf-30ba181f253c")
-		(property "Reference" "#PWR082"
+		(property "Reference" "#PWR096"
 			(at 332.74 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -10849,7 +14218,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR082")
+					(reference "#PWR096")
 					(unit 1)
 				)
 			)
@@ -10868,7 +14237,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c996917f-fa48-4d51-805c-af2badca755c")
-		(property "Reference" "PS3"
+		(property "Reference" "PS5"
 			(at 91.44 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10912,7 +14281,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "PMIC - Power Distribution Switches SOT-23-5 RoHS"
+		(property "Description" ""
 			(at 104.14 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -10933,199 +14302,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "Silergy"
-			(at 82.55 536.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" ""
-			(at 82.55 636.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" ""
-			(at 82.55 736.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" ""
-			(at 82.55 836.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Arrow Part Number" ""
-			(at 82.55 936.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Arrow Price/Stock" ""
-			(at 82.55 1036.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "AVAILABILITY" ""
-			(at 104.14 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current Rating" ""
-			(at 104.14 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DC Resistance" ""
-			(at 104.14 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DetVal" ""
-			(at 104.14 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLCPCB" ""
-			(at 104.14 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MF" ""
-			(at 104.14 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MP" ""
-			(at 104.14 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PACKAGE" ""
-			(at 104.14 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PRICE" ""
-			(at 104.14 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power" ""
-			(at 104.14 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power(Watts)" ""
-			(at 104.14 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
 			)
 		)
 		(property "Tolerance" ""
@@ -11205,7 +14381,205 @@
 				)
 			)
 		)
+		(property "AVAILABILITY" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Continuous Drain Current (Id)" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current Rating" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DC Resistance" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DetVal" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Drain Source Voltage (Vdss)" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Input Capacitance (Ciss@Vds)" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Minimum Cathode Current For Regulation" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Name2" ""
 			(at 104.14 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -11260,6 +14634,116 @@
 				)
 			)
 		)
+		(property "PACKAGE" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PRICE" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power Dissipation (Pd)" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Total Gate Charge (Qg@Vgs)" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Type" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "801ed679-95d6-4a09-84d8-555982a1737f")
 		)
@@ -11278,7 +14762,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "PS3")
+					(reference "PS5")
 					(unit 1)
 				)
 			)
@@ -11295,7 +14779,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ce32d627-0d87-44dd-aaf8-3844f9ea0a8f")
-		(property "Reference" "#PWR079"
+		(property "Reference" "#PWR093"
 			(at 300.99 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -11354,159 +14838,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR079")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SparkFun-PowerSymbol:GND")
-		(at 101.6 172.72 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d22dae56-3665-45fc-a030-62796c03969b")
-		(property "Reference" "#PWR065"
-			(at 101.6 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 101.6 176.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.6 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 101.6 172.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6e64debe-6cb1-4776-8f3e-af338fc63c39")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR065")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SparkFun-PowerSymbol:3.3V")
-		(at 165.1 161.29 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dc655acd-3ea2-4fa8-a9ce-635496aa49fd")
-		(property "Reference" "#PWR072"
-			(at 165.1 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3.3V"
-			(at 165.1 157.734 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 165.1 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 165.1 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 165.1 161.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "19f31cd6-98bf-4519-98e6-f112517b44e2")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR072")
+					(reference "#PWR093")
 					(unit 1)
 				)
 			)
@@ -11523,7 +14855,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e00866a6-c3e3-465f-8690-c2d65c660d75")
-		(property "Reference" "#PWR067"
+		(property "Reference" "#PWR082"
 			(at 123.19 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11582,7 +14914,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR067")
+					(reference "#PWR082")
 					(unit 1)
 				)
 			)
@@ -11599,7 +14931,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e28b94c3-7521-4cf7-ab40-ab1273343406")
-		(property "Reference" "#PWR073"
+		(property "Reference" "#PWR087"
 			(at 205.74 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -11658,7 +14990,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR073")
+					(reference "#PWR087")
 					(unit 1)
 				)
 			)
@@ -11675,7 +15007,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e3c6018b-cae2-4e62-b786-3f23dfaf90ce")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR077"
 			(at 69.85 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -11734,16 +15066,15 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR061")
+					(reference "#PWR077")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "SparkFun-Capacitor:2.2uF_0402_10V_10%")
-		(at 309.88 55.88 0)
-		(mirror y)
+		(lib_id "SparkFun-PowerSymbol:3.3V")
+		(at 88.9 152.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11751,31 +15082,30 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e421bb0b-1441-4714-8fe2-0ce202a49d75")
-		(property "Reference" "C24"
-			(at 306.07 52.07 0)
+		(uuid "e5311705-12f0-4f93-9f0b-cbd42dffba94")
+		(property "Reference" "#PWR079"
+			(at 88.9 156.21 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "10uf"
-			(at 306.07 54.61 0)
+		(property "Value" "3.3V_{GPS}"
+			(at 88.9 148.844 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
-			(at 309.88 67.31 0)
+		(property "Footprint" ""
+			(at 88.9 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11786,7 +15116,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 308.61 72.39 0)
+			(at 88.9 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11797,216 +15127,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 309.88 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PROD_ID" "CAP-14232"
-			(at 311.15 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage" "25V"
-			(at 306.07 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Tolerance" "20%"
-			(at 306.07 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "LCSC" "C96446"
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" ""
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current" ""
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field4" ""
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field5" ""
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "CL10A106MA8NRNC"
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Minimum Cathode Current For Regulation" ""
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Operating Temperature" ""
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Current" ""
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Type" ""
-			(at 309.88 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Voltage" ""
-			(at 309.88 55.88 0)
-			(hide yes)
+			(at 88.9 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12016,15 +15137,88 @@
 			)
 		)
 		(pin "1"
-			(uuid "2cce4548-1bb5-4b47-97fc-61d3ad935aac")
-		)
-		(pin "2"
-			(uuid "edd24da4-56bb-4213-beb7-8ae41d190cf6")
+			(uuid "2515d2fb-de2a-45ab-aef6-61c91b2c3296")
 		)
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C24")
+					(reference "#PWR079")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:3.3V")
+		(at 212.09 148.59 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f5f172c1-b4d7-44e9-b22f-3c5bc7ae8506")
+		(property "Reference" "#PWR088"
+			(at 212.09 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3V_{GPS}"
+			(at 212.09 145.034 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 212.09 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 212.09 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 212.09 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ea9adf10-010e-41e5-b14f-ff30e3f7f81b")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
+					(reference "#PWR088")
 					(unit 1)
 				)
 			)

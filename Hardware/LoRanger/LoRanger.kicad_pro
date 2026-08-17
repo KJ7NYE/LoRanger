@@ -1159,12 +1159,12 @@
           "show": false
         }
       ],
-      "filter_string": "D",
+      "filter_string": "",
       "group_symbols": true,
       "include_excluded_from_bom": true,
       "name": "",
       "sort_asc": true,
-      "sort_field": "Value"
+      "sort_field": "Manufacturer Part"
     },
     "bus_aliases": {},
     "connection_grid_size": 50.0,
@@ -1215,7 +1215,7 @@
         "uuid": "e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
       }
     ],
-    "used_designators": "C1-33,D1-4,R1-33,IC1-2,JP1-11,Q1-4,TP1-14,U1-6,#PWR1-126,J1-6,PS1-3,S1,SW1-2,USB1,Y1,F1",
+    "used_designators": "C1-41,D1-5,IC1-2,R1-35,JP1-11,Q1-4,TP1-14,U1-7,#PWR1-129,J1-6,PS1-5,S1,SW1-2,USB1,Y1,F1",
     "variants": []
   },
   "sheets": [
@@ -1226,10 +1226,6 @@
     [
       "49ec5960-4aec-4bf7-9c2d-a588f657b431",
       "RF MODULES"
-    ],
-    [
-      "89cd8509-5e3b-4f70-96b7-eeb698ad8477",
-      "Power Managment"
     ]
   ],
   "text_variables": {},
