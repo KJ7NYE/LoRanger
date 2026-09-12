@@ -4,287 +4,203 @@
 
 A lightweight, high-power LoRa APRS tracker designed for tracking personnel and vehicles at community events in areas beyond cellular coverage.
 
-> **Status: work in progress.** The schematic is complete and verified. **The PCB layout is not finished and no boards have been fabricated.** Do not order from this repository yet. See [Status](#status).
+> **Status: work in progress.** The tracker schematic is complete and verified. **The PCB layout is not finished and no boards have been fabricated.** Carrier boards are not yet designed. Do not order from this repository yet.
 
-## Overview
+---
 
-LoRanger is an ESP32-S3 based APRS tracker board built for real-world event support — tracking runners at ultra marathons, sweep vehicles, safety boats at jetboat races, and other scenarios where reliable position reporting matters and cell service doesn't exist.
+## What this project is
 
-This is a **hardware-only project**. The board runs the [LoRa_APRS_Tracker](https://github.com/richonguzman/LoRa_APRS_Tracker) firmware by CA2RXU, with some hardware features requiring the [LoRa_FieldOps_APRS_Tracker](https://github.com/KJ7NYE/LoRa_FieldOps_APRS_Tracker) fork — see [Firmware](#firmware).
+LoRanger is an ESP32-S3 based APRS tracker built for real-world event support — tracking runners at ultra marathons, sweep vehicles, safety boats at jetboat races, and other scenarios where reliable position reporting matters and cell service doesn't exist.
+
+It is a **hardware-only project**. The board runs the [LoRa_APRS_Tracker](https://github.com/richonguzman/LoRa_APRS_Tracker) firmware by CA2RXU, with some hardware features requiring the [LoRa_FieldOps_APRS_Tracker](https://github.com/KJ7NYE/LoRa_FieldOps_APRS_Tracker) fork.
+
+As of Rev 2 the project is **two kinds of board**, not one:
+
+**The tracker.** Radio, GPS, MCU, storage. No battery, no charger, no power management beyond an input mux and regulation. It accepts one regulated supply and does one job.
+
+**Carrier boards.** Everything to do with energy: cells, charging, protection, thermal qualification, and whatever input the deployment happens to have. A carrier delivers regulated power (5.0 V nominal, up to 5.5 V absolute maximum) plus a resistance-coded ID to the tracker, over either a cabled 5-pin JST-PH connector or a stacked 5-pin 0.1" header, and reports telemetry over Qwiic.
+
+That split is the central design decision of Rev 2. See [Architecture](#architecture) for why.
+
+---
+
+## Documentation
+
+| Document | Covers |
+|---|---|
+| **README.md** (this file) | Project scope, architecture, licensing |
+| [TRACKER.md](TRACKER.md) | Tracker board: pinout, connectors, jumpers, indicators, test points |
+| [POWER.md](POWER.md) | Power architecture, input mux, rails, carrier requirements, bench verification |
+| [CARRIER-2S.md](CARRIER-2S.md) | 2S 18650 carrier board: charger, protection, buck, telemetry |
+
+---
+
+## Why LoRanger?
+
+**The problem.** Tracking participants and support staff at remote outdoor events has traditionally been difficult. Cellular GPS trackers fail in canyons, mountains, and rural areas. Traditional VHF APRS works well but costs $300+ per node once you count a radio, TNC, and antenna, which makes fleet deployment impractical.
+
+**The approach.** LoRa APRS leverages existing amateur radio infrastructure — digipeaters and iGates — to get position data onto APRS-IS where it can be viewed on aprs.fi or any mapping tool.
+
+**Why this design.**
+
+- **No screen** — operators watch a central map, not each device. Removing the display removes cost, current draw, and a failure point.
+- **Higher power** — most off-the-shelf LoRa APRS hardware stops at 22 dBm (~158 mW). This carries a 30 dBm (1 W) module. In a canyon or on a remote river, that is the difference between a position report landing and not.
+- **Field serviceable** — hot-swappable carrier, onboard microSD logging, and safety functions that operate with the MCU dead.
+- **Affordable fleets** — several trackers for the cost of one traditional VHF APRS setup.
+
+## Target applications
+
+- **Ultra marathons and trail races** — runners, sweep crews, aid station staff
+- **Jetboat races and marine events** — boats on rivers beyond cell coverage
+- **Search and rescue support** — volunteer teams in the field
+- **Backcountry events** — anything needing position reporting without cellular infrastructure
+
+---
+
+## Architecture
+
+### The split
+
+Rev 1 put everything on one board: charger, fuel gauge, protection FETs, supervisor, fuse, pack connector. Rev 2 removed all of it — roughly 30 parts — and replaced it with a single power mux.
+
+Three arguments drove that:
+
+**Safety functions belong where the cells are.** Low-voltage protection, thermal qualification, and over-current limiting are only meaningful when they can measure the thing they protect. On Rev 1 the charger's NTC was a 0603 on the PCB, reading board temperature near a connector rather than cell temperature. Moving cells to a carrier moves the sensing to them.
+
+**The radio wants more than a cell can give.** The E22-400M30S needs 5 V for rated 30 dBm output. On Rev 1 it saw roughly 3.5 V on battery and 4.3 V on USB, so the board never reached rated power in any mode. Rev 2 regulates the system rail off the board instead — the switching regulator that does it lives 40 mm away from the receiver, on the carrier, rather than on the same PCB. Whether a given carrier actually clears the 5 V-at-the-module threshold depends on that carrier's output voltage; see [POWER.md](POWER.md#v_lora).
+
+**Input variability is unbounded.** 1S pouch, 2S 18650, 12 V vehicle, and whatever comes next are all different power designs. Solving them on the tracker means either a compromise or a permanent redesign treadmill. Solving them on carriers means the tracker has exactly one input specification and never changes.
+
+### The interface
+
+```
+   ┌────────────────────┐            ┌──────────────────────────┐
+   │   Carrier board    │            │        Tracker           │
+   │                    │            │                          │
+   │  cells / charger   │  5.0 V+ID  │  power mux ── rails       │
+   │  protection / NTC  │═══════════▶│  ESP32-S3 / GPS / radio  │
+   │  regulation        │ J1 (0.1")  │                          │
+   │  on/off switch     │ or J2(JST) │                          │
+   │                    │            │                          │
+   │  telemetry ────────┼────────────┼─ Qwiic ×2 (3.3 V from    │
+   │  (Qwiic)           │            │   tracker, passed through)│
+   └────────────────────┘            └──────────────────────────┘
+```
+
+Power and a resistance-coded carrier ID share one 5-pin connector — either the cabled JST-PH (J2) or the stacked 0.1" header (J1), never both on the same carrier. Neither carries I2C; the connector families are chosen so a pack pigtail cannot mate with a supply port. The tracker itself carries two Qwiic ports, so a carrier no longer has to provide a straight-through pair. The tracker's own power-up is unconditional — the on/off switch lives on the carrier.
+
+The tracker also accepts USB-C, which is a **programming and bench port**, not an operating input. See [POWER.md](POWER.md).
+
+### Intended carriers
+
+More are possible — the interface is deliberately generic — but two are planned:
+
+**2S 18650.** Two cells in series with balancing, a 2S protection AFE, per-cell reverse-insertion blocking, an NTC in contact with the cells, and a buck down to 5.0 V. 2S is chosen over 1S because delivering 5.0 V becomes a buck rather than a boost — better efficiency, and half the input current for the same output power, so pack wiring and the interface cable both run cooler. See [CARRIER-2S.md](CARRIER-2S.md).
+
+**12 V vehicle.** Buck from vehicle power to 5.0–5.3 V with input protection sized for load dump and transients. Intended for sweep vehicles, safety boats, and jetboat race support, where the tracker runs indefinitely off the vehicle rather than a pack. A higher output than the 2S carrier's, within the 5.5 V absolute maximum, would additionally clear the radio's guaranteed-30dBm threshold — see [POWER.md](POWER.md#v_lora).
+
+---
 
 ## Status
 
 | Item | State |
 |---|---|
-| Schematic | Complete, verified against netlist |
-| PCB layout | **In progress — not complete** |
+| Tracker schematic | Complete, verified against netlist (Rev 2) |
+| Tracker PCB layout | **In progress — not complete** |
 | Fabrication | Not started |
+| Carrier boards | Not started |
 | Firmware fork | Baseline, hardware support in progress |
 | Enclosure | Not started |
 
-Current scope is a **standalone tracker powered by a single protected LiPo pack** on the JST-PH battery connector. Bare 18650 cells, higher-capacity packs, and external power sources are deferred to optional carrier boards, which are not yet designed.
+### Rev 1 and Rev 2 are not compatible
 
-## Why LoRanger?
+**These are different boards.** Rev 2 is not a variant or a populate option — it is a different power architecture with a different connector meaning and a different firmware pin map. Do not mix hardware, cables, or firmware builds between them.
 
-**The Problem:** Tracking participants and support staff at remote outdoor events has traditionally been challenging. Cellular-based GPS trackers fail in canyons, mountains, and rural areas. Traditional VHF APRS works great but the cost of entry is high — a decent VHF radio, TNC, and proper antenna can easily run $300+ per tracker, making fleet deployment for events impractical.
-
-**The Solution:** The advent of LoRa technology and projects like Meshtastic have demonstrated that affordable, long-range tracking is possible. LoRa APRS builds on this by leveraging existing amateur radio APRS infrastructure (digipeaters and iGates) to get position data onto APRS-IS where it can be viewed on aprs.fi or other mapping tools.
-
-**Why This Design?**
-
-- **No Screen Required** — Most commercial LoRa APRS trackers include displays, adding cost and complexity. For event tracking, operators view positions on a central map, not on each device.
-
-- **Higher Power** — Most off-the-shelf LoRa APRS devices are limited to 22 dBm (~158 mW). When you're tracking a runner in a canyon or a boat on a remote stretch of river, more power means the difference between getting a position report through or not. This design carries a 30 dBm (1 W) module.
-
-- **Field Serviceable** — Swappable pack on a standard connector, onboard microSD logging, and autonomous hardware battery protection that does not depend on firmware.
-
-- **Affordable Fleet Deployment** — By keeping the design simple and leveraging inexpensive LoRa modules, multiple trackers can be built for the cost of a single traditional VHF APRS setup.
-
-## Target Applications
-
-- **Ultra Marathons & Trail Races** — Track runners, sweep crews, and aid station staff across remote courses
-- **Jetboat Races & Marine Events** — Monitor boats on rivers and waterways beyond cell coverage
-- **Search & Rescue Support** — Track volunteer teams in the field
-- **Backcountry Events** — Any scenario requiring reliable position tracking without cellular infrastructure
-
-## Hardware Summary
-
-| Function | Part | Notes |
+| | Rev 1 | Rev 2 |
 |---|---|---|
-| MCU | ESP32-S3-WROOM-1-N8 | 8 MB flash, no PSRAM |
-| Radio | EBYTE E22-400M30S | SX1268, 30 dBm (1 W), module U.FL antenna |
-| GPS | ATGM336H-5N31 | UART, W3011 chip antenna |
-| Charger | BQ24073 | linear, power path, jumper-selectable current |
-| Fuel gauge | MAX17048 | I2C |
-| Temperature | TMP112 | I2C |
-| Storage | microSD | SPI, switched power |
-| Supervisor | TPS3839L30 | 2.63 V hardware low-voltage cutoff |
-| Pack fuse | Littelfuse 0466002 | 2 A very-fast-acting, 1206 |
+| J1 | JST-PH 2-pin, **battery pack out** | 5-pin power+ID in — JST-PH cabled (J2) or 0.1" stacked header (J1), 5.0 V nominal |
+| Power direction at J1 | board sources from pack | board sinks from carrier |
+| Charger | BQ24073 on board | on carrier |
+| Fuel gauge | MAX17048, I2C 0x36 | none |
+| Temperature | TMP112, I2C 0x49 | none |
+| On-board I2C devices | two | **one** — LIS3DH accelerometer; bus otherwise expansion only |
+| IO1 | VBAT_SENSE, pack voltage 3.0–4.2 V | VSYS_SENSE, system rail 4.9–5.0 V |
+| IO35 | free | mux source status (`/Src`) |
+| 3.3 V rails | one | four (MCU, GPS, Qwiic, microSD) |
+| Radio supply | V_LOAD, 3.5–4.4 V | V_SYS, ~4.9 V (up to 5.2 V+ on a carrier regulating higher) |
 
-The SX1268 is required rather than the LLCC68 used in E220-series modules, because standard LoRa APRS uses SF12 and the LLCC68 only supports SF5–SF11.
+The connector change is deliberate and physical: a 2-pin JST-PH pack pigtail cannot mate with either Rev 2 power-connector option — the 5-pin JST-PH housing (J2) has a different pin count, and the 0.1" header (J1) is a different family entirely. Power is on the **centre** pin of both, with ground on the outer pins, so that even a forced partial insertion cannot short a pack.
 
-The antenna connection is the **U.FL connector on the E22 module itself** — there is no board-side RF connector. Source a U.FL to SMA pigtail accordingly.
+The firmware variant header changes with it. A Rev 1 build flashed to a Rev 2 board will read the wrong scale on IO1 and will not know about IO35.
 
-### Power
+---
 
-**See [POWER.md](POWER.md) for the full power architecture, protection circuitry, limitations, and bench verification procedure.**
+## Regulatory notes
 
-Key points before you connect anything:
+Operation on amateur radio frequencies requires a valid amateur radio license. In the United States this includes compliance with FCC Part 97. The operator is responsible for identification, power limits, authorized frequency use, and emission bandwidth.
 
-- **USB-C is the only input.** There is no auxiliary jack. External power sources are deferred to future carrier boards.
-- **Maximum pack size is 5000 mAh** at the default 890 mA charge setting. This is a charger safety-timer limit, not a connector limit — see [Battery pack sizing](#battery-pack-sizing).
-- **Use a protected pack.** The board carries a 2 A fuse, hardware reverse-polarity protection, and a hardware low-voltage cutoff, but no cell-level protection IC. A pack with an integrated PCM covers over-current limiting and provides a second over-discharge layer.
-- **Keep a pack connected during transmit.** USB input alone cannot supply the peak current of a 1 W transmit burst.
-- **The slide switch must be ON to program over USB.** With it off, USB charges the pack but the ESP32 stays unpowered.
-- **Configure a firmware low-battery cutoff.** The hardware cutoff at 2.63 V is a backstop, not an operating threshold — see [POWER.md](POWER.md).
+§97.307(f)(6) limits symbol rate and bandwidth on 70 cm. The commonly used LoRa APRS configuration of 125 kHz bandwidth exceeds the 100 kHz limit; a compliant configuration centers on 62.5 kHz bandwidth.
 
-### Battery pack sizing
+The 30 dBm module exceeds ISM band power limits and is intended for licensed amateur use only.
 
-The BQ24073 enforces a fixed fast-charge safety timer set by the TMR resistors. If a charge does not terminate inside that window the charger stops, whatever the pack's state of charge — so an oversized pack will appear to charge normally and simply stop short of full.
+---
 
-At the default JP9 setting:
+## Repository contents
 
 ```
-tMAXCHG      = 10 × KTMR × RTMR = 10 × 48 s/kΩ × 61 kΩ = 8.13 hr
-Pack ceiling = tMAXCHG × ICHG / 1.4 = 8.13 hr × 0.890 A / 1.4 = 5.17 Ah
+/Hardware      - KiCad design files (schematic, PCB layout)
+/Documents     - Datasheets, BOM, assembly notes
+/Enclosure     - 3D printable enclosure files
+README.md      - This file: project scope and architecture
+TRACKER.md     - Tracker board reference
+POWER.md       - Power architecture and carrier requirements
+CARRIER-2S.md  - 2S 18650 carrier board reference
 ```
 
-| Jumper | Charge current | Pack ceiling |
-|---|---|---|
-| JP8 | 1.31 A | 7600 mAh — thermally limited, see below |
-| JP9 (default) | 890 mA | **5000 mAh** |
-| JP10 | 445 mA | 2500 mAh |
+## Manufacturing
 
-Assumptions: charge starts at VLOWV (3.0 V nominal) and terminates at VBAT(REG) (4.2 V nominal) when current falls to 10% of the programmed value; the 1.4 factor covers the constant-voltage taper; ambient at or below 25 °C with the tracker idle so the charger is not in thermal regulation; and system load plus charge current stays inside the 1.46 A input limit. Nominal device parameters throughout — worst-corner KTMR and KISET bring the default ceiling nearer 3400 mAh.
+The board targets JLCPCB Economic PCBA in small batches, **single-sided assembly**. All placed components are on the front; test points and solder jumpers are on the back, where they cost nothing in assembly.
 
-**JP8 does not reliably buy you a larger pack.** At 1.31 A the charger runs in thermal regulation for most of a cycle, reducing actual charge current against a timer that does not extend to match.
+Component selection favors Basic and Preferred parts to minimize per-run extended part fees, which are charged once per unique part number per run.
 
-Packs arriving below 3.0 V run on a separate 48.8 minute pre-charge timer at 88 mA, delivering only about 72 mAh. Recover deeply discharged packs on a bench charger.
+Three parts on the board are JLCPCB Extended: the TPS2117 power mux, the TLV75733 LDO (used four times — MCU, GPS, Qwiic, and microSD rails), and the SY6280 load switch (used once, on the radio rail). All three are retained deliberately: the mux is the entire input-arbitration and reverse-blocking function in a 2.1 × 1.6 mm device, the LDO is reused four times so it only costs one fee regardless of instance count, and the SY6280 gives the radio rail its only over-current protection and reverse blocking. Extended fees are charged once per unique part number per run, not per instance, so reusing the same LDO across four rails is free beyond the first.
 
-## Pinout
-
-### ESP32-S3 GPIO Assignments
-
-| Function | GPIO | Module Pin |
-|---|---|---|
-| **USB** | | |
-| USB D− | IO19 | 13 |
-| USB D+ | IO20 | 14 |
-| **LoRa (E22-400M30S, SPI)** | | |
-| SCK | IO14 | 22 |
-| PICO (MOSI) | IO13 | 21 |
-| POCI (MISO) | IO12 | 20 |
-| NSS / CS | IO21 | 23 |
-| BUSY | IO10 | 18 |
-| RESET | IO11 | 19 |
-| DIO1 | IO9 | 17 |
-| RXEN | IO47 | 24 |
-| TXEN | IO48 | 25 |
-| **GPS (ATGM336H)** | | |
-| GPS TX → ESP RX | IO39 | 32 |
-| GPS RX ← ESP TX | IO38 | 31 |
-| **microSD (SPI)** | | |
-| SCK | IO7 | 7 |
-| PICO | IO15 | 8 |
-| POCI | IO6 | 6 |
-| CS | IO16 | 9 |
-| Card detect | IO17 | 10 |
-| Power enable | IO18 | 11 |
-| **I2C** | | |
-| SDA | IO40 | 33 |
-| SCL | IO41 | 34 |
-| **Other** | | |
-| User / BOOT button | IO0 | 27 |
-| Battery sense ADC | IO1 | 39 |
-| Reset | EN | 3 |
-
-Unused and available: IO2, IO3, IO4, IO5, IO8, IO35, IO36, IO37, IO42, IO45, IO46, TXD0, RXD0.
-
-IO45 and IO46 are strapping pins — avoid unless you understand the boot implications.
-
-Schematic and layout use PICO/POCI nomenclature. Firmware macros may retain the legacy MOSI/MISO names internally.
-
-### I2C addresses
-
-| Device | Address |
-|---|---|
-| MAX17048 fuel gauge | 0x36 |
-| TMP112 temperature | 0x49 (ADD0 tied to V+ via JP2) |
-
-Bus pull-ups are 2.2 kΩ on this board. **Cut the pull-ups on any external Qwiic boards** rather than stacking additional ones.
-
-### Connectors
-
-| Ref | Connector | Purpose |
-|---|---|---|
-| USB1 | USB-C | Programming, charging |
-| J1 | JST-PH 2.0 mm, 2-pin | Battery pack |
-| J2 | 4-pin header, 2.54 mm | I2C breakout |
-| J3 | Qwiic (JST-SH 1.0 mm, 4-pin) | I2C expansion |
-| J4 | microSD socket | Logging |
-
-J1 is the only 2-pin connector on the board. Future carrier boards will use a different connector family so a pack pigtail cannot be mated to an external supply port.
-
-### Jumpers
-
-| Ref | Function | Default |
-|---|---|---|
-| JP1 | USB shell to ground bond | open (AC-coupled via C3) |
-| JP2 | TMP112 ADD0 select | 0x49 |
-| JP3 | D1 (3.3 V rail LED) disable | closed |
-| JP5 | D2 (GPS 1PPS LED) disable | closed |
-| JP6 | D3 (PGOOD LED) disable | closed |
-| JP7 | D4 (CHG LED) disable | closed |
-| JP8 | Charge current 1.31 A | open |
-| JP9 | Charge current 890 mA | **closed** |
-| JP10 | Charge current 445 mA | open |
-
-**Cut JP9 before bridging JP8 or JP10.** All three land on the same ISET node; closing two puts the resistors in parallel and programs a charge current above the device maximum.
-
-The four LED jumpers exist for dark deployment — cut to disable an indicator.
-
-### Indicators
-
-| LED | Color | Meaning |
-|---|---|---|
-| D1 | Yellow | 3.3 V rail present (switch on) |
-| D3 | Yellow | Input power good |
-| D2 | Green | GPS 1PPS (blinks at 1 Hz with a fix) |
-| D4 | Green | Charging in progress |
-
-Only two colors are available in the JLCPCB Basic library. D1/D3 and D2/D4 are physically separated into two groups and silkscreened.
-
-### Test points
-
-| Ref | Net | Ref | Net |
-|---|---|---|---|
-| TP1–TP3 | GND | TP8 | V_LORA |
-| TP4 | VBATT | TP9 | V_BAT_RAW |
-| TP5 | V_PROT | TP10 | VBATT_FUSED |
-| TP6 | V_LOAD | TP11 | V_SW |
-| TP7 | 3.3V | TP12 | Q4 gate |
-| | | TP13 | V_TRIG |
+---
 
 ## Firmware
 
 The board is compatible with the upstream [LoRa_APRS_Tracker](https://github.com/richonguzman/LoRa_APRS_Tracker) firmware by Ricardo Guzman (CA2RXU).
 
-Some onboard hardware — the MAX17048 fuel gauge, the TMP112, and switched-power microSD logging — has no support upstream and requires the [LoRa_FieldOps_APRS_Tracker](https://github.com/KJ7NYE/LoRa_FieldOps_APRS_Tracker) fork. With upstream firmware the board still beacons normally and falls back to the ADC divider on IO1 for battery voltage.
+Rev 2 removes the fuel gauge and temperature sensor, so the hardware-specific firmware surface is smaller than Rev 1's, but it adds independent GPS/Qwiic rail control and an on-board accelerometer. What remains fork-only: switched-power microSD logging, the mux status line on IO35, the system-rail ADC scale on IO1, GPS/Qwiic rail enable via IO36/IO37, the CARRIER_ID reading on IO3, and LIS3DH support (wake/inactivity on IO2/IO42).
 
-**Configure a low-battery cutoff.** Upstream battery protection is disabled by default, is evaluated only at beacon time, and its shutdown is a deep sleep that leaves peripheral rails powered. Set a cutoff at 3.2–3.3 V so the board shuts down deliberately rather than reaching the hardware supervisor threshold, which chatters rather than latching. See [POWER.md](POWER.md).
+**Set an SD write policy.** With no battery on the tracker, losing the carrier connection is instant power loss. Flush and close after every write rather than holding the card mounted. There is no hold-up capacitance to ride out a disconnect.
 
 Radio configuration, beaconing behavior, and firmware feature documentation live with the firmware project, not here.
 
-## Regulatory Notes
+---
 
-Operation on amateur radio frequencies requires a valid amateur radio license. In the United States this includes compliance with FCC Part 97. The operator is responsible for identification, power limits, authorized frequency use, and emission bandwidth.
+## Design heritage
 
-Note that §97.307(f)(6) limits symbol rate and bandwidth on 70 cm. The commonly used LoRa APRS configuration of 125 kHz bandwidth exceeds the 100 kHz limit; a compliant configuration centers on 62.5 kHz bandwidth.
+The microcontroller section derives from the [SparkFun Thing Plus - ESP32-S3](https://github.com/sparkfun/SparkFun_Thing_Plus_ESP32-S3) (DEV-24408) by Nathan Seidle.
 
-The 30 dBm module exceeds ISM band power limits and is intended for licensed amateur use only.
-
-## Repository Contents
-
-```
-/Hardware    - KiCad design files (schematic, PCB layout)
-/Documents   - Datasheets, BOM, assembly notes
-/Enclosure   - 3D printable enclosure files
-POWER.md     - Power architecture and limitations
-```
-
-## Manufacturing
-
-The board targets JLCPCB Economic PCBA in small batches. Component selection favors Basic and Preferred parts where possible to minimize per-run extended part fees, which are charged once per unique part number per run.
-
-The fuse (Littelfuse 0466002.NRHF) is an extended part with no Basic or Preferred equivalent. It is retained deliberately — it is the only element on the board that bounds a hard short, and nothing else covers a fault on the system rail or a failed protection FET.
-
-## Getting Started
-
-> Boards are not yet available. This section documents intended procedure.
-
-### Requirements
-
-- LoRanger PCB (assembled)
-- LiPo pack with integrated PCM, JST-PH 2.0 mm 2-pin, 5000 mAh maximum
-- 70 cm antenna (420–450 MHz) and a U.FL pigtail
-- USB-C cable
-
-### First Power-Up
-
-1. Check the charge current jumper. **JP9 (890 mA) is closed by default.** For a smaller pack, cut JP9 and close JP10 (445 mA). Exactly one must be closed — leaving all three open disables charging silently.
-2. Connect the pack, observing polarity. If the board is completely dead on battery, check orientation — reverse protection blocks all current by design and does not blow the fuse.
-3. Set the slide switch ON. The yellow 3.3 V LED should light.
-4. Flash firmware over USB-C.
-5. Configure a firmware low-battery cutoff at 3.2–3.3 V before field use.
-
-Before deploying a newly assembled board, run the bench verification procedure in [POWER.md](POWER.md). The reverse-polarity-with-USB-connected test in particular cannot be validated any other way.
-
-## Design Heritage
-
-The microcontroller section is derived from the [SparkFun Thing Plus - ESP32-S3](https://github.com/sparkfun/SparkFun_Thing_Plus_ESP32-S3) (DEV-24408) by Nathan Seidle.
-
-### Modifications from the SparkFun design
+Modifications from the SparkFun design:
 
 - Custom form factor
 - Added ATGM336H GPS with W3011 chip antenna
 - Added E22-400M30S LoRa module (SPI)
-- Replaced the power section: BQ24073 charger, hardware low-voltage cutoff, reverse polarity protection, pack fuse
-- Added MAX17048 fuel gauge and TMP112 temperature sensor
+- Replaced the power section entirely: TPS2117 input mux, four isolated 3.3 V rails (GPS and Qwiic independently firmware-switchable), a load-switched radio rail, and an LDO-switched microSD rail
+- Removed on-board battery management in favor of the carrier architecture
 - Optimized layout for RF performance
 
-## License Information
+## License
 
 ### Hardware
 
-Derived from the SparkFun Thing Plus - ESP32-S3, released under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**. In accordance with the ShareAlike provision, this derived work is also released under **CC BY-SA 4.0**.
+Derived from the SparkFun Thing Plus - ESP32-S3, released under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**. Under the ShareAlike provision this derived work is also released under **CC BY-SA 4.0**.
 
-**You are free to:**
-- **Share** — copy and redistribute the material in any medium or format
-- **Adapt** — remix, transform, and build upon the material for any purpose, even commercially
+**You are free to** share (copy and redistribute in any medium or format) and adapt (remix, transform, and build upon, even commercially).
 
-**Under the following terms:**
-- **Attribution** — credit both SparkFun Electronics (original Thing Plus ESP32-S3 design) and KJ7NYE / LoRanger (this derived design)
-- **ShareAlike** — distribute contributions under the same license
+**Under the terms** of attribution — credit both SparkFun Electronics (original Thing Plus ESP32-S3 design) and KJ7NYE / LoRanger (this derived design) — and ShareAlike, distributing contributions under the same license.
 
 Full license text: https://creativecommons.org/licenses/by-sa/4.0/
 

@@ -1036,7 +1036,7 @@
           "group_by": false,
           "label": "Manufacturer Part",
           "name": "Manufacturer Part",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,
@@ -1096,7 +1096,7 @@
           "group_by": false,
           "label": "MPN",
           "name": "MPN",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -1157,13 +1157,19 @@
           "label": "Input Capacitance (Ciss@Vds)",
           "name": "Input Capacitance (Ciss@Vds)",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "JLC Library",
+          "name": "JLC Library",
+          "show": false
         }
       ],
-      "filter_string": "",
+      "filter_string": "R",
       "group_symbols": true,
       "include_excluded_from_bom": true,
       "name": "",
-      "sort_asc": true,
+      "sort_asc": false,
       "sort_field": "Manufacturer Part"
     },
     "bus_aliases": {},
@@ -1215,7 +1221,7 @@
         "uuid": "e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
       }
     ],
-    "used_designators": "C1-41,D1-5,IC1-2,R1-35,JP1-11,Q1-4,TP1-14,U1-7,#PWR1-129,J1-6,PS1-5,S1,SW1-2,USB1,Y1,F1",
+    "used_designators": "C1-41,D1-5,R1-35,IC1-2,JP1-11,Q1-4,TP1-14,U1-7,#PWR1-129,J1-6,PS1-5,S1,SW1-2,USB1,Y1,F1",
     "variants": []
   },
   "sheets": [
