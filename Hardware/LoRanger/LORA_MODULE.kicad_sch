@@ -3695,6 +3695,16 @@
 	)
 	(wire
 		(pts
+			(xy 133.35 36.83) (xy 133.35 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e2f9f44-7bef-4be2-a9f7-7f10a00615a1")
+	)
+	(wire
+		(pts
 			(xy 121.92 157.48) (xy 121.92 161.29)
 		)
 		(stroke
@@ -3802,16 +3812,6 @@
 			(type default)
 		)
 		(uuid "abedebc1-716f-4e38-a754-010a4c4a591f")
-	)
-	(wire
-		(pts
-			(xy 133.35 36.83) (xy 133.35 41.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ac2431db-815f-4dc7-a6fa-cf2da5671cf2")
 	)
 	(wire
 		(pts
@@ -4329,7 +4329,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "045c2a03-657f-4e53-acac-e4eb448be440")
-		(property "Reference" "#PWR096"
+		(property "Reference" "#PWR0102"
 			(at 270.51 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -4389,7 +4389,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR096")
+					(reference "#PWR0102")
 					(unit 1)
 				)
 			)
@@ -4940,7 +4940,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "23c5fd9a-7707-42fd-8645-90671ee3c055")
-		(property "Reference" "#PWR082"
+		(property "Reference" "#PWR088"
 			(at 69.85 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5000,7 +5000,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR082")
+					(reference "#PWR088")
 					(unit 1)
 				)
 			)
@@ -5508,7 +5508,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "39311a8e-ea34-41dd-9b1a-4752af6df794")
-		(property "Reference" "#PWR089"
+		(property "Reference" "#PWR095"
 			(at 152.4 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -5568,7 +5568,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR089")
+					(reference "#PWR095")
 					(unit 1)
 				)
 			)
@@ -6120,7 +6120,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4a15472a-1b74-4df0-bd71-d1a72923ae7b")
-		(property "Reference" "#PWR085"
+		(property "Reference" "#PWR091"
 			(at 121.92 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -6180,7 +6180,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR085")
+					(reference "#PWR091")
 					(unit 1)
 				)
 			)
@@ -6198,7 +6198,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4b18a223-ad6d-4a4f-bd18-6d0c0c6cb7c8")
-		(property "Reference" "#PWR079"
+		(property "Reference" "#PWR085"
 			(at 43.18 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -6259,7 +6259,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR079")
+					(reference "#PWR085")
 					(unit 1)
 				)
 			)
@@ -6276,7 +6276,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4cf28f00-5482-4c6f-8568-8b7179ff5838")
-		(property "Reference" "#PWR080"
+		(property "Reference" "#PWR086"
 			(at 49.53 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -6336,7 +6336,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR080")
+					(reference "#PWR086")
 					(unit 1)
 				)
 			)
@@ -6817,7 +6817,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ATGM336H5N31"
+		(property "Footprint" "SamacSys:ATGM336H5N31"
 			(at 190.5 261.29 0)
 			(hide yes)
 			(show_name no)
@@ -8434,7 +8434,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "63bfe50e-d583-494f-8f56-c05f40aff3eb")
-		(property "Reference" "#PWR094"
+		(property "Reference" "#PWR0100"
 			(at 252.73 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -8494,7 +8494,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR094")
+					(reference "#PWR0100")
 					(unit 1)
 				)
 			)
@@ -10243,7 +10243,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7892f45b-adae-46ff-9ee7-1c0e912c10b9")
-		(property "Reference" "#PWR0100"
+		(property "Reference" "#PWR0106"
 			(at 322.58 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -10303,7 +10303,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR0100")
+					(reference "#PWR0106")
 					(unit 1)
 				)
 			)
@@ -10855,7 +10855,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "82e537fc-1c71-4941-9d04-a579818e6850")
-		(property "Reference" "#PWR097"
+		(property "Reference" "#PWR0103"
 			(at 297.18 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -10915,7 +10915,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR097")
+					(reference "#PWR0103")
 					(unit 1)
 				)
 			)
@@ -11466,7 +11466,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "85ee0ebc-15e6-42a5-82bc-29fecea7662a")
-		(property "Reference" "#PWR084"
+		(property "Reference" "#PWR090"
 			(at 88.9 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -11526,7 +11526,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR084")
+					(reference "#PWR090")
 					(unit 1)
 				)
 			)
@@ -11543,7 +11543,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "860f61ab-5934-4d6d-b2e3-b41b1e1f3b2d")
-		(property "Reference" "#PWR099"
+		(property "Reference" "#PWR0105"
 			(at 309.88 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -11603,7 +11603,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR099")
+					(reference "#PWR0105")
 					(unit 1)
 				)
 			)
@@ -11620,7 +11620,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8c6a7a0f-7805-4432-b711-2af855bb47dd")
-		(property "Reference" "#PWR090"
+		(property "Reference" "#PWR096"
 			(at 165.1 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -11680,7 +11680,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR090")
+					(reference "#PWR096")
 					(unit 1)
 				)
 			)
@@ -13246,7 +13246,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a3584e59-0029-4b48-98f5-4c40f77474b3")
-		(property "Reference" "#PWR095"
+		(property "Reference" "#PWR0101"
 			(at 254 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -13306,7 +13306,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR095")
+					(reference "#PWR0101")
 					(unit 1)
 				)
 			)
@@ -13323,7 +13323,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a3f9ccb7-91d0-4952-a3cc-65ca4e83f265")
-		(property "Reference" "#PWR087"
+		(property "Reference" "#PWR093"
 			(at 133.35 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -13383,7 +13383,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR087")
+					(reference "#PWR093")
 					(unit 1)
 				)
 			)
@@ -14425,7 +14425,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b5a2a29a-0028-4e6e-93c3-408dd5658c41")
-		(property "Reference" "#PWR088"
+		(property "Reference" "#PWR094"
 			(at 133.35 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -14485,7 +14485,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR088")
+					(reference "#PWR094")
 					(unit 1)
 				)
 			)
@@ -15037,7 +15037,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c80d20d4-9664-4b30-9abf-30ba181f253c")
-		(property "Reference" "#PWR0101"
+		(property "Reference" "#PWR0107"
 			(at 332.74 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15097,7 +15097,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR0101")
+					(reference "#PWR0107")
 					(unit 1)
 				)
 			)
@@ -15702,7 +15702,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ce32d627-0d87-44dd-aaf8-3844f9ea0a8f")
-		(property "Reference" "#PWR098"
+		(property "Reference" "#PWR0104"
 			(at 300.99 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -15762,7 +15762,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR098")
+					(reference "#PWR0104")
 					(unit 1)
 				)
 			)
@@ -15779,7 +15779,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e00866a6-c3e3-465f-8690-c2d65c660d75")
-		(property "Reference" "#PWR086"
+		(property "Reference" "#PWR092"
 			(at 123.19 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -15839,7 +15839,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR086")
+					(reference "#PWR092")
 					(unit 1)
 				)
 			)
@@ -15856,7 +15856,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e28b94c3-7521-4cf7-ab40-ab1273343406")
-		(property "Reference" "#PWR092"
+		(property "Reference" "#PWR098"
 			(at 205.74 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -15916,7 +15916,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR092")
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -15933,7 +15933,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e3c6018b-cae2-4e62-b786-3f23dfaf90ce")
-		(property "Reference" "#PWR081"
+		(property "Reference" "#PWR087"
 			(at 69.85 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -15993,7 +15993,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR081")
+					(reference "#PWR087")
 					(unit 1)
 				)
 			)
@@ -16010,7 +16010,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e436d051-9e19-4d41-beef-3459337169d5")
-		(property "Reference" "#PWR091"
+		(property "Reference" "#PWR097"
 			(at 199.39 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -16070,7 +16070,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR091")
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)
@@ -16087,7 +16087,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e5311705-12f0-4f93-9f0b-cbd42dffba94")
-		(property "Reference" "#PWR083"
+		(property "Reference" "#PWR089"
 			(at 88.9 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -16147,7 +16147,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR083")
+					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -16607,7 +16607,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f5f172c1-b4d7-44e9-b22f-3c5bc7ae8506")
-		(property "Reference" "#PWR093"
+		(property "Reference" "#PWR099"
 			(at 212.09 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -16667,7 +16667,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR093")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)

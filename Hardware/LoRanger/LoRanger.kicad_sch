@@ -675,225 +675,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Custom:TS24CA250GF013"
-			(pin_names
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "SW"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TS24CA 250GF 013"
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Custon:SW-SMD_L4.7-W3.5-P3.35-EH"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.lcsc.com/datasheet/C5373430.pdf"
-				(at 0 -12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "SHOU HAN(首韩)"
-				(at 0 -15.24 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "TS24CA 250gf 013"
-				(at 0 -17.78 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "LCSC Part" "C5373430"
-				(at 0 -20.32 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "Tactile Switches"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TS24CA250GF013_0_1"
-				(polyline
-					(pts
-						(xy -2.54 -1.27) (xy 2.54 -1.27) (xy 2.54 -1.02) (xy 0.76 -1.02) (xy 0.76 -0.51) (xy -0.76 -0.51)
-						(xy -0.76 -1.02) (xy -2.54 -1.02) (xy -2.54 -1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(circle
-					(center -2.54 -2.54)
-					(radius 0.51)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.54 -2.54)
-					(radius 0.51)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin unspecified line
-					(at -6.35 -2.54 0)
-					(length 3.81)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at 6.35 -2.54 180)
-					(length 3.81)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at -6.35 0 0)
-					(length 3.81)
-					(hide yes)
-					(name "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 6.35 0 180)
-					(length 3.81)
-					(hide yes)
-					(name "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -1499,35 +1280,17 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "JLCPCB_Mod:503398-1892"
+		(symbol "JLCImport:TF-01A"
+			(pin_names
+				(offset 1.016)
+			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at -16.51 17.78 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "503398-1892"
-				(at 16.51 17.78 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify right)
-				)
-			)
-			(property "Footprint" "JLCPCB:503398-1892"
-				(at 52.07 17.78 0)
+			(property "Reference" "Card1"
+				(at 5.9533 13.97 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1535,10 +1298,11 @@
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Datasheet" "https://www.hirose.com/en/product/document?clcode=&productname=&series=DM3&documenttype=Catalog&lang=en&documentid=D49662_en"
-				(at 2.54 2.54 0)
+			(property "Value" "TF-01A"
+				(at 5.9533 11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1546,9 +1310,10 @@
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Description" "Micro SD Card Socket with two card detection pins"
+			(property "Footprint" "JLCImport:TF-01A"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1559,7 +1324,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "connector SD microsd"
+			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_1811082127_Korean-Hroparts-Elec-TF-01A_C91145.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1570,7 +1335,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "microSD*"
+			(property "Description" "1.85mm Connector and Ejector MicroSD Card (TF Card) Push-Push With Locating Pins SMD SD Card / Memory Card Connector ROHS"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1581,11 +1346,55 @@
 					)
 				)
 			)
-			(symbol "503398-1892_0_1"
+			(property "LCSC" "C91145"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Korean Hroparts Elec"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer Part" "TF-01A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "C91145 Korean Hroparts Elec TF-01A TF-SMD_TF-01A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TF-01A_0_1"
 				(polyline
 					(pts
-						(xy -8.89 -8.89) (xy -8.89 11.43) (xy -1.27 11.43) (xy 2.54 15.24) (xy 3.81 15.24) (xy 3.81 13.97)
-						(xy 6.35 13.97) (xy 7.62 15.24) (xy 20.32 15.24) (xy 20.32 -8.89) (xy -8.89 -8.89)
+						(xy -85.09 -5.08) (xy -85.09 15.24) (xy -77.47 15.24) (xy -73.66 19.05) (xy -72.39 19.05) (xy -72.39 17.78)
+						(xy -69.85 17.78) (xy -68.58 19.05) (xy -55.88 19.05) (xy -55.88 -5.08) (xy -85.09 -5.08)
 					)
 					(stroke
 						(width 0.254)
@@ -1596,8 +1405,8 @@
 					)
 				)
 				(rectangle
-					(start -7.62 10.795)
-					(end -5.08 9.525)
+					(start -83.82 14.605)
+					(end -81.28 13.335)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1607,8 +1416,8 @@
 					)
 				)
 				(rectangle
-					(start -7.62 8.255)
-					(end -5.08 6.985)
+					(start -83.82 12.065)
+					(end -81.28 10.795)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1618,8 +1427,8 @@
 					)
 				)
 				(rectangle
-					(start -7.62 5.715)
-					(end -5.08 4.445)
+					(start -83.82 9.525)
+					(end -81.28 8.255)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1629,8 +1438,8 @@
 					)
 				)
 				(rectangle
-					(start -7.62 3.175)
-					(end -5.08 1.905)
+					(start -83.82 6.985)
+					(end -81.28 5.715)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1640,8 +1449,8 @@
 					)
 				)
 				(rectangle
-					(start -7.62 0.635)
-					(end -5.08 -0.635)
+					(start -83.82 4.445)
+					(end -81.28 3.175)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1651,8 +1460,8 @@
 					)
 				)
 				(rectangle
-					(start -7.62 -1.905)
-					(end -5.08 -3.175)
+					(start -83.82 1.905)
+					(end -81.28 0.635)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1662,8 +1471,8 @@
 					)
 				)
 				(rectangle
-					(start -7.62 -4.445)
-					(end -5.08 -5.715)
+					(start -83.82 -0.635)
+					(end -81.28 -1.905)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1673,8 +1482,8 @@
 					)
 				)
 				(rectangle
-					(start -7.62 -6.985)
-					(end -5.08 -8.255)
+					(start -83.82 -3.175)
+					(end -81.28 -4.445)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1685,7 +1494,7 @@
 				)
 				(polyline
 					(pts
-						(xy 16.51 15.24) (xy 16.51 16.51) (xy -19.05 16.51) (xy -19.05 -16.51) (xy 16.51 -16.51) (xy 16.51 -8.89)
+						(xy -59.69 19.05) (xy -59.69 20.32) (xy -95.25 20.32) (xy -95.25 -12.7) (xy -59.69 -12.7) (xy -59.69 -5.08)
 					)
 					(stroke
 						(width 0.254)
@@ -1696,9 +1505,9 @@
 					)
 				)
 			)
-			(symbol "503398-1892_1_1"
+			(symbol "TF-01A_1_1"
 				(pin bidirectional line
-					(at -22.86 10.16 0)
+					(at -99.06 13.97 0)
 					(length 3.81)
 					(name "DAT2"
 						(effects
@@ -1716,7 +1525,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.86 7.62 0)
+					(at -99.06 11.43 0)
 					(length 3.81)
 					(name "DAT3/CD"
 						(effects
@@ -1734,7 +1543,7 @@
 					)
 				)
 				(pin input line
-					(at -22.86 5.08 0)
+					(at -99.06 8.89 0)
 					(length 3.81)
 					(name "CMD"
 						(effects
@@ -1752,7 +1561,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.86 2.54 0)
+					(at -99.06 6.35 0)
 					(length 3.81)
 					(name "VDD"
 						(effects
@@ -1770,7 +1579,7 @@
 					)
 				)
 				(pin input line
-					(at -22.86 0 0)
+					(at -99.06 3.81 0)
 					(length 3.81)
 					(name "CLK"
 						(effects
@@ -1788,7 +1597,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.86 -2.54 0)
+					(at -99.06 1.27 0)
 					(length 3.81)
 					(name "VSS"
 						(effects
@@ -1806,7 +1615,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.86 -5.08 0)
+					(at -99.06 -1.27 0)
 					(length 3.81)
 					(name "DAT0"
 						(effects
@@ -1824,7 +1633,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.86 -7.62 0)
+					(at -99.06 -3.81 0)
 					(length 3.81)
 					(name "DAT1"
 						(effects
@@ -1842,9 +1651,9 @@
 					)
 				)
 				(pin passive line
-					(at -22.86 -12.7 0)
+					(at -99.06 -6.35 0)
 					(length 3.81)
-					(name "DET_B"
+					(name "DET"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1860,9 +1669,10 @@
 					)
 				)
 				(pin passive line
-					(at -22.86 -10.16 0)
+					(at -55.88 -8.89 180)
 					(length 3.81)
-					(name "DET_A"
+					(hide yes)
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1878,9 +1688,9 @@
 					)
 				)
 				(pin passive line
-					(at 20.32 -12.7 180)
+					(at -55.88 -8.89 180)
 					(length 3.81)
-					(name "SHIELD"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1896,10 +1706,10 @@
 					)
 				)
 				(pin passive line
-					(at 20.32 -12.7 180)
+					(at -55.88 -8.89 180)
 					(length 3.81)
 					(hide yes)
-					(name "SHIELD"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1915,10 +1725,10 @@
 					)
 				)
 				(pin passive line
-					(at 20.32 -12.7 180)
+					(at -55.88 -8.89 180)
 					(length 3.81)
 					(hide yes)
-					(name "SHIELD"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1933,18 +1743,218 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 20.32 -12.7 180)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "JLCImport:TS24CA"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW"
+				(at 0 4.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TS24CA"
+				(at 0 -4.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "JLCImport:TS24CA"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2404241539_SHOU-HAN-TS24CA_C393942.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "-20℃~+70℃ 1.6N 1.9mm 12V 20 thousand cycles 3.5mm 4.7mm 50mA Black No Rectangular Button SMD(SMT) Tab SPST Surface Mount, Right Angle Without Bracket SMD,4.6x1.8mm Tactile Switches ROHS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C393942"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "SHOU HAN"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer Part" "TS24CA"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "C393942 SHOU HAN SW-SMD_2P-TS24CA TS24CA"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TS24CA_0_1"
+				(polyline
+					(pts
+						(xy -2.54 1.27) (xy 2.54 1.27) (xy 2.54 1.52) (xy 0.76 1.52) (xy 0.76 2.03) (xy -0.76 2.03) (xy -0.76 1.52)
+						(xy -2.54 1.52) (xy -2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(circle
+					(center -2.54 0)
+					(radius 0.51)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 0)
+					(radius 0.51)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin unspecified line
+					(at -6.35 0 0)
 					(length 3.81)
-					(hide yes)
-					(name "SHIELD"
+					(name "1"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "14"
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 6.35 0 180)
+					(length 3.81)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 7.62 -8.89 180)
+					(length 2.54)
+					(hide yes)
+					(name "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at -7.62 -8.89 0)
+					(length 2.54)
+					(hide yes)
+					(name "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4831,6 +4841,119 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "SparkFun-Connector:TestPoint_1.25mm"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "1.25mm"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "SparkFun-Connector:TestPoint-1.25mm"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Test Point"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_1.25mm_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1.25mm_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "SparkFun-Jumper:SolderJumper_2_Bridged"
 			(pin_numbers
 				(hide yes)
@@ -7084,225 +7207,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "TS24CA250GF013_1"
-			(pin_names
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "SW"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TS24CA 250GF 013"
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Custon:SW-SMD_L4.7-W3.5-P3.35-EH"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.lcsc.com/datasheet/C5373430.pdf"
-				(at 0 -12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "SHOU HAN(首韩)"
-				(at 0 -15.24 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "TS24CA 250gf 013"
-				(at 0 -17.78 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "LCSC Part" "C5373430"
-				(at 0 -20.32 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "Tactile Switches"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TS24CA250GF013_1_0_1"
-				(polyline
-					(pts
-						(xy -2.54 -1.27) (xy 2.54 -1.27) (xy 2.54 -1.02) (xy 0.76 -1.02) (xy 0.76 -0.51) (xy -0.76 -0.51)
-						(xy -0.76 -1.02) (xy -2.54 -1.02) (xy -2.54 -1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(circle
-					(center -2.54 -2.54)
-					(radius 0.51)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.54 -2.54)
-					(radius 0.51)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin unspecified line
-					(at -6.35 -2.54 0)
-					(length 3.81)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at 6.35 -2.54 180)
-					(length 3.81)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at -6.35 0 0)
-					(length 3.81)
-					(hide yes)
-					(name "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 6.35 0 180)
-					(length 3.81)
-					(hide yes)
-					(name "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "power:+5V"
 			(power global)
 			(pin_numbers
@@ -7655,6 +7559,18 @@
 		(uuid "a9b7bdac-1658-4f22-8e22-a9f172144c56")
 	)
 	(rectangle
+		(start 12.7 12.7)
+		(end 115.57 106.68)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "b1719c63-f71d-46c9-ba32-cb13ba741e2c")
+	)
+	(rectangle
 		(start 132.08 12.7)
 		(end 234.95 106.68)
 		(stroke
@@ -7807,6 +7723,17 @@
 			(justify left bottom)
 		)
 		(uuid "b3f6013c-fb09-4905-b3af-167410970185")
+	)
+	(text "TEST POINTS\n"
+		(exclude_from_sim no)
+		(at 30.48 19.05 0)
+		(effects
+			(font
+				(size 3 3)
+			)
+			(justify bottom)
+		)
+		(uuid "c12ca4c7-e2c8-431e-b85f-761cd00731dc")
 	)
 	(text "ESP32-S3-WROOM-1-N8 (8MB Flash)"
 		(exclude_from_sim no)
@@ -8086,12 +8013,6 @@
 		(uuid "e04d8355-d84c-4923-88a2-71c8c19eeeac")
 	)
 	(junction
-		(at 398.78 54.61)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e0688c87-46e3-40b6-b462-439f7721f534")
-	)
-	(junction
 		(at 334.01 36.83)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8305,17 +8226,7 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 198.12) (xy 50.8 198.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0e213a20-ee18-4e7b-b22b-01900191e406")
-	)
-	(wire
-		(pts
-			(xy 337.82 54.61) (xy 337.82 62.23)
+			(xy 398.78 54.61) (xy 398.78 62.23)
 		)
 		(stroke
 			(width 0)
@@ -8325,13 +8236,13 @@
 	)
 	(wire
 		(pts
-			(xy 346.71 54.61) (xy 337.82 54.61)
+			(xy 38.1 203.2) (xy 50.8 203.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0fb5e9cb-21d6-449a-9fa2-e7dc15a43cc7")
+		(uuid "0e787f8e-c3db-4f7c-bd8a-a069155559f0")
 	)
 	(wire
 		(pts
@@ -8412,16 +8323,6 @@
 			(type default)
 		)
 		(uuid "16aaa77c-b423-492c-adb1-3e9fb1c19f28")
-	)
-	(wire
-		(pts
-			(xy 38.1 195.58) (xy 50.8 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "180a8fb6-1868-498c-99fe-bc50efaa8f4e")
 	)
 	(wire
 		(pts
@@ -8575,13 +8476,13 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 180.34) (xy 50.8 180.34)
+			(xy 81.28 167.64) (xy 90.17 167.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "29820961-bce9-4de5-bcd4-f6435262afdc")
+		(uuid "279175b0-52ac-4b49-b779-53dd28ff8870")
 	)
 	(wire
 		(pts
@@ -8592,6 +8493,16 @@
 			(type default)
 		)
 		(uuid "2ac393f9-cb5d-4611-bce0-ad4b54ea5082")
+	)
+	(wire
+		(pts
+			(xy 33.02 58.42) (xy 38.1 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ad6d996-197a-401f-a6e6-c75ed6c13916")
 	)
 	(wire
 		(pts
@@ -8622,16 +8533,6 @@
 			(type default)
 		)
 		(uuid "2fe1aab9-f9c8-44b7-a567-5fec0eff6787")
-	)
-	(wire
-		(pts
-			(xy 398.78 64.77) (xy 398.78 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "314ed08d-bf14-4815-a4bb-532a18b5c700")
 	)
 	(wire
 		(pts
@@ -8695,16 +8596,6 @@
 	)
 	(wire
 		(pts
-			(xy 398.78 54.61) (xy 412.75 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "389ffc35-13a4-4df3-a226-73c8d6acffc4")
-	)
-	(wire
-		(pts
 			(xy 274.32 186.69) (xy 276.86 186.69)
 		)
 		(stroke
@@ -8712,6 +8603,16 @@
 			(type default)
 		)
 		(uuid "38e0e43e-5342-422d-9481-1d9e2c0669f6")
+	)
+	(wire
+		(pts
+			(xy 33.02 62.23) (xy 38.1 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39b01cf0-92f2-4d20-8be2-7129d16aa281")
 	)
 	(wire
 		(pts
@@ -8785,6 +8686,16 @@
 	)
 	(wire
 		(pts
+			(xy 33.02 38.1) (xy 38.1 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3dee7922-8a32-45b8-80a5-ae16e1769b58")
+	)
+	(wire
+		(pts
 			(xy 331.47 17.78) (xy 331.47 20.32)
 		)
 		(stroke
@@ -8855,6 +8766,16 @@
 	)
 	(wire
 		(pts
+			(xy 38.1 180.34) (xy 50.8 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4255e5b3-854d-40f7-9d2f-2813ce75de0b")
+	)
+	(wire
+		(pts
 			(xy 355.6 76.2) (xy 355.6 78.74)
 		)
 		(stroke
@@ -8882,6 +8803,16 @@
 			(type default)
 		)
 		(uuid "43ffc6c9-e535-4b60-a18d-9e693208d19c")
+	)
+	(wire
+		(pts
+			(xy 33.02 43.18) (xy 38.1 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46592e99-d732-4bba-ae03-82e767adf737")
 	)
 	(wire
 		(pts
@@ -9045,16 +8976,6 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 167.64) (xy 90.17 167.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "50ee8fad-7a19-4784-9111-ec343df0e367")
-	)
-	(wire
-		(pts
 			(xy 148.59 49.53) (xy 153.67 49.53)
 		)
 		(stroke
@@ -9085,16 +9006,6 @@
 	)
 	(wire
 		(pts
-			(xy 412.75 63.5) (xy 412.75 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5266fe9c-ae84-4dd1-9b00-ddbbd8a9ce3b")
-	)
-	(wire
-		(pts
 			(xy 320.04 201.93) (xy 327.66 201.93)
 		)
 		(stroke
@@ -9115,13 +9026,13 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 165.1) (xy 90.17 165.1)
+			(xy 33.02 35.56) (xy 38.1 35.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5321f14f-c8e5-4032-8f02-d0ba39789c70")
+		(uuid "55d3bd76-a43f-40a3-9de0-6cce440e120f")
 	)
 	(wire
 		(pts
@@ -9135,6 +9046,16 @@
 	)
 	(wire
 		(pts
+			(xy 381 73.66) (xy 394.97 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "594fee68-c581-43c8-b4cc-1ab1c68327e3")
+	)
+	(wire
+		(pts
 			(xy 381 73.66) (xy 381 77.47)
 		)
 		(stroke
@@ -9142,16 +9063,6 @@
 			(type default)
 		)
 		(uuid "5a37d7f7-95ee-42f2-914d-910bb110d0a3")
-	)
-	(wire
-		(pts
-			(xy 38.1 205.74) (xy 50.8 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5adf3819-981d-4889-a223-7308e3645a47")
 	)
 	(wire
 		(pts
@@ -9182,6 +9093,16 @@
 			(type default)
 		)
 		(uuid "5b933820-ea72-416e-81d1-85dd6b788bec")
+	)
+	(wire
+		(pts
+			(xy 38.1 198.12) (xy 50.8 198.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c7f3cec-75e5-40cf-b0d3-0488997bb43e")
 	)
 	(wire
 		(pts
@@ -9255,6 +9176,16 @@
 	)
 	(wire
 		(pts
+			(xy 33.02 30.48) (xy 38.1 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "650179de-6ca5-4001-acf1-a780c3918d3d")
+	)
+	(wire
+		(pts
 			(xy 339.09 201.93) (xy 339.09 207.01)
 		)
 		(stroke
@@ -9282,6 +9213,16 @@
 			(type default)
 		)
 		(uuid "660474f9-c2b6-4f9e-a2db-fca278382de6")
+	)
+	(wire
+		(pts
+			(xy 38.1 182.88) (xy 50.8 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6708d822-d67b-49ea-be69-28e9890a9914")
 	)
 	(wire
 		(pts
@@ -9325,16 +9266,6 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 203.2) (xy 50.8 203.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6b5191bf-9764-4eb6-8430-010eab931d71")
-	)
-	(wire
-		(pts
 			(xy 149.86 125.73) (xy 154.94 125.73)
 		)
 		(stroke
@@ -9362,6 +9293,16 @@
 			(type default)
 		)
 		(uuid "6cda99a7-d864-40ec-8bec-3574f53dbf5f")
+	)
+	(wire
+		(pts
+			(xy 33.02 27.94) (xy 38.1 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d27ac5f-5463-45fe-8fd9-6b39abe0b077")
 	)
 	(wire
 		(pts
@@ -9465,6 +9406,16 @@
 	)
 	(wire
 		(pts
+			(xy 33.02 55.88) (xy 38.1 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74fbc211-69dd-4a8c-baab-6d66d88794f3")
+	)
+	(wire
+		(pts
 			(xy 184.15 26.67) (xy 184.15 27.94)
 		)
 		(stroke
@@ -9485,7 +9436,7 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 139.7) (xy 298.45 128.27)
+			(xy 298.45 128.27) (xy 298.45 139.7)
 		)
 		(stroke
 			(width 0)
@@ -9595,6 +9546,16 @@
 	)
 	(wire
 		(pts
+			(xy 254 120.65) (xy 265.43 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "805a2417-8eda-4db3-b280-a60dae0f0c93")
+	)
+	(wire
+		(pts
 			(xy 260.35 147.32) (xy 260.35 152.4)
 		)
 		(stroke
@@ -9622,6 +9583,16 @@
 			(type default)
 		)
 		(uuid "84531459-f567-4819-a5fe-8355ff2c4f5e")
+	)
+	(wire
+		(pts
+			(xy 33.02 25.4) (xy 38.1 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85181c3d-e303-431a-9fc9-1c342f085f43")
 	)
 	(wire
 		(pts
@@ -10135,16 +10106,6 @@
 	)
 	(wire
 		(pts
-			(xy 398.78 54.61) (xy 398.78 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be7f40b4-ab38-4e9b-9a9a-a6ac9cbfe486")
-	)
-	(wire
-		(pts
 			(xy 327.66 201.93) (xy 327.66 208.28)
 		)
 		(stroke
@@ -10182,6 +10143,16 @@
 			(type default)
 		)
 		(uuid "c19fab81-b924-4f45-8555-27f5186a0262")
+	)
+	(wire
+		(pts
+			(xy 38.1 205.74) (xy 50.8 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2289925-6b8a-49cb-a16a-3432629438d7")
 	)
 	(wire
 		(pts
@@ -10262,6 +10233,26 @@
 			(type default)
 		)
 		(uuid "c908620e-a46e-4c50-8992-65d92ae4d9fe")
+	)
+	(wire
+		(pts
+			(xy 38.1 195.58) (xy 50.8 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca45d107-9b8d-42a1-84ea-f7704fc987b0")
+	)
+	(wire
+		(pts
+			(xy 33.02 33.02) (xy 38.1 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca7fe64c-6f0a-441c-ba46-00024be2623f")
 	)
 	(wire
 		(pts
@@ -10515,16 +10506,6 @@
 	)
 	(wire
 		(pts
-			(xy 394.97 73.66) (xy 381 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e3476084-b396-4b66-a1c5-34ea8fb81ef3")
-	)
-	(wire
-		(pts
 			(xy 162.56 30.48) (xy 179.07 30.48)
 		)
 		(stroke
@@ -10595,6 +10576,16 @@
 	)
 	(wire
 		(pts
+			(xy 81.28 165.1) (xy 90.17 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e710279b-4277-4229-b82a-a689a95dd035")
+	)
+	(wire
+		(pts
 			(xy 38.1 200.66) (xy 50.8 200.66)
 		)
 		(stroke
@@ -10645,16 +10636,6 @@
 	)
 	(wire
 		(pts
-			(xy 254 120.65) (xy 265.43 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ed7260d8-63bb-42ea-b76e-d25157aca9e7")
-	)
-	(wire
-		(pts
 			(xy 240.03 237.49) (xy 240.03 241.3)
 		)
 		(stroke
@@ -10695,16 +10676,6 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 182.88) (xy 50.8 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f099f008-1bce-4bcb-b3ab-be80939a382f")
-	)
-	(wire
-		(pts
 			(xy 284.48 237.49) (xy 284.48 241.3)
 		)
 		(stroke
@@ -10735,6 +10706,16 @@
 	)
 	(wire
 		(pts
+			(xy 33.02 64.77) (xy 38.1 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f41df34c-b9d1-48bf-ac47-442e152bd57f")
+	)
+	(wire
+		(pts
 			(xy 243.84 187.96) (xy 246.38 187.96)
 		)
 		(stroke
@@ -10742,16 +10723,6 @@
 			(type default)
 		)
 		(uuid "f8426014-515f-415f-8da1-adc4cfdf3f9d")
-	)
-	(wire
-		(pts
-			(xy 412.75 54.61) (xy 412.75 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f8f4c7c8-97cf-455f-a3a6-56bf039476a9")
 	)
 	(wire
 		(pts
@@ -10864,6 +10835,16 @@
 		(uuid "c971d298-9ec6-4dbd-a3da-4c17867b6d36")
 	)
 	(label "SD_{SWPWR}"
+		(at 33.02 43.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ec13085c-e32e-4884-803e-5e73fd0a0732")
+	)
+	(label "SD_{SWPWR}"
 		(at 400.05 27.94 90)
 		(effects
 			(font
@@ -10971,7 +10952,7 @@
 	)
 	(global_label "SD_{SCK}"
 		(shape input)
-		(at 38.1 182.88 180)
+		(at 38.1 203.2 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10981,7 +10962,7 @@
 		)
 		(uuid "0c91e702-51d9-4d6f-ba1c-9e0d527b0c7f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 29.5849 182.88 0)
+			(at 29.5849 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11014,6 +10995,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "SDA"
+		(shape input)
+		(at 33.02 64.77 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "126aff40-8b08-4eff-9201-37d114f09e96")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 26.4667 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -11089,6 +11094,30 @@
 			)
 		)
 	)
+	(global_label "SCL"
+		(shape input)
+		(at 33.02 62.23 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "25dd97e4-a60f-40a1-adbc-f6f22cbd8a84")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 26.5272 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "SD_{POCI}"
 		(shape input)
 		(at 328.93 46.99 180)
@@ -11126,30 +11155,6 @@
 		(uuid "289c824d-42c6-43f4-8ffb-1233d29976c0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 27.5553 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "SD_{~{CS}}"
-		(shape input)
-		(at 38.1 205.74 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "2a6fa3b8-6cf3-4e7d-b040-b50132e59a03")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 30.6009 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11235,7 +11240,7 @@
 	)
 	(global_label "SD_{PICO}"
 		(shape input)
-		(at 38.1 203.2 180)
+		(at 38.1 182.88 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11245,7 +11250,7 @@
 		)
 		(uuid "33889fc4-d813-4ab4-beaf-b0c1e16a35e0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 29.0043 203.2 0)
+			(at 29.0043 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11401,9 +11406,33 @@
 			)
 		)
 	)
+	(global_label "GPS_{RX}"
+		(shape input)
+		(at 33.02 58.42 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "46cc61aa-3a67-4915-800e-9a46598e607b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 24.2509 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "SD_{POCI}"
 		(shape input)
-		(at 38.1 180.34 180)
+		(at 38.1 205.74 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11413,7 +11442,7 @@
 		)
 		(uuid "48413bf7-e35b-42b6-b443-2e3623d54779")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 29.0043 180.34 0)
+			(at 29.0043 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11977,6 +12006,30 @@
 			)
 		)
 	)
+	(global_label "GPS_{TX}"
+		(shape input)
+		(at 33.02 55.88 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bb206b99-6632-4e33-9a0f-f84e81501063")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 24.4928 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "SD_{~{CARDDET}}"
 		(shape input)
 		(at 90.17 165.1 0)
@@ -12145,6 +12198,30 @@
 			)
 		)
 	)
+	(global_label "SD_{~{CS}}"
+		(shape input)
+		(at 38.1 180.34 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "df88a55c-c3a8-481f-acc2-a2c2aa263df9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 30.6009 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "SDA"
 		(shape input)
 		(at 261.62 130.81 180)
@@ -12300,7 +12377,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0176b32e-029e-4e83-9022-5aa83247233e")
-		(property "Reference" "#PWR020"
+		(property "Reference" "#PWR026"
 			(at 182.88 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -12360,7 +12437,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR020")
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
@@ -12948,10 +13025,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "03489258-ce04-4a60-ad3d-1fc734946f7a")
 		(property "Reference" "J3"
@@ -12974,7 +13051,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical"
 			(at 270.51 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13053,6 +13130,125 @@
 		)
 	)
 	(symbol
+		(lib_id "JLCImport:TS24CA")
+		(at 231.14 237.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0530f1c4-c2fa-4567-be02-02f82cf05040")
+		(property "Reference" "SW4"
+			(at 231.14 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RESET"
+			(at 231.14 233.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "JLCImport:TS24CA"
+			(at 231.14 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2404241539_SHOU-HAN-TS24CA_C393942.pdf"
+			(at 231.14 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "-20℃~+70℃ 1.6N 1.9mm 12V 20 thousand cycles 3.5mm 4.7mm 50mA Black No Rectangular Button SMD(SMT) Tab SPST Surface Mount, Right Angle Without Bracket SMD,4.6x1.8mm Tactile Switches ROHS"
+			(at 231.14 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C393942"
+			(at 231.14 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "SHOU HAN"
+			(at 231.14 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" "TS24CA"
+			(at 231.14 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "712487ea-13d7-46e5-ac88-51f3f657140b")
+		)
+		(pin "4"
+			(uuid "5cb182c2-9159-4dda-8d9c-11e8677107ea")
+		)
+		(pin "1"
+			(uuid "d5087671-af15-4c32-8801-ae7e79c1c0eb")
+		)
+		(pin "3"
+			(uuid "e04b627b-f21b-471b-94a7-6666d667567d")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "SW4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
 		(at 175.26 243.84 0)
 		(unit 1)
@@ -13063,7 +13259,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "05cbd4a7-a398-479b-b44e-e8f5ad2a13ec")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR023"
 			(at 175.26 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -13123,7 +13319,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR017")
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -15814,7 +16010,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "13a59416-48cf-4259-918f-fa501fd0e55f")
-		(property "Reference" "#PWR077"
+		(property "Reference" "#PWR083"
 			(at 406.4 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15874,7 +16070,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR077")
+					(reference "#PWR083")
 					(unit 1)
 				)
 			)
@@ -16948,6 +17144,83 @@
 		)
 	)
 	(symbol
+		(lib_id "SparkFun-Connector:TestPoint_1.25mm")
+		(at 38.1 58.42 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1611e5c5-de89-47e7-adc3-342ac0ec4226")
+		(property "Reference" "TP11"
+			(at 45.72 58.42 90)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.25mm"
+			(at 34.29 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SparkFun-Connector:TestPoint-1.25mm"
+			(at 31.75 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test Point"
+			(at 27.94 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3931a4e0-ea15-43ee-a804-42aecf8fe8d6")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "TP11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "SparkFun-Resistor:10k_0402")
 		(at 195.58 182.88 90)
 		(unit 1)
@@ -17481,8 +17754,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Custom:TS24CA250GF013")
-		(at 275.59 234.95 0)
+		(lib_id "SparkFun-Connector:TestPoint_1.25mm")
+		(at 38.1 64.77 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17490,31 +17763,19 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1b3df14e-f1da-46df-b061-ae8662a5dcb2")
-		(property "Reference" "SW3"
-			(at 274.3199 231.14 90)
+		(uuid "181cbea9-2308-42a8-ab3d-e8ea68769ae6")
+		(property "Reference" "TP13"
+			(at 45.72 64.77 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "USR\\BOOT"
-			(at 277.114 231.14 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Custon:SW-SMD_L4.7-W3.5-P3.35-EH"
-			(at 275.59 245.11 0)
+		(property "Value" "1.25mm"
+			(at 34.29 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17524,8 +17785,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C5373430.pdf"
-			(at 275.59 247.65 0)
+		(property "Footprint" "SparkFun-Connector:TestPoint-1.25mm"
+			(at 31.75 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17535,8 +17796,8 @@
 				)
 			)
 		)
-		(property "Description" "-25℃~+70℃ 1.9mm 12V 2.5N 3.5mm 30,000 cycles 4.7mm 50mA Black No Rectangular Button (SMT) Tab SPST Surface Mount, Right Angle Without Bracket"
-			(at 275.59 234.95 0)
+		(property "Datasheet" ""
+			(at 30.48 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17546,437 +17807,8 @@
 				)
 			)
 		)
-		(property "Tolerance" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage" "12V"
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C5373430"
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "SHOU HAN"
-			(at 275.59 250.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "TS24CA 250gf 013"
-			(at 275.59 252.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "SMD"
-			(at 275.59 247.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLC Library" "Extended"
-			(at 275.59 247.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "AVAILABILITY" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Continuous Drain Current (Id)" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current Rating" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DC Resistance" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DetVal" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Drain Source Voltage (Vdss)" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Input Capacitance (Ciss@Vds)" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLCPCB" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MF" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MP" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Minimum Cathode Current For Regulation" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Name2" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Operating Temperature" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Current" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Type" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Voltage" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PACKAGE" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PRICE" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power Dissipation (Pd)" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Total Gate Charge (Qg@Vgs)" ""
-			(at 275.59 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Type" ""
-			(at 275.59 234.95 90)
+		(property "Description" "Test Point"
+			(at 27.94 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17987,21 +17819,91 @@
 			)
 		)
 		(pin "1"
-			(uuid "dbcc25e1-3cad-49ea-8db5-9119653fce9c")
-		)
-		(pin "2"
-			(uuid "7af1336b-4295-4c8b-94c0-1e540ab61e31")
-		)
-		(pin "3"
-			(uuid "7a2dcce6-0e48-4a92-94da-73f1f7c2a564")
-		)
-		(pin "4"
-			(uuid "64fae4f1-bfbe-4a9d-b89d-bd561e26483b")
+			(uuid "a61e55fd-c4d0-4bfe-98e5-e48c2d85849c")
 		)
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "SW3")
+					(reference "TP13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 33.02 27.94 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1bd2a3dc-1b7e-49a4-a97e-6c151011f5e1")
+		(property "Reference" "#PWR04"
+			(at 36.83 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 29.21 27.9399 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 33.02 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 33.02 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9145eea0-55c1-483b-8907-e64c8b3d23ca")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "#PWR04")
 					(unit 1)
 				)
 			)
@@ -18074,7 +17976,7 @@
 				)
 			)
 		)
-		(property "LCSC" " C2913198"
+		(property "LCSC" "C2913198"
 			(at 66.04 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -18646,7 +18548,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1d2de9b1-926f-481e-9a8f-b53bc3154c23")
-		(property "Reference" "#PWR018"
+		(property "Reference" "#PWR024"
 			(at 179.07 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -18706,7 +18608,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR018")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -18723,7 +18625,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "223714f3-533a-4186-b7bd-d5c191fb1d11")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR021"
 			(at 158.75 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -18783,7 +18685,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR015")
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -18926,7 +18828,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C485517 "
+		(property "LCSC" "C485517"
 			(at 360.68 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -19379,7 +19281,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "29149c49-90c7-4673-9139-3a6ffe2b4c1c")
-		(property "Reference" "#PWR032"
+		(property "Reference" "#PWR038"
 			(at 252.73 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -19439,7 +19341,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR032")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -19456,7 +19358,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "29ebb4a7-a5fa-4417-9e4b-48c2aea615ef")
-		(property "Reference" "#PWR04"
+		(property "Reference" "#PWR010"
 			(at 34.29 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -19516,7 +19418,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR04")
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -20739,7 +20641,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "31780e89-67d7-441d-8e04-ab7c8acfe2f2")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR018"
 			(at 153.67 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -20799,7 +20701,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR012")
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -20816,7 +20718,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "31b30d60-f8e2-4028-886c-53c222a259dc")
-		(property "Reference" "#PWR071"
+		(property "Reference" "#PWR077"
 			(at 383.54 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -20876,7 +20778,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR071")
+					(reference "#PWR077")
 					(unit 1)
 				)
 			)
@@ -20893,7 +20795,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "32c7d434-83cd-4e38-aa1e-1dc9331895ea")
-		(property "Reference" "#PWR065"
+		(property "Reference" "#PWR071"
 			(at 370.84 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -20953,7 +20855,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR065")
+					(reference "#PWR071")
 					(unit 1)
 				)
 			)
@@ -20971,7 +20873,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "32dbb9da-3f60-4574-bc4c-733448863b54")
-		(property "Reference" "#PWR040"
+		(property "Reference" "#PWR046"
 			(at 285.75 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -21032,7 +20934,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR040")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -21050,7 +20952,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "35e65196-2f78-4eb7-9d87-a1daf1e92b2f")
-		(property "Reference" "#PWR047"
+		(property "Reference" "#PWR053"
 			(at 327.66 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -21110,7 +21012,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR047")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -21127,7 +21029,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3a747f1b-71d4-4761-9096-8889cc2aa141")
-		(property "Reference" "#PWR055"
+		(property "Reference" "#PWR061"
 			(at 339.09 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -21187,7 +21089,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR055")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -21204,7 +21106,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3a9f5b1f-5ec0-4c7b-82c0-b0d8fe5db231")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR019"
 			(at 156.21 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -21264,7 +21166,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR013")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -21806,6 +21708,83 @@
 		)
 	)
 	(symbol
+		(lib_id "SparkFun-PowerSymbol:3.3V")
+		(at 33.02 35.56 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3c3893f1-7681-4c91-877f-d816b3e9d531")
+		(property "Reference" "#PWR07"
+			(at 36.83 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3V_{QWIIC}"
+			(at 25.4 35.56 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 33.02 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 33.02 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9d93a78f-4020-4ee8-b61b-511131840e05")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "#PWR07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
 		(at 21.59 254 0)
 		(unit 1)
@@ -21899,7 +21878,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4000810c-ca54-4ac4-af68-c3e6e48f01be")
-		(property "Reference" "#PWR03"
+		(property "Reference" "#PWR09"
 			(at 34.29 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -21959,7 +21938,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR03")
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -22647,7 +22626,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4449cf7f-dd70-4268-aae4-79e41a526f56")
-		(property "Reference" "#PWR067"
+		(property "Reference" "#PWR073"
 			(at 373.38 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -22707,7 +22686,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR067")
+					(reference "#PWR073")
 					(unit 1)
 				)
 			)
@@ -22724,7 +22703,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "45d36287-de89-4d83-8594-6f9024111813")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR068"
 			(at 370.84 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -22784,7 +22763,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR062")
+					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -23368,6 +23347,39 @@
 		)
 		(property "PROD_ID" "IC-13419"
 			(at 164.084 219.964 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15134"
+			(at 163.83 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LIS3DHTR"
+			(at 163.83 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "STMicroelectronics"
+			(at 163.83 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23978,7 +23990,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4a5f2815-a8c2-4411-b0f6-2366cd47a2fa")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR025"
 			(at 181.61 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -24038,7 +24050,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR019")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -24577,7 +24589,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4f6d8c50-a04e-40c2-9832-f0999fd918c8")
-		(property "Reference" "#PWR025"
+		(property "Reference" "#PWR031"
 			(at 200.66 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -24637,7 +24649,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR025")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -24654,7 +24666,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5165cc0e-d979-4f7f-83d1-5e0d6e274d39")
-		(property "Reference" "#PWR026"
+		(property "Reference" "#PWR032"
 			(at 204.47 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -24714,7 +24726,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR026")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -25265,7 +25277,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "526ee100-a7f5-460d-9793-aaeaa6d762ea")
-		(property "Reference" "#PWR069"
+		(property "Reference" "#PWR075"
 			(at 381 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -25325,7 +25337,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR069")
+					(reference "#PWR075")
 					(unit 1)
 				)
 			)
@@ -25343,7 +25355,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "54930dd6-f0f4-499d-9d58-4080eaa92464")
-		(property "Reference" "#PWR08"
+		(property "Reference" "#PWR014"
 			(at 142.24 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -25403,7 +25415,84 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR08")
+					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-Connector:TestPoint_1.25mm")
+		(at 38.1 30.48 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "551df4e1-c1b7-4a9d-8b9c-295c03ef894c")
+		(property "Reference" "TP3"
+			(at 45.72 30.48 90)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.25mm"
+			(at 34.29 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SparkFun-Connector:TestPoint-1.25mm"
+			(at 31.75 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test Point"
+			(at 27.94 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ea04f5b2-d897-4805-a028-b50b65a1113f")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "TP3")
 					(unit 1)
 				)
 			)
@@ -25945,627 +26034,6 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB_Mod:503398-1892")
-		(at 369.57 41.91 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "59157cbf-cd4a-4325-8fc0-7c19119f2471")
-		(property "Reference" "J4"
-			(at 368.3 21.1582 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Micro_SD_Card_Det"
-			(at 368.3 23.4696 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "JLCPCB:503398-1892"
-			(at 421.64 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.hirose.com/en/product/document?clcode=&productname=&series=DM3&documenttype=Catalog&lang=en&documentid=D49662_en"
-			(at 372.11 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-25℃~+85℃ 1.28mm Connector and Ejector MicroSD Card (TF Card) Push-Push"
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field4" "Farnell"
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field5" "2358234"
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field6" "503398-1892"
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field7" "Molex"
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part Description" "-25℃~+85℃ Push-Push 1.28mm Connector and Ejector MicroSD Card (TF Card) SMD PC Card Sockets RoHS"
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field8" "UCON00512"
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C428492"
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "MOLEX"
-			(at 372.11 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "5033981892"
-			(at 372.11 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "SMD"
-			(at 372.11 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLC Library" "Extended"
-			(at 372.11 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "AVAILABILITY" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Continuous Drain Current (Id)" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current Rating" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DC Resistance" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DetVal" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Drain Source Voltage (Vdss)" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Input Capacitance (Ciss@Vds)" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLCPCB" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MF" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MP" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Minimum Cathode Current For Regulation" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Name2" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Operating Temperature" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Current" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Type" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Voltage" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PACKAGE" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PRICE" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power Dissipation (Pd)" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Total Gate Charge (Qg@Vgs)" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Type" ""
-			(at 369.57 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "69898529-63dc-429c-bdd5-3293a1c46042")
-		)
-		(pin "10"
-			(uuid "823b8fba-cb9b-4bd6-af1d-a6011b5ad9a3")
-		)
-		(pin "11"
-			(uuid "a62d1ff7-d1f6-4e22-a1d9-49eb3f60c61f")
-		)
-		(pin "2"
-			(uuid "2ba2bc46-f5af-4a58-8673-342a6084fa0e")
-		)
-		(pin "3"
-			(uuid "ba57c5f6-284c-4583-8ed9-402f74c72ba3")
-		)
-		(pin "4"
-			(uuid "371480e3-a008-4b15-9865-9c4cd6245c2e")
-		)
-		(pin "5"
-			(uuid "b3289874-a02f-4f9c-bdac-b92b2bf95baf")
-		)
-		(pin "6"
-			(uuid "0ac59975-428f-4784-81e3-7629ee3dad82")
-		)
-		(pin "7"
-			(uuid "c2fb54e8-3f5c-4153-86a8-ff94b8b34c28")
-		)
-		(pin "8"
-			(uuid "9d0fe927-a19e-4e1d-ba2e-ce2bc6da798e")
-		)
-		(pin "9"
-			(uuid "efd82944-8923-4517-91ef-120aa7628033")
-		)
-		(pin "14"
-			(uuid "6878ea45-9091-4034-bd3a-2e8a6526dadc")
-		)
-		(pin "13"
-			(uuid "e3aae61a-72c1-435a-948b-deb02d98ae1f")
-		)
-		(pin "12"
-			(uuid "b530db41-584b-4e84-82c4-5ff98247f45a")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "J4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
 		(at 339.09 90.17 0)
 		(unit 1)
@@ -26576,7 +26044,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5a12fca2-87b8-4d34-98c5-fd7181a6fa89")
-		(property "Reference" "#PWR053"
+		(property "Reference" "#PWR059"
 			(at 339.09 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -26636,7 +26104,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR053")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -27188,7 +26656,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5d46220b-988c-4756-8334-c4ac38a8af84")
-		(property "Reference" "#PWR034"
+		(property "Reference" "#PWR040"
 			(at 266.7 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -27248,7 +26716,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR034")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -27708,7 +27176,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5d87b954-89da-434d-b2fc-8e898ac65c63")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR072"
 			(at 373.38 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -27768,7 +27236,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR066")
+					(reference "#PWR072")
 					(unit 1)
 				)
 			)
@@ -27785,7 +27253,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5f24da4a-a95f-46e0-9864-4130c83739b2")
-		(property "Reference" "#PWR070"
+		(property "Reference" "#PWR076"
 			(at 381 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -27845,7 +27313,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR070")
+					(reference "#PWR076")
 					(unit 1)
 				)
 			)
@@ -27862,7 +27330,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "60a44ceb-230d-467e-a411-98b15af69a75")
-		(property "Reference" "#PWR027"
+		(property "Reference" "#PWR033"
 			(at 222.25 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -27922,7 +27390,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR027")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -27940,7 +27408,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6242bcaa-0f44-4159-b836-ca0b227db4d7")
-		(property "Reference" "#PWR049"
+		(property "Reference" "#PWR055"
 			(at 327.66 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -28000,7 +27468,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR049")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -28017,7 +27485,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "63420bc0-9d4a-4caa-92d5-f499ab9f0475")
-		(property "Reference" "#PWR042"
+		(property "Reference" "#PWR048"
 			(at 312.42 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -28077,7 +27545,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR042")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -28094,7 +27562,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "63b62649-6eff-443b-8571-64537f6ead93")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR066"
 			(at 360.68 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -28154,7 +27622,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR060")
+					(reference "#PWR066")
 					(unit 1)
 				)
 			)
@@ -29161,7 +28629,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6b50a009-b489-4a12-bbe3-aab60f1016c6")
-		(property "Reference" "#PWR074"
+		(property "Reference" "#PWR080"
 			(at 400.05 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -29221,7 +28689,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR074")
+					(reference "#PWR080")
 					(unit 1)
 				)
 			)
@@ -29238,7 +28706,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6d111feb-8926-4a8f-a6d5-801e90523e62")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR015"
 			(at 143.51 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -29298,7 +28766,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR09")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -29891,7 +29359,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6df05271-0cb0-445c-8aa7-2a7093705ec5")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR063"
 			(at 351.79 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -29951,7 +29419,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR057")
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -30502,7 +29970,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6e559853-6811-48fc-9ba6-9dbce64526c4")
-		(property "Reference" "#PWR068"
+		(property "Reference" "#PWR074"
 			(at 381 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -30562,7 +30030,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR068")
+					(reference "#PWR074")
 					(unit 1)
 				)
 			)
@@ -31112,7 +30580,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "70bef02b-653d-4a36-a4f1-21826f35b5d0")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR070"
 			(at 370.84 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -31172,7 +30640,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR064")
+					(reference "#PWR070")
 					(unit 1)
 				)
 			)
@@ -32256,7 +31724,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "75fc53da-f40c-48dc-802d-b4f6de9fdeef")
-		(property "Reference" "#PWR075"
+		(property "Reference" "#PWR081"
 			(at 403.86 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -32316,16 +31784,15 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR075")
+					(reference "#PWR081")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_name "TS24CA250GF013_1")
-		(lib_id "Custom:TS24CA250GF013")
-		(at 237.49 185.42 0)
+		(lib_id "SparkFun-PowerSymbol:3.3V")
+		(at 33.02 33.02 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -32333,31 +31800,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "788ad213-ceec-4904-a203-8fb7e0f5668a")
-		(property "Reference" "SW2"
-			(at 236.2199 181.61 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "RESET"
-			(at 239.014 181.61 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Custon:SW-SMD_L4.7-W3.5-P3.35-EH"
-			(at 237.49 195.58 0)
+		(uuid "7748ea08-ff39-4be2-a78e-78156be40e68")
+		(property "Reference" "#PWR06"
+			(at 36.83 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32367,524 +31812,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C5373430.pdf"
-			(at 237.49 198.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-25℃~+70℃ 1.9mm 12V 2.5N 3.5mm 30,000 cycles 4.7mm 50mA Black No Rectangular Button (SMT) Tab SPST Surface Mount, Right Angle Without Bracket"
-			(at 237.49 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part Description" "Tact switch"
-			(at 237.49 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage" "12V"
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C5373430"
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "SHOU HAN"
-			(at 237.49 200.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "TS24CA 250gf 013"
-			(at 237.49 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "SMD"
-			(at 237.49 198.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLC Library" "Extended"
-			(at 237.49 198.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "AVAILABILITY" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Continuous Drain Current (Id)" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current Rating" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DC Resistance" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DetVal" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Drain Source Voltage (Vdss)" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Input Capacitance (Ciss@Vds)" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLCPCB" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MF" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MP" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Minimum Cathode Current For Regulation" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Name2" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Operating Temperature" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Current" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Type" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Voltage" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PACKAGE" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PRICE" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power Dissipation (Pd)" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Total Gate Charge (Qg@Vgs)" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Type" ""
-			(at 237.49 185.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "185025bf-6130-49ec-be60-20071c5edd1a")
-		)
-		(pin "2"
-			(uuid "be1d76a7-c2b4-4856-b034-d862eb7cf0b5")
-		)
-		(pin "4"
-			(uuid "66d3b6ed-6842-4b91-8968-ce384d3a02ed")
-		)
-		(pin "3"
-			(uuid "133bd931-2bc6-48b7-9576-fa3af8f1327f")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "SW2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 337.82 62.23 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "79770637-1339-4e3c-aec3-67f16c765fc8")
-		(property "Reference" "#PWR052"
-			(at 337.82 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 337.947 66.6242 0)
+		(property "Value" "3.3V_{GPS}"
+			(at 26.67 33.02 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32894,7 +31823,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 337.82 62.23 0)
+			(at 33.02 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32905,7 +31834,203 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 337.82 62.23 0)
+			(at 33.02 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 33.02 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "666597cb-63e9-4729-9846-77a8dfe5e924")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "#PWR06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCImport:TS24CA")
+		(at 275.59 237.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "78004caf-9154-4e30-9da3-83b8a9b3d6e4")
+		(property "Reference" "SW1"
+			(at 275.59 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USER"
+			(at 275.59 233.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "JLCImport:TS24CA"
+			(at 275.59 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2404241539_SHOU-HAN-TS24CA_C393942.pdf"
+			(at 275.59 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "-20℃~+70℃ 1.6N 1.9mm 12V 20 thousand cycles 3.5mm 4.7mm 50mA Black No Rectangular Button SMD(SMT) Tab SPST Surface Mount, Right Angle Without Bracket SMD,4.6x1.8mm Tactile Switches ROHS"
+			(at 275.59 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C393942"
+			(at 275.59 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "SHOU HAN"
+			(at 275.59 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" "TS24CA"
+			(at 275.59 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "78f82b48-d5a1-4afb-ba20-df2579518136")
+		)
+		(pin "1"
+			(uuid "fbcf10ae-187c-4754-a39c-cf5d6a25e3eb")
+		)
+		(pin "3"
+			(uuid "07d7a89f-52f8-41d7-a9d5-22e3c51d7fb1")
+		)
+		(pin "4"
+			(uuid "8fb70564-df4d-41ae-9154-f11771419558")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "SW1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 398.78 62.23 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "79770637-1339-4e3c-aec3-67f16c765fc8")
+		(property "Reference" "#PWR058"
+			(at 398.78 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 398.907 66.6242 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 398.78 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 398.78 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32916,7 +32041,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 337.82 62.23 0)
+			(at 398.78 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32932,7 +32057,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR052")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -33017,6 +32142,28 @@
 				)
 			)
 		)
+		(property "MPN" "BAT54C-QR"
+			(at 224.79 187.96 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Nexperia"
+			(at 224.79 187.96 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "e619f449-9117-4288-96cf-e7b79c807361")
 		)
@@ -33030,6 +32177,83 @@
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
 					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-Connector:TestPoint_1.25mm")
+		(at 38.1 62.23 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7b1624bc-96d7-45ac-af4e-d8cd12958ec1")
+		(property "Reference" "TP12"
+			(at 45.72 62.23 90)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.25mm"
+			(at 34.29 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SparkFun-Connector:TestPoint-1.25mm"
+			(at 31.75 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test Point"
+			(at 27.94 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3dd0c079-ccc9-4579-b389-5cfcb102949c")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "TP12")
 					(unit 1)
 				)
 			)
@@ -33717,7 +32941,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7ca7f263-0839-45ed-837c-3c2ac49b6eb7")
-		(property "Reference" "#PWR059"
+		(property "Reference" "#PWR065"
 			(at 355.6 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -33777,7 +33001,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR059")
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -33795,7 +33019,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "806669d5-4a54-4042-a452-7239573be703")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR043"
 			(at 285.75 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -33856,7 +33080,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR037")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -34407,7 +33631,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "84fc03ac-0cf3-4201-8859-e9eb7282b62b")
-		(property "Reference" "#PWR063"
+		(property "Reference" "#PWR069"
 			(at 370.84 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -34467,7 +33691,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR063")
+					(reference "#PWR069")
 					(unit 1)
 				)
 			)
@@ -34484,7 +33708,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8904333d-af1f-44fe-9656-3020bb472d84")
-		(property "Reference" "#PWR028"
+		(property "Reference" "#PWR034"
 			(at 240.03 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -34544,7 +33768,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR028")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -34561,7 +33785,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8a4aedc4-b3f5-4fd0-9805-392b1691ba53")
-		(property "Reference" "#PWR021"
+		(property "Reference" "#PWR027"
 			(at 184.15 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -34621,7 +33845,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR021")
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -34638,7 +33862,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8cfc09e4-d917-4c3c-80bb-8316d1cebb7d")
-		(property "Reference" "#PWR06"
+		(property "Reference" "#PWR012"
 			(at 66.04 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -34698,7 +33922,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR06")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -34715,7 +33939,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8d809ea3-103e-4cfa-90f8-7bc3eff25056")
-		(property "Reference" "#PWR07"
+		(property "Reference" "#PWR013"
 			(at 143.51 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -34775,7 +33999,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR07")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -34882,7 +34106,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C307331"
+		(property "LCSC" "C15195"
 			(at 267.97 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -34904,7 +34128,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KB54PNC"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 281.94 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -35326,7 +34550,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8f45c6d4-27a7-4edc-95e2-9a3beee8b370")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR022"
 			(at 158.75 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -35386,7 +34610,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR016")
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -36020,7 +35244,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "92589169-1c4c-4605-a401-f727e78b0668")
-		(property "Reference" "#PWR051"
+		(property "Reference" "#PWR057"
 			(at 328.93 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -36080,7 +35304,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR051")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -36609,6 +35833,83 @@
 		)
 	)
 	(symbol
+		(lib_id "SparkFun-PowerSymbol:3.3V")
+		(at 33.02 30.48 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "968ac57f-426f-4c93-9d0f-a14802786235")
+		(property "Reference" "#PWR05"
+			(at 36.83 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3V"
+			(at 27.686 30.48 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 33.02 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 33.02 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5930f7d1-4ee1-4c14-b114-2d314bf2f9bd")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 327.66 129.54 0)
 		(unit 1)
@@ -36620,7 +35921,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "968c40b5-0279-478f-938a-2c603f60fb68")
-		(property "Reference" "#PWR048"
+		(property "Reference" "#PWR054"
 			(at 327.66 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -36680,7 +35981,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR048")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -37232,7 +36533,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9b0f231a-590f-4764-bd2b-4556b01f756c")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR041"
 			(at 276.86 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -37292,7 +36593,84 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR035")
+					(reference "#PWR041")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-Connector:TestPoint_1.25mm")
+		(at 38.1 33.02 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9b4bea8e-6aa6-4088-b4ab-31e1bb94a760")
+		(property "Reference" "TP4"
+			(at 45.72 33.02 90)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.25mm"
+			(at 34.29 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SparkFun-Connector:TestPoint-1.25mm"
+			(at 31.75 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test Point"
+			(at 27.94 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5176ad1d-16c8-4b12-b268-fd9413fded42")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -37435,7 +36813,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C485517 "
+		(property "LCSC" "C485517"
 			(at 350.52 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -37878,6 +37256,83 @@
 		)
 	)
 	(symbol
+		(lib_id "SparkFun-Connector:TestPoint_1.25mm")
+		(at 38.1 27.94 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9cf6a994-2ecc-476c-a003-577137c3cc5f")
+		(property "Reference" "TP2"
+			(at 45.72 27.94 90)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.25mm"
+			(at 34.29 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SparkFun-Connector:TestPoint-1.25mm"
+			(at 31.75 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test Point"
+			(at 27.94 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a453f9a2-45eb-442a-b3cf-992896e712e1")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "TP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
 		(at 363.22 218.44 0)
 		(unit 1)
@@ -37888,7 +37343,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9d435013-c86f-412b-bf1d-fc2b741604b5")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR067"
 			(at 363.22 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -37948,16 +37403,15 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR061")
+					(reference "#PWR067")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_name "TS24CA250GF013_1")
-		(lib_id "Custom:TS24CA250GF013")
-		(at 231.14 234.95 0)
+		(lib_id "SparkFun-Connector:TestPoint_1.25mm")
+		(at 38.1 43.18 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -37965,31 +37419,19 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9f9b660f-f777-49e1-8010-2be30c7b6601")
-		(property "Reference" "SW1"
-			(at 229.8699 231.14 90)
+		(uuid "9d909485-8acb-47d9-8e1b-e7d4f5fb4e7e")
+		(property "Reference" "TP7"
+			(at 45.72 43.18 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "RESET"
-			(at 232.664 231.14 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Custon:SW-SMD_L4.7-W3.5-P3.35-EH"
-			(at 231.14 245.11 0)
+		(property "Value" "1.25mm"
+			(at 34.29 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37999,8 +37441,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C5373430.pdf"
-			(at 231.14 247.65 0)
+		(property "Footprint" "SparkFun-Connector:TestPoint-1.25mm"
+			(at 31.75 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38010,8 +37452,8 @@
 				)
 			)
 		)
-		(property "Description" "-25℃~+70℃ 1.9mm 12V 2.5N 3.5mm 30,000 cycles 4.7mm 50mA Black No Rectangular Button (SMT) Tab SPST Surface Mount, Right Angle Without Bracket"
-			(at 231.14 234.95 0)
+		(property "Datasheet" ""
+			(at 30.48 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38021,448 +37463,8 @@
 				)
 			)
 		)
-		(property "Part Description" "Tact switch"
-			(at 231.14 234.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage" "12V"
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C5373430"
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "SHOU HAN"
-			(at 231.14 250.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "TS24CA 250gf 013"
-			(at 231.14 252.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "SMD"
-			(at 231.14 247.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLC Library" "Extended"
-			(at 231.14 247.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "AVAILABILITY" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Continuous Drain Current (Id)" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current Rating" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DC Resistance" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DetVal" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Drain Source Voltage (Vdss)" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Input Capacitance (Ciss@Vds)" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLCPCB" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MF" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MP" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Minimum Cathode Current For Regulation" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Name2" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Operating Temperature" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Current" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Type" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Voltage" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PACKAGE" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PRICE" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power Dissipation (Pd)" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Total Gate Charge (Qg@Vgs)" ""
-			(at 231.14 234.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Type" ""
-			(at 231.14 234.95 90)
+		(property "Description" "Test Point"
+			(at 27.94 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38473,21 +37475,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0a0d1272-6312-42dc-9af0-2952814ec6cf")
-		)
-		(pin "2"
-			(uuid "6e748583-caee-4f94-a707-8d5e72ba7b3c")
-		)
-		(pin "4"
-			(uuid "7325a097-2e3f-423a-a8f2-f556a7bb8c6a")
-		)
-		(pin "3"
-			(uuid "03da0c2d-e967-4e0c-996e-73da745d1400")
+			(uuid "b1e56eef-dd35-4553-851f-bd4cb3b5a88a")
 		)
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "SW1")
+					(reference "TP7")
 					(unit 1)
 				)
 			)
@@ -39563,83 +38556,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 412.75 68.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a6793bd0-0c3f-418b-a771-2ee393e8cf9d")
-		(property "Reference" "#PWR078"
-			(at 412.75 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 412.877 72.9742 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 412.75 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 412.75 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 412.75 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3eb5f095-2281-44f2-8e53-d0a949c79b87")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR078")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "SparkFun-PowerSymbol:3.3V")
 		(at 284.48 226.06 0)
 		(unit 1)
@@ -39650,7 +38566,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "aa033288-b441-4c71-a581-d08410598d2b")
-		(property "Reference" "#PWR038"
+		(property "Reference" "#PWR044"
 			(at 284.48 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -39710,7 +38626,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR038")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -40244,473 +39160,6 @@
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
 					(reference "R7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SparkFun-Jumper:SolderJumper_2_Open")
-		(at 412.75 60.96 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ada67e52-ed27-4eb7-a8f5-1d7753080028")
-		(property "Reference" "JP3"
-			(at 415.29 59.6899 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" ""
-			(at 415.29 62.2299 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "SparkFun-Jumper:Jumper_2_NO"
-			(at 409.448 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 406.4 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 403.86 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "AVAILABILITY" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Continuous Drain Current (Id)" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current Rating" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DC Resistance" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DetVal" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Drain Source Voltage (Vdss)" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Input Capacitance (Ciss@Vds)" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLCPCB" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MF" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MP" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Minimum Cathode Current For Regulation" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Name2" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Operating Temperature" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Current" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Type" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Voltage" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PACKAGE" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PRICE" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power Dissipation (Pd)" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Total Gate Charge (Qg@Vgs)" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Type" ""
-			(at 412.75 60.96 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "d458f95e-8e50-4cc4-9fd5-bd2a1b9b3634")
-		)
-		(pin "1"
-			(uuid "ae6fb1b4-a797-4e31-94c7-639d9acfc273")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "JP3")
 					(unit 1)
 				)
 			)
@@ -41796,7 +40245,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "af430f95-0e4b-41d4-bf3e-e272632a5daa")
-		(property "Reference" "#PWR044"
+		(property "Reference" "#PWR050"
 			(at 323.85 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -41857,7 +40306,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR044")
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -41875,7 +40324,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b051649b-2587-43fc-8900-d09b019bd409")
-		(property "Reference" "#PWR050"
+		(property "Reference" "#PWR056"
 			(at 327.66 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -41935,7 +40384,84 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR050")
+					(reference "#PWR056")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-Connector:TestPoint_1.25mm")
+		(at 38.1 25.4 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b089a7e2-ce1a-4afa-9dbb-4717d77c6230")
+		(property "Reference" "TP1"
+			(at 45.72 25.4 90)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.25mm"
+			(at 34.29 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SparkFun-Connector:TestPoint-1.25mm"
+			(at 31.75 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test Point"
+			(at 27.94 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c930fc98-6971-4976-8b4e-4e282e66c334")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -41952,7 +40478,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b349068d-ad26-4461-b0f3-7629035af88f")
-		(property "Reference" "#PWR023"
+		(property "Reference" "#PWR029"
 			(at 195.58 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -42012,7 +40538,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR023")
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -42155,7 +40681,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C485517 "
+		(property "LCSC" "C485517"
 			(at 360.68 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -42598,6 +41124,125 @@
 		)
 	)
 	(symbol
+		(lib_id "JLCImport:TS24CA")
+		(at 237.49 187.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b62a6470-d75c-4463-b924-2a91d0694c45")
+		(property "Reference" "SW2"
+			(at 237.49 181.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR"
+			(at 237.49 184.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "JLCImport:TS24CA"
+			(at 237.49 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2404241539_SHOU-HAN-TS24CA_C393942.pdf"
+			(at 237.49 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "-20℃~+70℃ 1.6N 1.9mm 12V 20 thousand cycles 3.5mm 4.7mm 50mA Black No Rectangular Button SMD(SMT) Tab SPST Surface Mount, Right Angle Without Bracket SMD,4.6x1.8mm Tactile Switches ROHS"
+			(at 237.49 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C393942"
+			(at 237.49 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "SHOU HAN"
+			(at 237.49 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" "TS24CA"
+			(at 237.49 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cfefbb40-4c03-44ff-86f0-b06d45b56d47")
+		)
+		(pin "3"
+			(uuid "09b230b9-8731-4a4d-a64a-b68ceadd77d5")
+		)
+		(pin "4"
+			(uuid "889c05e5-4e51-4992-9f08-96e47faed83c")
+		)
+		(pin "2"
+			(uuid "4ea0082c-7f43-4dbd-ab40-cf674ee7fbd7")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "SW2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
 		(at 156.21 243.84 0)
 		(unit 1)
@@ -42608,7 +41253,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b66b14fa-a68f-4309-8704-8d691b7d59a9")
-		(property "Reference" "#PWR014"
+		(property "Reference" "#PWR020"
 			(at 156.21 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -42668,7 +41313,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR014")
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -44274,6 +42919,156 @@
 		)
 	)
 	(symbol
+		(lib_id "JLCImport:TF-01A")
+		(at 445.77 45.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bedf1645-1ed8-4796-81e4-d18ed9a44fc0")
+		(property "Reference" "Card1"
+			(at 451.7233 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TF-01A"
+			(at 451.7233 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "JLCImport:TF-01A"
+			(at 445.77 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_1811082127_Korean-Hroparts-Elec-TF-01A_C91145.pdf"
+			(at 445.77 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1.85mm Connector and Ejector MicroSD Card (TF Card) Push-Push With Locating Pins SMD SD Card / Memory Card Connector ROHS"
+			(at 445.77 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C91145"
+			(at 445.77 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Korean Hroparts Elec"
+			(at 445.77 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" "TF-01A"
+			(at 445.77 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "5"
+			(uuid "c84358b6-8bcc-4d66-ab7e-68fcea5e2274")
+		)
+		(pin "12"
+			(uuid "597e08a0-2e03-4f81-abff-d9eabbe96aac")
+		)
+		(pin "8"
+			(uuid "a528187d-43e1-4cdd-aa5e-2f78dcdf1c82")
+		)
+		(pin "2"
+			(uuid "46e205f2-8d6f-44a9-ae31-8d3530833b8e")
+		)
+		(pin "1"
+			(uuid "17468211-8122-4222-b517-10bc92aad150")
+		)
+		(pin "3"
+			(uuid "2fd9fa92-5a35-443e-a6bc-dcfa9342c53b")
+		)
+		(pin "6"
+			(uuid "67f58bc4-260b-45a0-8bd8-310183cab2b2")
+		)
+		(pin "9"
+			(uuid "f38d5225-77c1-420b-ac37-ae90071b38e0")
+		)
+		(pin "10"
+			(uuid "fa84e347-624b-4540-acba-5cde4e2bc837")
+		)
+		(pin "4"
+			(uuid "453daf0e-8177-465d-9cd4-838e70443500")
+		)
+		(pin "11"
+			(uuid "1e41a82c-3d33-4524-9b0d-49827032dd56")
+		)
+		(pin "7"
+			(uuid "f126a9c3-2995-4b9e-b362-24de547f6278")
+		)
+		(pin "13"
+			(uuid "22b7e34f-e4ea-470c-88b1-32dedb23e9c7")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "Card1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 243.84 139.7 0)
 		(unit 1)
@@ -44285,7 +43080,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c180339d-9810-48d9-aec3-fbfc58ec9037")
-		(property "Reference" "#PWR030"
+		(property "Reference" "#PWR036"
 			(at 243.84 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -44345,7 +43140,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR030")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -44363,7 +43158,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c26e2bb0-ddb2-4529-a36c-fef96b2672d7")
-		(property "Reference" "#PWR043"
+		(property "Reference" "#PWR049"
 			(at 323.85 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -44424,7 +43219,161 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR043")
+					(reference "#PWR049")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-Connector:TestPoint_1.25mm")
+		(at 38.1 55.88 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c3be2bf3-d478-499b-9956-4520c0f3bea0")
+		(property "Reference" "TP10"
+			(at 45.72 55.88 90)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.25mm"
+			(at 34.29 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SparkFun-Connector:TestPoint-1.25mm"
+			(at 31.75 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test Point"
+			(at 27.94 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1a495cc8-a41e-4c4f-af2b-d72a175e0233")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "TP10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:GND")
+		(at 33.02 25.4 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c54c8b09-bd8f-4ce7-9da8-b7d381f353e4")
+		(property "Reference" "#PWR03"
+			(at 26.67 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 26.67 25.4 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 33.02 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 33.02 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "291ad1e3-db0b-4cfe-a442-82ff51b845f9")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "#PWR03")
 					(unit 1)
 				)
 			)
@@ -44442,7 +43391,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c55625a1-c175-4f53-83ef-32af91d696bd")
-		(property "Reference" "#PWR046"
+		(property "Reference" "#PWR052"
 			(at 323.85 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -44503,7 +43452,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR046")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -45590,7 +44539,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cce68f42-f2f7-4011-8f30-83438698bdd5")
-		(property "Reference" "#PWR031"
+		(property "Reference" "#PWR037"
 			(at 246.38 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -45650,562 +44599,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR031")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 398.78 60.96 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d0e4f525-071e-42ac-a7f6-90a3e6bc3c73")
-		(property "Reference" "C25"
-			(at 402.59 59.6899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1000pF"
-			(at 402.59 62.2299 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
-			(at 399.7452 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10B102KB8NNNC_C1588.pdf"
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "1nF 50V X7R ±10%"
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" "±10%"
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field6" "CL10B102KB8NNNC"
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Field7" "Samsung Electro-Mechanics"
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C1588"
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part Description" "1nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CL10B102KB8NNNC"
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "0603"
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLC Library" "Basic"
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "AVAILABILITY" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Continuous Drain Current (Id)" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Current Rating" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DC Resistance" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DetVal" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Drain Source Voltage (Vdss)" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Input Capacitance (Ciss@Vds)" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLCPCB" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MF" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MP" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Minimum Cathode Current For Regulation" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Name2" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Operating Temperature" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Current" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Type" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Output Voltage" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PACKAGE" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PRICE" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Power Dissipation (Pd)" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Type" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Total Gate Charge (Qg@Vgs)" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Type" ""
-			(at 398.78 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a8fb022c-c14a-4d84-80cd-6ac60d03df05")
-		)
-		(pin "2"
-			(uuid "e08b1f90-5e1b-46a2-b56d-324f1d449222")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "C25")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -46756,7 +45150,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d400f664-8798-4a4e-85ef-f389bf585f54")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR017"
 			(at 149.86 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -46816,7 +45210,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR011")
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -46833,7 +45227,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d643b69d-7c1d-4c45-8412-b2a8cc2cd2b3")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR042"
 			(at 276.86 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -46893,7 +45287,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR036")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -46905,10 +45299,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "d666ceb0-40fd-4cea-8369-123dddfeed93")
 		(property "Reference" "J2"
@@ -46933,7 +45327,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
+		(property "Footprint" "Custon:Display_128x64_096_I2C"
 			(at 218.44 127 0)
 			(hide yes)
 			(show_name no)
@@ -47362,7 +45756,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d94bc7db-1f7f-4bb9-86ff-ea11eb9a90f9")
-		(property "Reference" "#PWR033"
+		(property "Reference" "#PWR039"
 			(at 257.81 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -47423,7 +45817,84 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR033")
+					(reference "#PWR039")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-PowerSymbol:3.3V")
+		(at 33.02 38.1 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d9d8da57-b3de-4fe3-965f-ea3325211fb6")
+		(property "Reference" "#PWR08"
+			(at 36.83 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "V_{LORA}"
+			(at 27.94 38.1 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 33.02 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 33.02 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7607f368-27f7-4235-912e-62c179acf559")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -47440,7 +45911,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "db2a300c-f766-49de-a485-76cb0e015e45")
-		(property "Reference" "#PWR022"
+		(property "Reference" "#PWR028"
 			(at 193.04 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -47500,7 +45971,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR022")
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -48039,7 +46510,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dbbe66cb-942a-46b9-846e-8a03a99b7d86")
-		(property "Reference" "#PWR029"
+		(property "Reference" "#PWR035"
 			(at 240.03 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -48099,84 +46570,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR029")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 398.78 68.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dc31d26e-f431-4c3e-afcb-e8b2e6aecbed")
-		(property "Reference" "#PWR073"
-			(at 398.78 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 398.78 72.898 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 398.78 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 398.78 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 398.78 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0bea1ad8-8e72-45c9-9e93-9ebfb5639d93")
-		)
-		(instances
-			(project "LoRanger"
-				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR073")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -48864,7 +47258,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ddd6d4e6-4bc4-4c75-a267-830fc7080feb")
-		(property "Reference" "#PWR056"
+		(property "Reference" "#PWR062"
 			(at 339.09 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -48924,7 +47318,84 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR056")
+					(reference "#PWR062")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-Connector:TestPoint_1.25mm")
+		(at 38.1 38.1 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dde9cc97-5db9-4a8e-aa14-e56b440f1182")
+		(property "Reference" "TP6"
+			(at 45.72 38.1 90)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.25mm"
+			(at 34.29 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SparkFun-Connector:TestPoint-1.25mm"
+			(at 31.75 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test Point"
+			(at 27.94 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a1b65db0-31ff-4c5d-a0b8-38336cb5dbe9")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "TP6")
 					(unit 1)
 				)
 			)
@@ -49600,7 +48071,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C485517 "
+		(property "LCSC" "C485517"
 			(at 353.06 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -50054,7 +48525,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e14825e3-3160-4f8d-abba-f334a149dfe0")
-		(property "Reference" "#PWR024"
+		(property "Reference" "#PWR030"
 			(at 195.58 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -50114,7 +48585,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR024")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -50131,7 +48602,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e1b8ba61-b675-43bf-ac39-8912be0197bf")
-		(property "Reference" "#PWR010"
+		(property "Reference" "#PWR016"
 			(at 143.51 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -50191,7 +48662,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR010")
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -50743,7 +49214,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ec1db67c-7548-4231-a4f7-c50835620598")
-		(property "Reference" "#PWR041"
+		(property "Reference" "#PWR047"
 			(at 298.45 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -50803,7 +49274,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR041")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -50821,7 +49292,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ef7336e1-9e4a-458b-afe8-c2880861d753")
-		(property "Reference" "#PWR045"
+		(property "Reference" "#PWR051"
 			(at 323.85 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -50882,7 +49353,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR045")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -50955,6 +49426,39 @@
 				)
 			)
 		)
+		(property "LCSC" "C182421"
+			(at 181.61 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TCA9517DR"
+			(at 181.61 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 181.61 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "86e4b5e5-7470-4713-b6a0-d3129714afc5")
 		)
@@ -50999,7 +49503,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f06ae081-45c7-4c84-9294-c56e898bd32f")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR045"
 			(at 284.48 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -51059,7 +49563,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR039")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -51076,7 +49580,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f2f12458-0e78-42e1-8381-dbfc47b619bd")
-		(property "Reference" "#PWR05"
+		(property "Reference" "#PWR011"
 			(at 66.04 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -51136,7 +49640,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR05")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -51153,7 +49657,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f590415b-0a77-40ce-89b1-28409834e892")
-		(property "Reference" "#PWR076"
+		(property "Reference" "#PWR082"
 			(at 403.86 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -51213,7 +49717,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR076")
+					(reference "#PWR082")
 					(unit 1)
 				)
 			)
@@ -51230,7 +49734,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f8c77ea2-0b71-4927-95c4-ec9e1863607d")
-		(property "Reference" "#PWR072"
+		(property "Reference" "#PWR078"
 			(at 393.7 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -51290,7 +49794,84 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR072")
+					(reference "#PWR078")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SparkFun-Connector:TestPoint_1.25mm")
+		(at 38.1 35.56 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f959380b-4fba-4f42-9814-b07a898dc527")
+		(property "Reference" "TP5"
+			(at 45.72 35.56 90)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.25mm"
+			(at 34.29 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SparkFun-Connector:TestPoint-1.25mm"
+			(at 31.75 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test Point"
+			(at 27.94 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3803a2c7-fdb7-44a3-877c-e27ea272fac7")
+		)
+		(instances
+			(project "LoRanger"
+				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
+					(reference "TP5")
 					(unit 1)
 				)
 			)
@@ -51841,7 +50422,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fda8feb2-64b0-4482-aeba-dad363b4e810")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR064"
 			(at 355.6 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -51901,7 +50482,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR058")
+					(reference "#PWR064")
 					(unit 1)
 				)
 			)
@@ -51918,7 +50499,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fe0f9dc9-290c-42b9-8aef-5d920f387349")
-		(property "Reference" "#PWR054"
+		(property "Reference" "#PWR060"
 			(at 339.09 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -51978,7 +50559,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
-					(reference "#PWR054")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)

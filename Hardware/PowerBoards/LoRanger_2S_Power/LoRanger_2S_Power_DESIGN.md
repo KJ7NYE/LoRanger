@@ -14,20 +14,24 @@ Schematic: `Hardware/PowerBoards/LoRanger_2S_Power/`.
 ```
 USB-C ─ TVS2200 ─ TPS25730S sink ─ AON7544 ×2 ─ VBUS_SW ─ ACFET/RBFET ─┐
  (CC1/CC2)        5–15 V, ≤3 A     (common drain)          (VAC1)       │
- (D+/D− ──────────────────────────────────────────── to interface)     ├─ BQ25798 ─ BAT+ ─ 10 mΩ ─ PACK+ ─ protected 2S pack
-V_EXT ─ TVS2200 ──────────────────────────────────── ACFET/RBFET ─────┘   │  (2S, 750 kHz)        (INA226)
-                                                       (VAC2)              │
-                                                                          SYS ─ TPS62933F ─ 5.17 V ─ interface
-                                                                                500 kHz FCCM
+ (D+/D− ──────────────────────────────────────────── to interface)     ├─ BQ25798 ─ BAT+ ─ 10 mΩ ─ PACK+ ─ 2 A fuse ─ J4.1 ─┐
+V_EXT ─ TVS2200 ──────────────────────────────────── ACFET/RBFET ─────┘   │  (2S, 750 kHz)        (INA226)                    │ 2S pack
+                                                       (VAC2)              │                     HY2120-AB, BQ29209   J4.2 ─┤ mid-tap
+                                                                          SYS ─ TPS62933F ─ 5.17 V ─ interface                │
+                                                                                500 kHz FCCM          GND (P−) ─ AON7544 ×2 ─ J4.3 ─┘
+                                                                                                                 (B−, PACK−)
 ```
 
-Cell over-voltage, under-voltage and over-current protection belong to the
-pack's own PCM; this board fits none.
+The pack is assumed unprotected. Cell protection is on this board: an HY2120-AB
+primary protector switching a low-side FET pair between the pack's negative
+(B−) and board ground (P−), a BQ29209 secondary over-voltage monitor that also
+balances, and a fuse in PACK+. See [Cell protection](#cell-protection).
 
-Everything that keeps the pack safe while charging — charge voltage, charge
-current, thermal qualification — runs from pin straps at power-on and works with
-the tracker's MCU dead and with no I2C traffic. I2C on this board is telemetry
-and power-off control, not a safety path.
+Everything that keeps the pack safe — cell protection, charge voltage, charge
+current, thermal qualification, balancing — is fixed in silicon or runs from pin
+straps at power-on, and works with the tracker's MCU dead and with no I2C
+traffic. I2C on this board is telemetry and power-off control, not a safety
+path.
 
 ---
 
@@ -42,9 +46,9 @@ sources. No firmware and no configuration load are involved.
 | Strap | Divider (from LDO_3V3) | Decode | Setting |
 |---|---|---|---|
 | ADCIN1 | 0 Ω to GND | 0 | minimum 5 V |
-| ADCIN2 | 10 kΩ / 47 kΩ | 5 | maximum 15 V |
+| ADCIN2 | 10 kΩ / 10 kΩ | 5 | maximum 15 V |
 | ADCIN3 | 0 Ω to GND | 0 | operating current 0 A |
-| ADCIN4 | 82 kΩ / 10 kΩ | 1 | maximum current 3 A |
+| ADCIN4 | 100 kΩ / 5.1 kΩ | 1 | maximum current 3 A |
 
 **15 V maximum** because nearly every PD charger offers 15 V, many skip 12 V, and
 9 V into an 8.4 V pack runs the charger in its buck-boost transition region. 15 V
@@ -54,6 +58,16 @@ capacitors.
 **3 A maximum** because 5 A needs an e-marked cable, and 45 W is well above any
 2S charge rate this board uses. **0 A operating current** means no capability
 mismatch is ever flagged, so weak sources are still accepted.
+
+The divider ratio, Rdown / (Rup + Rdown), decodes in fixed windows. ADCIN2 sits at
+0.50 in the 0.367–0.706 window and ADCIN4 at 0.049 in the 0.023–0.072 window,
+both near their window centres. ADCIN2 at decode 6 or 7 would negotiate 20 V.
+
+I2Ct_SCL and I2Ct_SDA run to the interface's I2C pins, so the TPS25730 sits on
+the tracker's main bus. Its target address is one of 0x20–0x23, selected by the
+ADCIN1/ADCIN2 decode. The part stretches SCL, which briefly holds the shared bus.
+Nothing safety-related depends on it: the sink negotiates from its straps alone,
+and charge limits stay with the BQ25798.
 
 The sink path is two AON7544 N-FETs in common-drain: one source on VBUS, driven
 by GATE_VBUS; the other on VBUS_SW, driven by GATE_VSYS. Each gate has a 15 V
@@ -106,10 +120,10 @@ state.
 | Pin | Setting | Result |
 |---|---|---|
 | PROG | 8.2 kΩ 1 % | 2S, 750 kHz |
-| TS | 5.23 kΩ from REGN, 30.1 kΩ to GND, TH1 | JEITA charge qualification |
+| TS | 5.1 kΩ from REGN, 30 kΩ to GND, TH1 on the pack | JEITA charge qualification |
 | BATP | 100 Ω to BAT+ | battery sense |
 | ILIM_HIZ | 0 Ω to REGN | input-current clamp ≈ 5 A, so the 3 A POR default governs |
-| /CE | GND | charge always enabled |
+| /CE | 100 kΩ to GND; 100 kΩ from BQ29209 OUT | charging enabled unless the secondary over-voltage trips |
 | /QON | interface pin 12 | ship-mode exit (see Power control) |
 | STAT | LED, 1 kΩ from REGN | charge status |
 | D+/D− | not connected | no BC1.2 detection |
@@ -117,9 +131,13 @@ state.
 | /INT | not connected | |
 
 PROG sets the power-on defaults for 2S: **1 A charge current, 8.4 V charge
-voltage, 7 V minimum system voltage.** The tracker can raise charge current over
-I2C, but any watchdog expiry or register reset returns the charger to these
-defaults. With no host, the pack charges at 1 A to 8.4 V.
+voltage, 7 V minimum system voltage.** Any watchdog expiry or register reset
+returns the charger to these defaults. With no host, the pack charges at 1 A to
+8.4 V.
+
+**1 A is also the ceiling.** All pack current runs through J4, an XH connector
+whose contacts are rated 3 A and whose crimps take 22 AWG at most. Firmware must
+not raise charge current above the default.
 
 750 kHz requires the 2.2 µH inductor; the 1.5 MHz setting only works with 1 µH.
 
@@ -131,12 +149,14 @@ The **JEITA** window suspends charging below roughly 0 °C and above roughly
 60 °C, with reduced current or voltage in the cool and warm bands. Its main job
 here is cold-charge inhibit on outdoor fixed installs.
 
-**TH1 is a 103AT-2 class NTC mounted on this board**, so it measures ambient
-air at the board, not the cells. On a pack sharing the enclosure that tracks
-cell temperature slowly but closely enough for cold inhibit. Board heat biases
-it warm: the BQ25798, its inductor and the TPS62933F all dissipate while
-charging, and a TH1 that reads warmer than the cells can allow charging of a
-pack that is still below 0 °C.
+**TH1 is a leaded 103AT-2 NTC on a 2-pin 0.1" header**, taped against a cell
+of the pack, so it measures the cells rather than the board. Both failure modes
+block charging: an open thermistor leaves TS at about 85 % of REGN through the
+divider, which reads as below the cold threshold, and a shorted one pulls TS to
+ground, which reads as hot. Confirm both at bringup.
+
+5.1 kΩ / 30 kΩ are Basic parts in place of TI's 5.24 kΩ / 30.31 kΩ. The JEITA
+thresholds shift by about 1 °C at the cold end and under 1 °C at the hot end.
 
 | Node | Capacitance | Rating |
 |---|---|---|
@@ -148,12 +168,142 @@ pack that is still below 0 °C.
 
 ---
 
+## Cell protection
+
+Three independent layers, none configurable and none dependent on I2C:
+
+| Layer | Part | Senses | Acts by | Threshold |
+|---|---|---|---|---|
+| Charger | BQ25798 | pack | regulating | 8.4 V pack (4.20 V/cell matched) |
+| Secondary | BQ29209 | each cell | OUT high → /CE high, charging suspended | 4.30 V ±10 mV, ~2 s delay |
+| Primary | HY2120-AB | each cell, FET drop | opening the cell-path FETs | 4.35 V over-charge, 2.30 V over-discharge, short circuit |
+| Fuse | 2 A, 3.0 A²s | pack current | opening | most over-current and short-circuit faults; protector or FET failure |
+
+The BQ29209 trips before the HY2120-AB's 4.325 V minimum over-charge threshold,
+so a drifting cell first suspends charging, with the FETs still closed and the
+tracker still running. The HY2120-AB disconnects only if that fails.
+
+### B− and P−
+
+The HY2120-AB is a low-side protector. Its two AON7544 FETs sit in
+common-drain between **PACK− (B−)**, the pack's negative at J4 pin 3, and
+**GND (P−)**, the board ground. The discharge FET has its source on B− and is
+driven by OD; the charge FET has its source on P− and is driven by OC. Each gate
+has a 300 Ω series resistor and a 15 V zener to its own source.
+
+Everything that measures the cells is referenced to B−: the HY2120-AB VSS and
+both of its filter capacitors, and the BQ29209 GND, thermal pad, VC1 filter, VDD
+and delay capacitors. With the FETs closed, B− and P− differ only by the FET
+drop. With them open, the offset can reach several volts in either direction, so
+only two signals cross between the domains, both through high-value resistors:
+BQ29209 OUT to /CE, and REGN to the balance-enable FET's gate.
+
+The INA226 and BQ25798 are referenced to P−. The INA226 measures on the high
+side between PACK+ and BAT+, so B− does not affect it.
+
+### HY2120-AB — primary
+
+| Pin | Connection |
+|---|---|
+| VDD | 330 Ω from PACK+, 100 nF to B− |
+| VC | 330 Ω from the mid-tap, 100 nF to B− |
+| VSS | B− |
+| CS | 2 kΩ (two 1 kΩ in series) to P− |
+| OD | discharge FET gate, 300 Ω |
+| OC | charge FET gate, 300 Ω |
+
+The AB variant was chosen for its 4.35 V over-charge (4.325 V minimum), which
+leaves margin above the BQ29209 and the 4.20 V charge voltage, and its 2.30 V
+over-discharge.
+
+Over-current is detected as voltage across the FET pair. At about 12 mΩ the
+short-circuit trip (1.0 V ±0.4 V) is roughly 50–115 A after 250 µs, and
+discharge over-current trips after 10 ms. The fuse (3.0 A²s nominal) opens first
+for most fault currents: the protector wins only below about 17 A in the
+over-current band and between its short threshold and about 110 A. The protector
+and fuse together clear a fault, and the fuse may not survive one. The HY2120-AB's
+role here is cell voltage protection. Reusing the input FET avoids another part
+number.
+
+After an over-discharge trip, the HY2120-AB reconnects when a charger is
+applied. Verify at bringup that the BQ25798 precharges a pack in this state.
+
+### BQ29209 — secondary over-voltage and balancing
+
+| Pin | Connection | Notes |
+|---|---|---|
+| VDD | 100 Ω from PACK+, 100 nF to B− | datasheet nominal |
+| VC2 | 1 kΩ from PACK+, 100 nF to VC1 | input filter, datasheet nominal |
+| VC1 | 1 kΩ from the mid-tap, 100 nF to B− | input filter, datasheet nominal |
+| VC1_CB | 120 Ω from the mid-tap | sets balance current |
+| CD | 220 nF to B− | delay ~2 s (9 s/µF nominal; 1.2–3.0 s over temperature) |
+| OUT | 100 kΩ to /CE | /CE has 100 kΩ to P− |
+| /CB_EN | 1 MΩ to PACK+; 2N7002 to B− | see below |
+| GND, EP | B− | |
+
+**OUT → /CE.** OUT drives high to 6–9.5 V on an over-voltage trip. The
+100 kΩ/100 kΩ divider puts about 4 V on /CE and draws about 40 µA, within OUT's
+100 µA rating. Charging resumes once the cell falls by the 200–400 mV
+hysteresis. Balancing continues while charging is suspended, so the high cell
+keeps bleeding.
+
+**Balance current.** Balancing runs through VC1_CB, not through the VC1 sense
+filter, so the bleed does not disturb the measurement. 120 Ω gives 10 mA
+nominal, 5–15 mA, the most the internal switch supports. It starts at a nominal
+30 mV mismatch (17–45 mV) and stops at nominal 0 mV.
+
+**Balance enable.** /CB_EN is active low. A 1 MΩ pull-up to PACK+ holds
+balancing off. A 2N7002 with its source on B− pulls it low, gated from REGN
+through 10 kΩ with 100 kΩ gate-to-source. REGN exists only while an input is
+present, so balancing runs only when the board is plugged in. It never runs on
+battery, so it cannot drain a stored pack. The gate pulldown goes to the FET's
+own source, not to P−, so it stays off regardless of the B−/P− offset.
+
+TI recommends disabling balancing below VDD = 6 V. A deeply discharged pack on
+precharge violates that briefly; this is accepted.
+
+### Fuse
+
+AEM MF2410F2.000TM, 2410, 2 A, 250 V, 100 A interrupting, in PACK+ between J4
+pin 1 and the shunt. Nominal I²t 3.0 A²s, cold resistance 38 mΩ. Pack current
+is about 1 A worst case, discharging at the converter's ~6.1 V cutoff or
+charging at the default.
+
+The fuse is the only protection for faults the HY2120-AB cannot see: a short on
+the cell side of the FETs, between PACK+ and B−, or the FET pair failing short.
+For faults it can see, the fuse usually opens first (see
+[HY2120-AB](#hy2120-ab--primary)). 100 A interrupting rating matters because an
+RC pack can source well over 100 A into a short. It is soldered, not socketed:
+any fault upstream of BAT is on-board copper or a failed part, so when the fuse
+opens the board has already failed.
+
+A pack hot-plug charging the BAT and SYS capacitance lets through about
+0.06 A²s, far below the fuse's rating.
+
+### Pack connector — J4
+
+JST S3B-XH-A, right-angle: pin 1 PACK+, pin 2 mid-tap, pin 3 PACK−. Power and
+sensing share the connector, so a missing lead cannot leave the protectors
+blind. There is no reverse-polarity protection; the key and the pin order are
+the protection.
+
+**RC packs connect through an adapter harness**, not their balance lead alone.
+RC balance wiring is 24–26 AWG sense wire. The harness takes PACK+ and PACK−
+from the pack's main plug and only the mid-tap from its balance plug, and
+terminates in a 3-pin XH plug with 22 AWG on the power conductors. The balance
+plug's outer wires stay unconnected so the two paths are never paralleled; if
+the balance plug comes loose, the mid-tap floats and the HY2120-AB holds the
+FETs off. 18650 packs are built with a 22 AWG three-wire XH lead directly.
+
+---
+
 ## Telemetry implementation
 
 | Device | Address | Measures |
 |---|---|---|
 | BQ25798 | 0x6B | VBUS, IBUS, VBAT, IBAT, VSYS, TS, die temperature, charge state |
 | INA226 | 0x40 | pack current and voltage on a 10 mΩ high-side shunt between PACK+ and BAT+ |
+| TPS25730 | 0x20–0x23 (ADCIN1/ADCIN2) | PD contract, source capabilities, capability mismatch, plug orientation |
 
 **Local 3.3 V — TPS70933.** A TPS70933 runs from SYS with EN tied to its
 input, so it is on whenever SYS is. Its output (3V3Low) powers the INA226, the
@@ -167,11 +317,13 @@ reverse case — SYS up with the TPS62933F below its EN threshold and the tracke
 off — leaves the bus with no pull-up source, which is harmless.
 
 The TPS25730 also runs from VBUS through its own LDO whenever USB is present, so
-PD negotiation works with the pack flat and SYS down.
+PD negotiation works with the pack flat and SYS down. Either way it is powered
+whenever the tracker's pull-ups are live, so it follows the same no-back-feed
+rule as the other two devices.
 
 The INA226 (A0 and A1 to GND) draws about 0.33 mA converting and about 2 µA in
-power-down. In ship mode SYS collapses and the LDO and both telemetry devices go
-with it. This board fits no I2C pull-ups.
+power-down. In ship mode SYS collapses and the LDO and the telemetry devices go
+with it, unless USB is present. This board fits no I2C pull-ups.
 
 ---
 
@@ -187,7 +339,7 @@ fixed frequency across the whole load range, with no spread spectrum.
 | Frequency | 500 kHz, RT open |
 | Inductor | 8.2 µH |
 | FB divider | 82 kΩ / 15 kΩ → ~5.17 V |
-| EN divider | 430 kΩ / 100 kΩ → starts at ~6.4 V |
+| EN divider | 43 kΩ / 10 kΩ → starts at ~6.4 V (6.75 V max), stops at ~6.1 V (5.74 V min) |
 | CIN | 2 × 10 µF + 100 nF, 16 V |
 | COUT | 47 µF, 1206, 10 V minimum |
 | CBST | 100 nF |
@@ -196,10 +348,21 @@ fixed frequency across the whole load range, with no spread spectrum.
 ~5.17 V sits inside the tracker's 5.0–5.3 V window and puts the E22 above 5 V
 at its supply pin after the tracker's two switch drops.
 
-The EN start threshold of ~6.4 V is below the charger's 7 V minimum system
-voltage, so with USB present SYS always clears it — the tracker powers up from
-USB even with a flat pack. On battery alone, the converter starts once the pack
-is above ~6.4 V; the pack's PCM sets the floor below that.
+EN has an internal 0.7 µA pull-up and a 1.4 µA hysteresis current, both
+flowing through the upper resistor, and thresholds of 1.21 V rising (1.28 V
+maximum) and 1.17 V falling (1.10 V minimum). With 43 kΩ / 10 kΩ:
+
+- Start is 6.38 V typical and 6.75 V worst case, below the charger's 7 V
+  minimum system voltage. With USB present SYS always clears it, so the tracker
+  powers up from USB even with a flat pack.
+- Stop is 6.11 V typical (about 3.05 V per cell) and 5.74 V worst case, so the
+  converter shuts off while still in regulation.
+- About 0.3 V of hysteresis exceeds what the pack recovers when the load drops,
+  so the output does not cycle at cutoff.
+
+The divider draws about 120 µA while SYS is up and nothing in ship mode. The
+HY2120-AB's 2.30 V per cell over-discharge is the floor below the converter's
+cutoff.
 
 500 kHz rather than 1.2 MHz keeps maximum duty high enough that the converter
 holds regulation down to roughly 5.4 V input without entering frequency
@@ -216,7 +379,7 @@ Off is the BQ25798's ship mode: an I2C command opens the internal BATFET, so
 SYS and the TPS62933F input collapse together and the pack sees only ship-mode
 leakage. /QON low or an input plug-in exits it. No latch, switch or always-on
 rail is needed, and nothing on this board draws from the pack in the off state
-except the charger itself.
+except the charger and the two cell protectors (BQ29209 3 µA typical).
 
 On the tracker side, /QON is driven by a button to GND through one half of a
 Schottky pair, never directly by a GPIO. An unpowered GPIO's ESD clamp holds the
@@ -230,12 +393,11 @@ board is off and wake it straight back up.
 
 ## Interface implementation
 
-2 × 6, 0.1" shrouded and keyed — a box header for stacked builds, or a 12-way
-IDC ribbon for cabled builds. The shroud prevents reversed insertion.
+2 × 6, 0.1" male pin header, vertical, hand-fitted.
 
 See the pinout in [LoRanger_2S_Power.md](LoRanger_2S_Power.md#interface).
 
-The output uses two conductors because 28 AWG ribbon carries about 1 A per wire.
+The output uses two pins to share the ~1 A peak.
 D+ and D− are adjacent and guarded by GND.
 
 **CARRIER_ID: 1.0 kΩ 1 % from pin 11 to GND**, read against the tracker's
@@ -258,10 +420,12 @@ truncated edge through all four layers.
 - Keep the TPS62933F input loop, switch node and output loop, and the BQ25798
   switch nodes, away from the truncated end.
 - Pack and auxiliary connectors at the far end from the GPS.
-- **TH1 away from heat.** Place it at a board edge, as far as possible from the
-  BQ25798, both inductors and the TPS62933F, with no copper pour tying it to
-  their thermal pads. A routed slot between TH1 and the power section helps.
-  Nearest the pack is best.
+- **TH1 header at the pack end**, so the thermistor lead reaches the cells.
+- **B− is its own copper.** Run PACK− from J4 to the FET pair and to the
+  protectors' reference pins; it touches GND only through the FETs. Keep the
+  protectors' filter capacitors at their pins, returned to B−.
+- **Protection FETs and fuse sized for heat, not current.** About 1 A
+  continuous; copper under the FET pair for the short-circuit transient.
 - Standoffs close to the truncation line; the GPS end is cantilevered.
 - The E22's U.FL pigtail needs mechanical clearance, not a copper void.
 - Bond the two boards' grounds at multiple points through metal standoffs. A
@@ -301,21 +465,34 @@ charge sees both converters running.
 
 | Function | Part | LCSC |
 |---|---|---|
-| Charger | BQ25798RQMR | C2862876 |
+| Charger | BQ25798RQMR | C2876593 |
 | PD sink | TPS25730SRSMR | C22390380 |
 | Output converter | TPS62933FDRLR | C5219272 |
-| Input FETs (×6) | AON7544, Alpha & Omega | C315567 |
+| Input and protection FETs (×8) | AON7544, Alpha & Omega | C315567 |
+| Primary protector | HY2120-AB | C168776 |
+| Secondary protector and balancer | BQ29209DRBR | C139352 |
+| Balance-enable switch | 2N7002 | C8545 |
+| Pack fuse | AEM MF2410F2.000TM, 2 A | C83797 |
+| Pack connector | JST S3B-XH-A, right-angle | hand-fitted |
 | Input TVS (×2) | TVS2200DRV | C523793 |
-| Pack monitor | INA226 | |
-| Gate clamps (×4) | BZT52C15 | C19077412 |
-| Charger inductor | 2.2 µH | C5349701 |
+| Pack monitor | INA226AIDGSR | C49851 |
+| Gate clamps (×6) | BZT52C15 | C19077412 |
+| Charger inductor | 2.2 µH, FXL0650-2R2-M | C475528 |
 | Converter inductor | 8.2 µH, FXL0650-8R2-M | C475529 |
 | Telemetry LDO | TPS70933DBVR | C89347 |
-| Shunt | 10 mΩ, 2512 | C840621 |
-| ID resistor | 1.0 kΩ 1 % | |
+| Shunt | 10 mΩ, 2512 | C5375464 |
+| ID resistor | 1.0 kΩ 1 % | C21190 |
+| USB-C receptacle | TYPE-C-2MD-16P, 20 V, 3 A | C42418793 |
+| STAT LED | 0805 | C2297 |
+| Thermistor | Semitec 103AT-2, leaded, hand-fitted | |
 
 Use the Alpha & Omega AON7544 only; other manufacturers' parts listed under the
 same number are not equivalents.
+
+Every passive is a JLCPCB Basic or Preferred part except the shunt; no 10 mΩ
+2512 is Basic.
+
+**Hand-fitted after assembly**, DNP in the assembly BOM: J1, J2, J3, J4 and TH1.
 
 ---
 
@@ -334,17 +511,17 @@ same number are not equivalents.
    the tracker; compare input power and confirm VINDPM follows the sampled
    open-circuit voltage.
 6. **JEITA.** Cool and warm TH1 and confirm charge suspends outside the
-   window. Then charge at 1 A in a cold chamber or freezer near 0 °C and
-   compare TH1's reading (BQ25798 TS ADC) with a probe on the pack, to measure
-   how far board self-heating biases it.
-7. **Flat-pack USB start.** With a pack below 6.4 V, plug in USB and confirm the
-   output comes up.
+   window. Unplug TH1, then short it, and confirm charging is blocked both
+   ways.
+7. **Flat-pack USB start.** With a pack below ~6.1 V (output off on battery),
+   plug in USB and confirm the output comes up.
 8. **Converter output.** ~5.17 V at pins 1/2 across pack voltage, no load and at
-   1 A.
+   1 A. With a bench supply in place of the pack, confirm the output stops near
+   6.1 V and restarts near 6.4 V.
 9. **Ship mode.** Command ship mode over I2C; confirm the output drops and
    measure pack drain. Confirm /QON and USB plug-in each restore it.
-10. **Telemetry.** Read both devices at 0x6B and 0x40 with the tracker's Qwiic
-    rail off; compare INA226 pack current with the BQ25798's IBAT. Confirm
+10. **Telemetry.** Read the devices at 0x6B and 0x40, and find and record the
+    TPS25730's address in 0x20–0x23, with the tracker's Qwiic rail off; compare INA226 pack current with the BQ25798's IBAT. Confirm
     3V3Low is up with the tracker removed.
 11. **USB data.** Program the tracker through this board's receptacle.
 12. **Ripple and DC shift.** Scope the output during sustained transmit, on
@@ -352,3 +529,21 @@ same number are not equivalents.
 13. **Receiver floor.** Compare the tracker's noise floor on this board against
     a bench supply, on battery and while charging.
 14. **Carrier ID.** Confirm the tracker decodes ID 1.
+15. **J4 pin order.** Before first connection, meter each harness and pack lead
+    against J4: pin 1 PACK+, pin 3 PACK−. On RC harnesses, also confirm pin 2
+    is the balance mid-tap and that the balance plug's outer wires are not
+    connected.
+16. **Protection, on a cell simulator.** Replace the pack with two adjustable
+    supplies in series (or a resistor-divider simulator) so each cell can be
+    set independently:
+    - Raise one cell to 4.30 V: OUT goes high after ~2 s and charging stops,
+      FETs still closed. Lower it by 0.4 V: charging resumes.
+    - Raise one cell to 4.35 V: the HY2120-AB opens the charge FET.
+    - Lower one cell to 2.30 V: the discharge FET opens and the output drops.
+      Apply USB and confirm the pack reconnects and precharges.
+    - Confirm B− and P− separate when the FETs open.
+17. **Balancing.** With a 50 mV mismatch and USB present, measure ~10 mA on the
+    high cell's side; confirm it stops when the cells match. Remove all inputs
+    and confirm the balance current is zero and /CB_EN sits high.
+18. **Ship-mode drain.** Measure pack current in ship mode with both protectors
+    fitted.

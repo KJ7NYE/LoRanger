@@ -276,8 +276,8 @@ ground reference. The USB shell and its bonding live on the power board.
 
 | LED | Color | Meaning | Series resistor | Disable jumper |
 |---|---|---|---|---|
-| D2 | Yellow | 3.3 V MCU rail present | 1 kΩ | JP2 |
-| D3 | Green | GPS 1PPS | 1 kΩ | JP4 |
+| D2 | Green | 3.3 V MCU rail present | 1 kΩ | JP2 |
+| D3 | Yellow | GPS 1PPS | 1 kΩ | JP4 |
 
 D3 is driven from the GPS rail and sinks through the module's PPS output, so it
 blinks at 1 Hz once the GPS has a fix and is dark otherwise.
