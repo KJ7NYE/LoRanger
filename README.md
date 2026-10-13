@@ -29,10 +29,12 @@ That split is the central design decision. See [Architecture](#architecture) for
 | Document | Covers |
 |---|---|
 | **README.md** (this file) | Project scope, architecture, licensing |
-| [TRACKER.md](TRACKER.md) | Tracker board: pinout, connectors, jumpers, indicators, test points |
-| [POWER.md](POWER.md) | Tracker power path, rails, power-board interface and requirements, bench verification |
-| [LoRanger_2S_Power.md](LoRanger_2S_Power.md) | 2S power board: what it does, inputs, charging, power control, interface |
-| [LoRanger_2S_Power_DESIGN.md](LoRanger_2S_Power_DESIGN.md) | 2S power board: part configuration, values, layout, bench verification |
+| [LICENSE.md](LICENSE.md) | Per-component licensing |
+| [TRACKER.md](Hardware/LoRanger/TRACKER.md) | Tracker board: what it does, connectors, jumpers, indicators |
+| [TRACKER_DESIGN.md](Hardware/LoRanger/TRACKER_DESIGN.md) | Tracker board: part configuration, GPIO, values, layout, test points |
+| [POWER.md](Hardware/LoRanger/POWER.md) | Tracker power path, rails, power-board interface and requirements, bench verification |
+| [LoRanger_2S_Power.md](Hardware/PowerBoards/LoRanger_2S_Power/LoRanger_2S_Power.md) | 2S power board: what it does, inputs, charging, power control, interface |
+| [LoRanger_2S_Power_DESIGN.md](Hardware/PowerBoards/LoRanger_2S_Power/LoRanger_2S_Power_DESIGN.md) | 2S power board: part configuration, values, layout, bench verification |
 
 ---
 
@@ -68,7 +70,7 @@ Four arguments drive that:
 
 **Safety functions belong with the energy.** Low-voltage protection, thermal qualification, and over-current limiting are only meaningful when they can measure the thing they protect. A charger thermistor on the tracker PCB would read board temperature near a connector, not cell temperature. With the pack and charger on a power board, their protection sits with them.
 
-**The radio wants more than a cell can give.** The E22-400M30S needs 5 V for rated 30 dBm output. A single cell supplies roughly 3.5 V, and USB through a charger power path about 4.3 V; neither reaches rated power. The system rail is regulated off the board instead — the switching regulator that does it lives on the power board, not on the same PCB as the receiver. The 2S power board's ~5.17 V output puts about 5.1 V at the module, inside the guarantee; see [POWER.md](POWER.md#v_lora).
+**The radio wants more than a cell can give.** The E22-400M30S needs 5 V for rated 30 dBm output. A single cell supplies roughly 3.5 V, and USB through a charger power path about 4.3 V; neither reaches rated power. The system rail is regulated off the board instead — the switching regulator that does it lives on the power board, not on the same PCB as the receiver. The 2S power board's ~5.17 V output puts about 5.1 V at the module, inside the guarantee; see [POWER.md](Hardware/LoRanger/POWER.md#v_lora).
 
 **Input variability is unbounded.** 2S packs, 12 V vehicles, solar, USB PD and whatever comes next are all different power designs. Solving them on the tracker means either a compromise or a permanent redesign treadmill. Solving them on power boards means the tracker has exactly one input specification and never changes.
 
@@ -94,13 +96,13 @@ Everything crosses one keyed, shrouded 2 × 6 header (J3): two pins of +5 V, gro
 
 The tracker carries a Qwiic port and a 0.1" display header for add-on sensors and displays. They sit behind a TCA9517 repeater on the switched Qwiic rail, so turning that rail off isolates them from the main bus in hardware, while firmware still sees one I2C bus.
 
-The tracker has no USB-C receptacle and no power switch. Its power-up is unconditional; on/off and USB both live on the power board. See [POWER.md](POWER.md).
+The tracker has no USB-C receptacle and no power switch. Its power-up is unconditional; on/off and USB both live on the power board. See [POWER.md](Hardware/LoRanger/POWER.md).
 
 ### Power boards
 
 More are possible — the interface is deliberately generic — but two are planned:
 
-**LoRanger 2S Power.** Charges a protected 2S lithium-ion pack from USB-C PD (5–15 V) or an auxiliary DC or small solar input with MPPT, supplies ~5.17 V to the tracker, and powers off into ship mode on a firmware command. 2S is chosen over 1S because delivering 5 V becomes a buck rather than a boost — better efficiency, and half the input current for the same output power. See [LoRanger_2S_Power.md](LoRanger_2S_Power.md).
+**LoRanger 2S Power.** Charges a protected 2S lithium-ion pack from USB-C PD (5–15 V) or an auxiliary DC or small solar input with MPPT, supplies ~5.17 V to the tracker, and powers off into ship mode on a firmware command. 2S is chosen over 1S because delivering 5 V becomes a buck rather than a boost — better efficiency, and half the input current for the same output power. See [LoRanger_2S_Power.md](Hardware/PowerBoards/LoRanger_2S_Power/LoRanger_2S_Power.md).
 
 **12 V vehicle.** Buck from vehicle power to 5.0–5.3 V with input protection sized for load dump and transients. Intended for sweep vehicles, safety boats, and jetboat race support, where the tracker runs indefinitely off the vehicle rather than a pack.
 
@@ -136,15 +138,20 @@ The 30 dBm module exceeds ISM band power limits and is intended for licensed ama
 ## Repository contents
 
 ```
-/Hardware                     - KiCad design files (schematic, PCB layout)
-/Hardware/PowerBoards         - Power boards (LoRanger_2S_Power: CERN-OHL-S-2.0)
-/Documents                    - Datasheets, BOM, assembly notes
-/Enclosure                    - 3D printable enclosure files
-README.md                     - This file: project scope and architecture
-TRACKER.md                    - Tracker board reference
-POWER.md                      - Tracker power path and power-board requirements
-LoRanger_2S_Power.md          - 2S power board: function
-LoRanger_2S_Power_DESIGN.md   - 2S power board: design notes
+README.md                         - This file: project scope and architecture
+LICENSE.md                        - Per-component licensing; CC BY-SA 4.0 by default
+/Hardware/LoRanger                - Tracker KiCad project (CC BY-SA 4.0)
+    LICENSE.md                    - Tracker license and SparkFun attribution
+    TRACKER.md                    - Tracker: what it does and how to use it
+    TRACKER_DESIGN.md             - Tracker: design notes
+    POWER.md                      - Tracker power path and power-board requirements
+/Hardware/PowerBoards/LoRanger_2S_Power
+                                  - 2S power board KiCad project (CERN-OHL-S-2.0)
+    LICENSE.md                    - 2S license and Pocket Lab attribution
+    LoRanger_2S_Power.md          - 2S power board: function
+    LoRanger_2S_Power_DESIGN.md   - 2S power board: design notes
+/Documents                        - Datasheets, BOM, assembly notes
+/Enclosure                        - 3D printable enclosure files
 ```
 
 ## Manufacturing
@@ -165,7 +172,7 @@ The board is compatible with the upstream [LoRa_APRS_Tracker](https://github.com
 
 Fork-only hardware support: switched-power microSD logging, GPS/Qwiic rail enable via IO36/IO37, the CARRIER_ID reading on IO3, power-button sense on IO4, and LIS3DH support (wake/inactivity on IO2/IO42).
 
-Rail switching carries one rule: before turning the GPS or microSD rail off, set the ESP32 pins that drive into it to input or low, or the device is powered through its ESD diodes. The expansion ports need no such rule; the TCA9517 isolates them in hardware. See [POWER.md](POWER.md#rail-switching-rules-for-firmware).
+Rail switching carries one rule: before turning the GPS or microSD rail off, set the ESP32 pins that drive into it to input or low, or the device is powered through its ESD diodes. The expansion ports need no such rule; the TCA9517 isolates them in hardware. See [POWER.md](Hardware/LoRanger/POWER.md#rail-switching-rules-for-firmware).
 
 Power-board support is also fork-only. For the 2S power board: reading pack, input and charge telemetry from the BQ25798 (0x6B) and INA226 (0x40); powering off by putting the charger into ship mode; and enabling solar MPPT when a panel is in use. Charging itself needs no firmware.
 
@@ -191,23 +198,19 @@ Modifications from the SparkFun design:
 
 ## License
 
-### Tracker hardware
+LoRanger is licensed per component; see [LICENSE.md](LICENSE.md).
 
-Derived from the SparkFun Thing Plus - ESP32-S3, released under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**. Under the ShareAlike provision this derived work is also released under **CC BY-SA 4.0**.
+| Path | License |
+|---|---|
+| `Hardware/LoRanger/` — tracker | **CC BY-SA 4.0**, derived from the SparkFun Thing Plus - ESP32-S3. See [its LICENSE.md](Hardware/LoRanger/LICENSE.md). |
+| `Hardware/PowerBoards/LoRanger_2S_Power/` — 2S power board | **CERN-OHL-S-2.0**, derived from the Pocket Lab Power Supply by BenMakesEverything. See [its LICENSE.md](Hardware/PowerBoards/LoRanger_2S_Power/LICENSE.md). |
+| Everything else not in a folder with its own `LICENSE.md` | **CC BY-SA 4.0** |
 
-**You are free to** share (copy and redistribute in any medium or format) and adapt (remix, transform, and build upon, even commercially).
+Third-party datasheets and vendor-supplied library parts stay under their owners' terms.
 
-**Under the terms** of attribution — credit both SparkFun Electronics (original Thing Plus ESP32-S3 design) and KJ7NYE / LoRanger (this derived design) — and ShareAlike, distributing contributions under the same license.
+When sharing or adapting a board, follow that board's license: credit its upstream authors and KJ7NYE / LoRanger, keep its notices, and release your version under the same license.
 
-Full license text: https://creativecommons.org/licenses/by-sa/4.0/
-
-### Power boards
-
-The LoRanger 2S Power board is derived from the [Pocket Lab Power Supply](https://github.com/BenMakesEverything/Pocket-Lab-Power-Supply) by BenMakesEverything, released under **CERN-OHL-S-2.0**. Its design files in `Hardware/PowerBoards/LoRanger_2S_Power/` are released under **CERN-OHL-S-2.0**, not CC BY-SA 4.0. See [LoRanger_2S_Power.md](LoRanger_2S_Power.md#origin-and-license).
-
-### Firmware
-
-[LoRa_APRS_Tracker](https://github.com/richonguzman/LoRa_APRS_Tracker) is licensed **GPL-3.0** by Ricardo Guzman (CA2RXU). The [LoRa_FieldOps_APRS_Tracker](https://github.com/KJ7NYE/LoRa_FieldOps_APRS_Tracker) fork inherits GPL-3.0.
+The firmware is not part of this repository. [LoRa_APRS_Tracker](https://github.com/richonguzman/LoRa_APRS_Tracker) is licensed **GPL-3.0** by Ricardo Guzman (CA2RXU); the [LoRa_FieldOps_APRS_Tracker](https://github.com/KJ7NYE/LoRa_FieldOps_APRS_Tracker) fork inherits GPL-3.0.
 
 ## Acknowledgments
 

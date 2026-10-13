@@ -4,6 +4,16 @@
 	(generator_version "10.0")
 	(uuid "c6235451-7e8e-42dc-a837-6010e2f9ee55")
 	(paper "B")
+	(title_block
+		(title "ESP32 Thing Plus ESP32-S3")
+		(date "2026-10-12")
+		(rev "Rev2")
+		(company "KJ7NYE / LoRanger")
+		(comment 1 "LoRa APRS tracker: ESP32-S3, E22-400M30S, ATGM336H")
+		(comment 2 "Adapted from SparkFun Thing Plus ESP32-S3 (DEV-24408)")
+		(comment 3 "Original design by N. Seidle, SparkFun Electronics")
+		(comment 4 "Licensed under CC BY-SA 4.0")
+	)
 	(lib_symbols
 		(symbol "Custom:ATGM336H-5N31"
 			(exclude_from_sim no)
@@ -4329,7 +4339,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "045c2a03-657f-4e53-acac-e4eb448be440")
-		(property "Reference" "#PWR0102"
+		(property "Reference" "#PWR0100"
 			(at 270.51 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -4389,7 +4399,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR0102")
+					(reference "#PWR0100")
 					(unit 1)
 				)
 			)
@@ -4914,6 +4924,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 152.4 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4b664ecd-d716-49de-a61d-061b04afb163")
 		)
@@ -4940,7 +4972,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "23c5fd9a-7707-42fd-8645-90671ee3c055")
-		(property "Reference" "#PWR088"
+		(property "Reference" "#PWR086"
 			(at 69.85 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5000,7 +5032,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR088")
+					(reference "#PWR086")
 					(unit 1)
 				)
 			)
@@ -5018,7 +5050,7 @@
 		(in_pos_files yes)
 		(dnp yes)
 		(uuid "2d60e5b7-5725-433e-8aa1-4d0be357b9d0")
-		(property "Reference" "C32"
+		(property "Reference" "C31"
 			(at 248.92 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5040,7 +5072,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 252.73 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -5482,6 +5514,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 252.73 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "037b7400-33f3-4209-bc6c-9b8dbdd0a714")
 		)
@@ -5491,7 +5545,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C32")
+					(reference "C31")
 					(unit 1)
 				)
 			)
@@ -5508,7 +5562,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "39311a8e-ea34-41dd-9b1a-4752af6df794")
-		(property "Reference" "#PWR095"
+		(property "Reference" "#PWR093"
 			(at 152.4 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -5568,7 +5622,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR095")
+					(reference "#PWR093")
 					(unit 1)
 				)
 			)
@@ -5586,7 +5640,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "44621764-4afc-4e70-8e61-d0e35138ba73")
-		(property "Reference" "C27"
+		(property "Reference" "C26"
 			(at 45.72 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5608,7 +5662,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 49.53 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -6094,6 +6148,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 49.53 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "710fb0ba-1571-45d1-8692-9fa6d74a9e4e")
 		)
@@ -6103,7 +6179,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C27")
+					(reference "C26")
 					(unit 1)
 				)
 			)
@@ -6120,7 +6196,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4a15472a-1b74-4df0-bd71-d1a72923ae7b")
-		(property "Reference" "#PWR091"
+		(property "Reference" "#PWR089"
 			(at 121.92 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -6180,7 +6256,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR091")
+					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -6198,7 +6274,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4b18a223-ad6d-4a4f-bd18-6d0c0c6cb7c8")
-		(property "Reference" "#PWR085"
+		(property "Reference" "#PWR083"
 			(at 43.18 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -6259,7 +6335,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR085")
+					(reference "#PWR083")
 					(unit 1)
 				)
 			)
@@ -6276,7 +6352,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4cf28f00-5482-4c6f-8568-8b7179ff5838")
-		(property "Reference" "#PWR086"
+		(property "Reference" "#PWR084"
 			(at 49.53 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -6336,7 +6412,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR086")
+					(reference "#PWR084")
 					(unit 1)
 				)
 			)
@@ -6354,7 +6430,7 @@
 		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "525021d0-d216-44ee-b27d-31db50c86184")
-		(property "Reference" "JP4"
+		(property "Reference" "JP3"
 			(at 150.368 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6770,6 +6846,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 152.4 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "82d740a6-f8bf-4f98-907f-6e2193d46b60")
 		)
@@ -6779,7 +6877,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "JP4")
+					(reference "JP3")
 					(unit 1)
 				)
 			)
@@ -7293,6 +7391,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 224.79 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "16"
 			(uuid "fee2a722-9a96-4c4f-a7e4-b2f230198b7f")
 		)
@@ -7368,7 +7488,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5afa3703-27f5-42dc-8427-dcc7f7ca2c7e")
-		(property "Reference" "C36"
+		(property "Reference" "C35"
 			(at 318.77 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7390,7 +7510,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 322.58 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -7876,6 +7996,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 322.58 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3c0fc04f-efea-4f67-be6d-ac6fd54ebaa2")
 		)
@@ -7885,7 +8027,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C36")
+					(reference "C35")
 					(unit 1)
 				)
 			)
@@ -8407,6 +8549,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 261.62 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "eed4f7dd-a8af-42d5-84ac-76806fc9da9e")
 		)
@@ -8434,7 +8598,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "63bfe50e-d583-494f-8f56-c05f40aff3eb")
-		(property "Reference" "#PWR0100"
+		(property "Reference" "#PWR098"
 			(at 252.73 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -8494,7 +8658,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR0100")
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -9005,6 +9169,28 @@
 			)
 		)
 		(property "Type" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field5" ""
+			(at 110.49 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
 			(at 110.49 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -9622,6 +9808,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 233.68 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "17"
 			(uuid "adec7339-6f48-4561-ab2c-f916216556a2")
 		)
@@ -9709,7 +9917,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "74272ac3-b2c0-4b18-bc9e-6c87abfaa3df")
-		(property "Reference" "C30"
+		(property "Reference" "C29"
 			(at 118.11 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9731,7 +9939,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 121.92 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -10217,6 +10425,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 121.92 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5d851be4-1d5e-4826-91e4-d17dd532d732")
 		)
@@ -10226,7 +10456,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C30")
+					(reference "C29")
 					(unit 1)
 				)
 			)
@@ -10243,7 +10473,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7892f45b-adae-46ff-9ee7-1c0e912c10b9")
-		(property "Reference" "#PWR0106"
+		(property "Reference" "#PWR0104"
 			(at 322.58 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -10303,7 +10533,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR0106")
+					(reference "#PWR0104")
 					(unit 1)
 				)
 			)
@@ -10321,7 +10551,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "79de2b74-f7c5-4340-bd34-0ee39c0cbcc2")
-		(property "Reference" "C35"
+		(property "Reference" "C34"
 			(at 306.07 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10343,7 +10573,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 309.88 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -10829,6 +11059,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 309.88 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "88fe1816-0e28-4b7c-a450-da85fd4143b4")
 		)
@@ -10838,7 +11090,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C35")
+					(reference "C34")
 					(unit 1)
 				)
 			)
@@ -10855,7 +11107,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "82e537fc-1c71-4941-9d04-a579818e6850")
-		(property "Reference" "#PWR0103"
+		(property "Reference" "#PWR0101"
 			(at 297.18 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -10915,7 +11167,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR0103")
+					(reference "#PWR0101")
 					(unit 1)
 				)
 			)
@@ -10932,7 +11184,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "85d2b469-c0dc-418b-8182-04ab680cea4c")
-		(property "Reference" "C31"
+		(property "Reference" "C30"
 			(at 137.16 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10954,7 +11206,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 133.35 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -11440,6 +11692,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 133.35 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "83d68ae8-125f-47ce-af22-cca89742544f")
 		)
@@ -11449,7 +11723,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C31")
+					(reference "C30")
 					(unit 1)
 				)
 			)
@@ -11466,7 +11740,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "85ee0ebc-15e6-42a5-82bc-29fecea7662a")
-		(property "Reference" "#PWR090"
+		(property "Reference" "#PWR088"
 			(at 88.9 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -11526,7 +11800,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR090")
+					(reference "#PWR088")
 					(unit 1)
 				)
 			)
@@ -11543,7 +11817,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "860f61ab-5934-4d6d-b2e3-b41b1e1f3b2d")
-		(property "Reference" "#PWR0105"
+		(property "Reference" "#PWR0103"
 			(at 309.88 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -11603,7 +11877,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR0105")
+					(reference "#PWR0103")
 					(unit 1)
 				)
 			)
@@ -11620,7 +11894,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8c6a7a0f-7805-4432-b711-2af855bb47dd")
-		(property "Reference" "#PWR096"
+		(property "Reference" "#PWR094"
 			(at 165.1 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -11680,7 +11954,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR096")
+					(reference "#PWR094")
 					(unit 1)
 				)
 			)
@@ -11698,7 +11972,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "94732e04-9eea-43b8-8c97-dbc55fb00a3e")
-		(property "Reference" "C28"
+		(property "Reference" "C27"
 			(at 66.04 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11720,7 +11994,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 69.85 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -12206,6 +12480,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 69.85 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "51db43fd-4bf1-42b1-8b42-950423c47fb5")
 		)
@@ -12215,7 +12511,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C28")
+					(reference "C27")
 					(unit 1)
 				)
 			)
@@ -12707,6 +13003,28 @@
 			)
 		)
 		(property "Type" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field5" ""
+			(at 152.4 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
 			(at 152.4 172.72 90)
 			(hide yes)
 			(show_name no)
@@ -13217,6 +13535,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 298.45 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "fd922633-74bc-4018-b6ec-da3f611bd29f")
 		)
@@ -13246,7 +13586,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a3584e59-0029-4b48-98f5-4c40f77474b3")
-		(property "Reference" "#PWR0101"
+		(property "Reference" "#PWR099"
 			(at 254 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -13306,7 +13646,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR0101")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)
@@ -13323,7 +13663,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a3f9ccb7-91d0-4952-a3cc-65ca4e83f265")
-		(property "Reference" "#PWR093"
+		(property "Reference" "#PWR091"
 			(at 133.35 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -13383,7 +13723,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR093")
+					(reference "#PWR091")
 					(unit 1)
 				)
 			)
@@ -13401,7 +13741,7 @@
 		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "ac7ee463-2e32-4ce4-89a8-2d8e6ab369f6")
-		(property "Reference" "C33"
+		(property "Reference" "C32"
 			(at 274.32 158.7499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13423,7 +13763,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 270.51 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -13865,6 +14205,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 270.51 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9ab56ba4-341b-41a7-916d-808b2b75e09d")
 		)
@@ -13874,7 +14236,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C33")
+					(reference "C32")
 					(unit 1)
 				)
 			)
@@ -13891,7 +14253,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "aefed2d9-a79a-4080-a1f9-7eb73300519e")
-		(property "Reference" "C29"
+		(property "Reference" "C28"
 			(at 92.71 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13913,7 +14275,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 88.9 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -14399,6 +14761,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 88.9 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ce83f5fb-9ac4-4f7c-9c81-dc9785817c20")
 		)
@@ -14408,7 +14792,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C29")
+					(reference "C28")
 					(unit 1)
 				)
 			)
@@ -14425,7 +14809,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b5a2a29a-0028-4e6e-93c3-408dd5658c41")
-		(property "Reference" "#PWR094"
+		(property "Reference" "#PWR092"
 			(at 133.35 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -14485,7 +14869,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR094")
+					(reference "#PWR092")
 					(unit 1)
 				)
 			)
@@ -14503,7 +14887,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c04b6141-5019-4e5d-bfe2-2c67f13f9d74")
-		(property "Reference" "C34"
+		(property "Reference" "C33"
 			(at 293.37 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14525,7 +14909,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SparkFun-Capacitor:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 297.18 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -15011,6 +15395,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 297.18 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2be0f8d6-0149-4892-aff7-471b85b62262")
 		)
@@ -15020,7 +15426,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "C34")
+					(reference "C33")
 					(unit 1)
 				)
 			)
@@ -15037,7 +15443,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c80d20d4-9664-4b30-9abf-30ba181f253c")
-		(property "Reference" "#PWR0107"
+		(property "Reference" "#PWR0105"
 			(at 332.74 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15097,7 +15503,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR0107")
+					(reference "#PWR0105")
 					(unit 1)
 				)
 			)
@@ -15667,6 +16073,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 104.14 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "801ed679-95d6-4a09-84d8-555982a1737f")
 		)
@@ -15702,7 +16130,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ce32d627-0d87-44dd-aaf8-3844f9ea0a8f")
-		(property "Reference" "#PWR0104"
+		(property "Reference" "#PWR0102"
 			(at 300.99 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -15762,7 +16190,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR0104")
+					(reference "#PWR0102")
 					(unit 1)
 				)
 			)
@@ -15779,7 +16207,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e00866a6-c3e3-465f-8690-c2d65c660d75")
-		(property "Reference" "#PWR092"
+		(property "Reference" "#PWR090"
 			(at 123.19 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -15839,7 +16267,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR092")
+					(reference "#PWR090")
 					(unit 1)
 				)
 			)
@@ -15856,7 +16284,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e28b94c3-7521-4cf7-ab40-ab1273343406")
-		(property "Reference" "#PWR098"
+		(property "Reference" "#PWR096"
 			(at 205.74 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -15916,7 +16344,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR098")
+					(reference "#PWR096")
 					(unit 1)
 				)
 			)
@@ -15933,7 +16361,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e3c6018b-cae2-4e62-b786-3f23dfaf90ce")
-		(property "Reference" "#PWR087"
+		(property "Reference" "#PWR085"
 			(at 69.85 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -15993,7 +16421,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR087")
+					(reference "#PWR085")
 					(unit 1)
 				)
 			)
@@ -16010,7 +16438,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e436d051-9e19-4d41-beef-3459337169d5")
-		(property "Reference" "#PWR097"
+		(property "Reference" "#PWR095"
 			(at 199.39 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -16070,7 +16498,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR097")
+					(reference "#PWR095")
 					(unit 1)
 				)
 			)
@@ -16087,7 +16515,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e5311705-12f0-4f93-9f0b-cbd42dffba94")
-		(property "Reference" "#PWR089"
+		(property "Reference" "#PWR087"
 			(at 88.9 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -16147,7 +16575,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR089")
+					(reference "#PWR087")
 					(unit 1)
 				)
 			)
@@ -16165,7 +16593,7 @@
 		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "e9218e8f-d017-4375-a96d-1ef18544ee59")
-		(property "Reference" "JP5"
+		(property "Reference" "JP4"
 			(at 197.358 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16581,6 +17009,28 @@
 				)
 			)
 		)
+		(property "Field5" ""
+			(at 199.39 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field8" ""
+			(at 199.39 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b2b53b65-e11b-41ff-b005-1558b50d3fcc")
 		)
@@ -16590,7 +17040,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "JP5")
+					(reference "JP4")
 					(unit 1)
 				)
 			)
@@ -16607,7 +17057,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f5f172c1-b4d7-44e9-b22f-3c5bc7ae8506")
-		(property "Reference" "#PWR099"
+		(property "Reference" "#PWR097"
 			(at 212.09 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -16667,7 +17117,7 @@
 		(instances
 			(project "LoRanger"
 				(path "/e3dd3ae4-244d-4cba-9cca-5d2abf83f29a/49ec5960-4aec-4bf7-9c2d-a588f657b431"
-					(reference "#PWR099")
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)

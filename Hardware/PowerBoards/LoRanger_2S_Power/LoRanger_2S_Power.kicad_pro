@@ -52,8 +52,8 @@
         "zones": {
           "border_display_style": 2,
           "border_hatch_pitch": 0.5,
-          "corner_radius": 0.0,
-          "corner_smoothing": 0,
+          "corner_radius": 0.1,
+          "corner_smoothing": 1,
           "fill_mode": 0,
           "hatch_gap": 1.5,
           "hatch_orientation": 0.0,
@@ -63,7 +63,7 @@
           "min_clearance": 0.2,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
-          "pad_connection": 1,
+          "pad_connection": 2,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
@@ -74,28 +74,31 @@
           "gap": 0.0,
           "via_gap": 0.0,
           "width": 0.0
-        },
-        {
-          "gap": 0.1016,
-          "via_gap": 0.0,
-          "width": 0.1704
         }
       ],
       "drc_exclusions": [
         [
-          "clearance|33124998|36600005|9f88f15d-b278-4763-99ef-ff59b44336a7|1aba7ba7-04fe-4e94-aa53-aa5b43382654",
+          "lib_footprint_issues|132500000|88012500|812f791b-7e52-49e2-8146-d0d900809adc|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [
-          "clearance|33203763|33528769|d508afd8-d41d-4d36-bf88-c64ce39ddf32|1da9316e-5f2d-48a3-9e3e-a91b9fc1e844",
+          "lib_footprint_issues|144669999|117315000|28c7aa22-d367-4eed-858c-c24d9544063d|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [
-          "clearance|36196237|33528769|fd986602-f79e-42b6-83de-136559f569e8|7cbd4002-17f2-4827-8e50-2899757026af",
+          "lib_footprint_issues|144720000|110000000|54199715-4922-437e-a257-2f97d7ca2169|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [
-          "clearance|36196237|36678770|575c36e7-14ac-48a6-9b95-cecc39e7a31b|3292aaef-b075-4915-aa26-946c7ec904d4",
+          "lib_footprint_issues|167500000|107499968|adacff84-3765-4f4b-a532-010ad8ecc4a9|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "mirrored_text_on_front_layer|167107000|115250000|4467dbd9-2cbc-4d4a-ba4f-7bbb73413ca7|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "mirrored_text_on_front_layer|169393000|115250000|5a83f16a-48d0-486c-aea6-588e1b72ad23|00000000-0000-0000-0000-000000000000",
           ""
         ]
       ],
@@ -104,14 +107,14 @@
         "version": 2
       },
       "rule_severities": {
-        "annular_width": "error",
-        "clearance": "error",
+        "annular_width": "ignore",
+        "clearance": "warning",
         "connection_width": "warning",
         "copper_edge_clearance": "error",
         "copper_sliver": "warning",
         "courtyards_overlap": "error",
         "creepage": "error",
-        "diff_pair_gap_out_of_range": "error",
+        "diff_pair_gap_out_of_range": "warning",
         "diff_pair_uncoupled_length_too_long": "error",
         "drill_out_of_range": "error",
         "duplicate_footprints": "warning",
@@ -120,7 +123,7 @@
         "footprint_filters_mismatch": "ignore",
         "footprint_symbol_field_mismatch": "warning",
         "footprint_symbol_mismatch": "warning",
-        "footprint_type_mismatch": "ignore",
+        "footprint_type_mismatch": "error",
         "hole_clearance": "error",
         "hole_near_hole": "error",
         "hole_to_hole": "error",
@@ -131,7 +134,7 @@
         "items_not_allowed": "error",
         "length_out_of_range": "error",
         "lib_footprint_issues": "warning",
-        "lib_footprint_mismatch": "ignore",
+        "lib_footprint_mismatch": "warning",
         "malformed_courtyard": "error",
         "microvia_drill_out_of_range": "error",
         "mirrored_text_on_front_layer": "warning",
@@ -140,16 +143,16 @@
         "missing_tuning_profile": "warning",
         "net_conflict": "warning",
         "nonmirrored_text_on_back_layer": "warning",
-        "npth_inside_courtyard": "ignore",
-        "padstack": "warning",
-        "pth_inside_courtyard": "ignore",
+        "npth_inside_courtyard": "warning",
+        "padstack": "error",
+        "pth_inside_courtyard": "warning",
         "shorting_items": "error",
-        "silk_edge_clearance": "warning",
-        "silk_over_copper": "warning",
-        "silk_overlap": "warning",
+        "silk_edge_clearance": "ignore",
+        "silk_over_copper": "ignore",
+        "silk_overlap": "ignore",
         "skew_out_of_range": "error",
-        "solder_mask_bridge": "error",
-        "starved_thermal": "error",
+        "solder_mask_bridge": "ignore",
+        "starved_thermal": "ignore",
         "text_height": "warning",
         "text_on_edge_cuts": "error",
         "text_thickness": "warning",
@@ -170,22 +173,22 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.1016,
-        "min_connection": 0.1161,
+        "min_clearance": 0.1094,
+        "min_connection": 0.0,
         "min_copper_edge_clearance": 0.2,
         "min_groove_width": 0.0,
-        "min_hole_clearance": 0.15,
-        "min_hole_to_hole": 0.0,
-        "min_microvia_diameter": 0.3,
+        "min_hole_clearance": 0.1094,
+        "min_hole_to_hole": 0.24,
+        "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
-        "min_resolved_spokes": 1,
+        "min_resolved_spokes": 2,
         "min_silk_clearance": 0.0,
-        "min_text_height": 0.6,
+        "min_text_height": 0.8,
         "min_text_thickness": 0.08,
-        "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.1704,
-        "min_via_annular_width": 0.1,
-        "min_via_diameter": 0.3,
+        "min_through_hole_diameter": 0.15,
+        "min_track_width": 0.1,
+        "min_via_annular_width": 0.05,
+        "min_via_diameter": 0.25,
         "solder_mask_to_copper_clearance": 0.005,
         "use_height_for_length_calcs": true
       },
@@ -201,7 +204,7 @@
       "teardrop_parameters": [
         {
           "td_allow_use_two_tracks": true,
-          "td_curve_segcount": 1,
+          "td_curve_segcount": 0,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -212,7 +215,7 @@
         },
         {
           "td_allow_use_two_tracks": true,
-          "td_curve_segcount": 1,
+          "td_curve_segcount": 0,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -223,7 +226,7 @@
         },
         {
           "td_allow_use_two_tracks": true,
-          "td_curve_segcount": 1,
+          "td_curve_segcount": 0,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -235,35 +238,40 @@
       ],
       "track_widths": [
         0.0,
-        0.1704,
+        0.127,
+        0.13,
+        0.147,
         0.2,
-        0.2055,
-        0.25,
-        0.4,
-        1.0
+        0.23,
+        0.3,
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        3.0
       ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
-          "corner_radius_percentage": 80,
+          "corner_radius_percentage": 100,
           "corner_style": 1,
-          "max_amplitude": 1.0,
-          "min_amplitude": 0.2,
+          "max_amplitude": 0.5,
+          "min_amplitude": 0.1,
           "single_sided": false,
-          "spacing": 1.0
+          "spacing": 0.6
         },
         "diff_pair_skew_defaults": {
-          "corner_radius_percentage": 80,
+          "corner_radius_percentage": 100,
           "corner_style": 1,
           "max_amplitude": 1.0,
-          "min_amplitude": 0.2,
+          "min_amplitude": 0.1,
           "single_sided": false,
           "spacing": 0.6
         },
         "single_track_defaults": {
-          "corner_radius_percentage": 80,
+          "corner_radius_percentage": 100,
           "corner_style": 1,
           "max_amplitude": 1.0,
-          "min_amplitude": 0.2,
+          "min_amplitude": 0.1,
           "single_sided": false,
           "spacing": 0.6
         }
@@ -274,8 +282,12 @@
           "drill": 0.0
         },
         {
-          "diameter": 0.5,
-          "drill": 0.3
+          "diameter": 0.35,
+          "drill": 0.2
+        },
+        {
+          "diameter": 0.45,
+          "drill": 0.2
         }
       ],
       "zones_allow_external_fillets": false
@@ -544,10 +556,10 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.1094,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
+        "diff_pair_width": 0.13,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
@@ -555,28 +567,100 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
+        "track_width": 0.13,
         "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.35,
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.1016,
-        "diff_pair_gap": 0.1016,
-        "diff_pair_width": 0.1704,
+        "clearance": 0.13,
+        "diff_pair_gap": 0.15,
+        "diff_pair_width": 0.145,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "USB_DIFF_90",
+        "name": "100R",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.1704,
+        "track_width": 0.145,
         "tuning_profile": "",
-        "via_diameter": 0.5,
-        "via_drill": 0.3,
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.13,
+        "diff_pair_gap": 0.13,
+        "diff_pair_width": 0.7214,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "50R",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2413,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.13,
+        "diff_pair_gap": 0.13,
+        "diff_pair_width": 0.1796,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "90R",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1796,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.13,
+        "diff_pair_gap": 0.15,
+        "diff_pair_width": 0.145,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "HDMI",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.145,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 1.0,
+        "diff_pair_gap": 0.253,
+        "diff_pair_width": 0.2065,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "POE TAPS",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 4,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
         "wire_width": 6
       }
     ],
@@ -587,212 +671,44 @@
     "netclass_assignments": null,
     "netclass_patterns": [
       {
-        "netclass": "Default",
-        "pattern": "+1V1"
+        "netclass": "90R",
+        "pattern": "PCIE_*CLK_*"
       },
       {
-        "netclass": "Default",
-        "pattern": "+3V3"
+        "netclass": "90R",
+        "pattern": "PCIE_*X_*"
       },
       {
-        "netclass": "Default",
-        "pattern": "/GPIO0"
+        "netclass": "100R",
+        "pattern": "DPHY*"
       },
       {
-        "netclass": "Default",
-        "pattern": "/GPIO1"
+        "netclass": "100R",
+        "pattern": "ETH.TD*"
       },
       {
-        "netclass": "Default",
-        "pattern": "/GPIO10"
+        "netclass": "HDMI",
+        "pattern": "HDMI*.CLK*"
       },
       {
-        "netclass": "Default",
-        "pattern": "/GPIO11"
+        "netclass": "HDMI",
+        "pattern": "HDMI*.D*"
       },
       {
-        "netclass": "Default",
-        "pattern": "/GPIO12"
+        "netclass": "50R",
+        "pattern": "SD*"
       },
       {
-        "netclass": "Default",
-        "pattern": "/GPIO13"
+        "netclass": "POE TAPS",
+        "pattern": "TR*_TAP"
       },
       {
-        "netclass": "Default",
-        "pattern": "/GPIO14"
+        "netclass": "90R",
+        "pattern": "USB*.D*"
       },
       {
-        "netclass": "Default",
-        "pattern": "/GPIO15"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO16"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO17"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO18"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO19"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO2"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO20"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO21"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO22"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO23"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO24"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO25"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO26_ADC0"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO27_ADC1"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO28_ADC2"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO29_ADC3"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO3"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO4"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO5"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO6"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO7"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO8"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/GPIO9"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/QSPI_SCLK"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/QSPI_SD0"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/QSPI_SD1"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/QSPI_SD2"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/QSPI_SD3"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/QSPI_SS"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/RUN"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/SWCLK"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/SWD"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/XIN"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/XOUT"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/~{USB_BOOT}"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "GND"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(C3-Pad1)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(J1-Pad4)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(R3-Pad2)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "Net-(R4-Pad2)"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "VBUS"
-      },
-      {
-        "netclass": "USB_DIFF_90",
-        "pattern": "/Charger_D_P"
-      },
-      {
-        "netclass": "USB_DIFF_90",
-        "pattern": "/Charger_D_N"
+        "netclass": "90R",
+        "pattern": "USB3*"
       }
     ]
   },
@@ -803,7 +719,7 @@
       "netlist": "",
       "plot": "",
       "pos_files": "",
-      "specctra_dsn": "",
+      "specctra_dsn": "LoRanger_2S_Power.dsn",
       "step": "../../YouTube-videos/Battery-Charger/models/battery-charger-pcb-v4.step",
       "svg": "",
       "vrml": ""
@@ -1372,12 +1288,12 @@
           "show": false
         }
       ],
-      "filter_string": "th",
+      "filter_string": "",
       "group_symbols": true,
       "include_excluded_from_bom": true,
       "name": "",
       "sort_asc": false,
-      "sort_field": "Package"
+      "sort_field": "Reference"
     },
     "bus_aliases": {},
     "connection_grid_size": 50.0,
@@ -1429,7 +1345,7 @@
         "uuid": "8c0b3d8b-46d3-4173-ab1e-a61765f77d61"
       }
     ],
-    "used_designators": "D1-8,#PWR1-51,#PWR56,#PWR58-64,#PWR66,#PWR68-71,#PWR74-76,#PWR102-106,#FLG1-3,R1-43,J1-5,J7-8,Q1-9,C1-46,C57-58,C63-65,JP1,USB1-2,U1-6,U9,SW1-2,L1-2,GND1-2,PS1-2,TP1-5,F1,BAT+1-2,H1-4,MOSFET1,TH1,V_{EXT}1,IC1-2",
+    "used_designators": "D1-8,#PWR1-51,#PWR56,#PWR58-64,#PWR66,#PWR68-71,#PWR74-76,#PWR102-106,#FLG1-3,R1-43,J1-5,J7-8,Q1-9,C1-47,C57-58,C63-65,JP1-2,USB1-2,U1-7,U9,SW1-2,L1-2,GND1-2,PS1-2,TP1-5,F1,BAT+1-2,H1-5,MOSFET1,TH1,V_{EXT}1,IC1-2",
     "variants": []
   },
   "sheets": [

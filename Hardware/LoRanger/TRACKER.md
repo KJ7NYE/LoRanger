@@ -9,7 +9,7 @@ USB port. This document covers what the tracker does and how to use it.
 Part configuration, GPIO assignments, component values, layout and test points
 are in [TRACKER_DESIGN.md](TRACKER_DESIGN.md). The power path and power-board
 requirements are in [POWER.md](POWER.md). Project scope is in
-[README.md](README.md).
+[README.md](../../README.md).
 
 ---
 
@@ -197,4 +197,4 @@ The tracker runs the upstream
 Rail switching, power-board support, CARRIER_ID, the power-button sense and the
 accelerometer need the
 [LoRa_FieldOps_APRS_Tracker](https://github.com/KJ7NYE/LoRa_FieldOps_APRS_Tracker)
-fork. See [README.md](README.md#firmware).
+fork. See [README.md](../../README.md#firmware).

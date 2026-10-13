@@ -9,10 +9,10 @@ carries the tracker's USB data lines, so the USB-C receptacle on this board is
 the system's only USB port — power and programming both.
 
 The tracker does not run without a power board. Tracker-side requirements are in
-[POWER.md](POWER.md). Part configuration, component values and layout rules are
+[POWER.md](../../LoRanger/POWER.md). Part configuration, component values and layout rules are
 in [LoRanger_2S_Power_DESIGN.md](LoRanger_2S_Power_DESIGN.md).
 
-Schematic: `Hardware/PowerBoards/LoRanger_2S_Power/`.
+Schematic and PCB: the KiCad project in this folder.
 
 ## Origin and license
 
@@ -32,7 +32,8 @@ to the tracker.
 
 As a derivative of CERN-OHL-S-2.0 hardware, this board's design files are
 released under CERN-OHL-S-2.0, not under the CC-BY-SA-4.0 that covers the rest
-of the LoRanger repository.
+of the LoRanger repository. The license, upstream attribution and dated
+modification notices are in this folder's [LICENSE.md](LICENSE.md).
 
 ---
 
@@ -63,22 +64,22 @@ off.
   work but are only charged to 4.20 V per cell.
 - **No built-in protection needed.** The board protects the cells itself. A pack
   that does carry a PCM is fine; its protection is redundant.
-- **3-pin JST-XH lead to J4.** Power and per-cell sensing both run through it.
+- **3-pin JST-XH lead to J5.** Power and per-cell sensing both run through it.
   RC packs connect through an adapter harness (below), not their balance lead
   alone.
 
 | Connector | Type | Pin 1 | Pin 2 | Pin 3 |
 |---|---|---|---|---|
-| Pack (J4) | JST-XH 2.50 mm 3-pin, right-angle | PACK+ | mid-tap (cell junction) | PACK− |
+| Pack (J5) | JST-XH 2.50 mm 3-pin, right-angle | PACK+ | mid-tap (cell junction) | PACK− |
 
 **RC packs — use an adapter harness.** An RC pack's balance lead is sense
 wiring, typically 24–26 AWG, not meant to carry the pack's charge and discharge
 current. Build a short harness that takes **PACK+ and PACK− from the pack's main
 plug** (XT30, Deans and similar) and **only the mid-tap from the balance plug**,
-and terminates all three in a 3-pin XH plug for J4. Use the heaviest wire the XH
+and terminates all three in a 3-pin XH plug for J5. Use the heaviest wire the XH
 crimp accepts (22 AWG) for PACK+ and PACK−.
 
-> **Warning:** Plugging an RC pack's balance lead straight into J4 works, but
+> **Warning:** Plugging an RC pack's balance lead straight into J5 works, but
 > runs the full pack current through the thinnest wires on the pack. Do it only
 > for bench testing.
 
@@ -93,7 +94,7 @@ pairs.
 **Thermistor.** TH1 is a 10 kΩ NTC on a lead. Tape it to the pack, against a
 cell. Charging is blocked if it is unplugged.
 
-All pack current flows through J4, so the board keeps pack current to about
+All pack current flows through J5, so the board keeps pack current to about
 1 A in either direction (see [Charging](#charging)).
 
 ---
@@ -103,9 +104,9 @@ All pack current flows through J4, so the board keeps pack current to about
 | Input | Connector | Range | Notes |
 |---|---|---|---|
 | USB-C | USB-C receptacle | 5–15 V | Negotiates up to 15 V from a USB PD charger at up to 3 A. Any plain 5 V USB source also works, charging more slowly. |
-| Auxiliary DC or solar | JST-XH 2-pin (J1) or JST 2.0 mm 2-pin (J2) | 5–20 V, **20 V maximum including panel open-circuit voltage** | A regulated DC supply or a small solar panel. Not protected against automotive load dump or reversed polarity. |
+| Auxiliary DC or solar | JST-XH 2-pin (J2) or JST 2.0 mm 2-pin (J3) | 5–20 V, **20 V maximum including panel open-circuit voltage** | A regulated DC supply or a small solar panel. Not protected against automotive load dump or reversed polarity. |
 
-J1 and J2 are in parallel; use one.
+J2 and J3 are in parallel; use one.
 
 **Solar.** The charger has maximum power point tracking (MPPT) for a panel on
 the auxiliary input. MPPT is off at power-up and turned on by the tracker over
@@ -207,7 +208,7 @@ power-down between reads.
 
 ## Interface
 
-2 × 6, 0.1" pin header.
+J4, a 2 × 6, 0.1" pin header.
 
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|

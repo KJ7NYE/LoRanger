@@ -382,7 +382,7 @@ JEITA qualification.
 
 ### Intended power boards
 
-**[LoRanger 2S Power](LoRanger_2S_Power.md)** (ID1). Protected 2S lithium-ion
+**[LoRanger 2S Power](../PowerBoards/LoRanger_2S_Power/LoRanger_2S_Power.md)** (ID1). Protected 2S lithium-ion
 pack, charged from USB-C PD (5–15 V) or an auxiliary DC or solar input, with a
 fixed ~5.17 V output and ship-mode power control.
 
@@ -449,7 +449,7 @@ small solar panel on its auxiliary input, with MPPT.
 
 ## Bench verification
 
-**Test points need to exist first — see [TRACKER.md](TRACKER.md#test-points).**
+**Test points need to exist first — see [TRACKER.md](TRACKER_DESIGN.md#test-points).**
 The current schematic has none placed, so every item below describes what to
 measure, not where.
 
