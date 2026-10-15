@@ -78,19 +78,11 @@
       ],
       "drc_exclusions": [
         [
-          "lib_footprint_issues|132500000|88012500|812f791b-7e52-49e2-8146-d0d900809adc|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
           "lib_footprint_issues|144669999|117315000|28c7aa22-d367-4eed-858c-c24d9544063d|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [
           "lib_footprint_issues|144720000|110000000|54199715-4922-437e-a257-2f97d7ca2169|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "lib_footprint_issues|167500000|107499968|adacff84-3765-4f4b-a532-010ad8ecc4a9|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [
@@ -1288,7 +1280,7 @@
           "show": false
         }
       ],
-      "filter_string": "",
+      "filter_string": "c15",
       "group_symbols": true,
       "include_excluded_from_bom": true,
       "name": "",
@@ -1345,7 +1337,7 @@
         "uuid": "8c0b3d8b-46d3-4173-ab1e-a61765f77d61"
       }
     ],
-    "used_designators": "D1-8,#PWR1-51,#PWR56,#PWR58-64,#PWR66,#PWR68-71,#PWR74-76,#PWR102-106,#FLG1-3,R1-43,J1-5,J7-8,Q1-9,C1-47,C57-58,C63-65,JP1-2,USB1-2,U1-7,U9,SW1-2,L1-2,GND1-2,PS1-2,TP1-5,F1,BAT+1-2,H1-5,MOSFET1,TH1,V_{EXT}1,IC1-2",
+    "used_designators": "D1-8,#PWR1-51,#PWR56,#PWR58-64,#PWR66,#PWR68-71,#PWR74-76,#PWR102-106,#FLG1-3,R1-43,J1-5,J7-8,Q1-9,C1-47,C57-58,C63-65,JP1-2,USB1-2,U1-9,SW1-2,L1-2,GND1-2,PS1-2,TP1-5,F1,BAT+1-2,H1-5,MOSFET1,TH1,V_{EXT}1,IC1-2",
     "variants": []
   },
   "sheets": [
