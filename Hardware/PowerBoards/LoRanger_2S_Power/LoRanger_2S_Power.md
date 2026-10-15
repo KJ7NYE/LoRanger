@@ -3,10 +3,10 @@
 **Carrier ID 1.**
 
 Power board for the LoRanger tracker. It protects, balances and charges an
-unprotected 2S lithium-ion or LiPo pack from USB-C (5–15 V, USB PD) or an
-auxiliary DC input, and supplies a regulated ~5.17 V rail to the tracker. It also
-carries the tracker's USB data lines, so the USB-C receptacle on this board is
-the system's only USB port — power and programming both.
+unprotected 2S lithium-ion or LiPo pack from USB-C (USB PD at 15 V, or plain
+5 V) or an auxiliary DC input, and supplies a regulated ~5.17 V rail to the
+tracker. It also carries the tracker's USB data lines, so the USB-C receptacle
+on this board is the system's only USB port — power and programming both.
 
 The tracker does not run without a power board. Tracker-side requirements are in
 [POWER.md](../../LoRanger/POWER.md). Part configuration, component values and layout rules are
@@ -20,15 +20,15 @@ This board is derived from the
 [Pocket Lab Power Supply](https://github.com/BenMakesEverything/Pocket-Lab-Power-Supply)
 by BenMakesEverything, licensed under
 [CERN-OHL-S-2.0](https://github.com/BenMakesEverything/Pocket-Lab-Power-Supply?tab=CERN-OHL-S-2.0-1-ov-file#).
-The charger, USB PD sink and input-path topology come from that design.
+The charger and input-path topology come from that design.
 
 Changes from the original: the rotary encoder, display, ATtiny3216 controller
 and variable-output buck-boost stage are removed; the output is a fixed
-TPS62933F converter; the charger is strapped for 2S; the PD sink window is
-5–15 V at 3 A; the input FETs are AON7544; per-cell protection, secondary
-over-voltage protection, balancing and a fuse are added for unprotected packs;
-and the interface is the LoRanger 2 × 6 connector with USB data passed through
-to the tracker.
+TPS62933F converter; the charger is strapped for 2S; the USB PD sink is replaced
+by a strap-configured CH224A requesting 15 V; the input FETs are AON7544;
+per-cell protection, secondary over-voltage protection, balancing and a fuse are
+added for unprotected packs; and the interface is the LoRanger 2 × 6 connector
+with USB data passed through to the tracker.
 
 As a derivative of CERN-OHL-S-2.0 hardware, this board's design files are
 released under CERN-OHL-S-2.0, not under the CC-BY-SA-4.0 that covers the rest
@@ -103,10 +103,8 @@ All pack current flows through J5, so the board keeps pack current to about
 
 | Input | Connector | Range | Notes |
 |---|---|---|---|
-| USB-C | USB-C receptacle | 5–15 V | Negotiates up to 15 V from a USB PD charger at up to 3 A. Any plain 5 V USB source also works, charging more slowly. |
-| Auxiliary DC or solar | JST-XH 2-pin (J2) or JST 2.0 mm 2-pin (J3) | 5–20 V, **20 V maximum including panel open-circuit voltage** | A regulated DC supply or a small solar panel. Not protected against automotive load dump or reversed polarity. |
-
-J2 and J3 are in parallel; use one.
+| USB-C | USB-C receptacle | 5 V or 15 V | Requests 15 V from a USB PD charger. A charger without a 15 V option, a QC-only fast charger or any plain 5 V source supplies 5 V and charges more slowly. |
+| Auxiliary DC or solar | JST-XH 2-pin (J2) | 5–20 V, **20 V maximum including panel open-circuit voltage** | A regulated DC supply or a small solar panel. Not protected against automotive load dump or reversed polarity. |
 
 **Solar.** The charger has maximum power point tracking (MPPT) for a panel on
 the auxiliary input. MPPT is off at power-up and turned on by the tracker over
@@ -115,9 +113,9 @@ open-circuit voltage stays under 20 V at the coldest expected temperature: a
 rated Voc of about 17.5 V or less. Typical "12 V" panels (Voc 21–22 V) are
 too high.
 
-With both inputs present, the board picks one; nothing needs to be set. A
-higher-power USB-C PD charger charges fastest. A weak 5 V source is accepted and
-simply charges slowly.
+With both inputs present, the board picks one; nothing needs to be set. A USB PD
+charger offering 15 V charges fastest. A weak 5 V source is accepted and simply
+charges slowly.
 
 ---
 
@@ -188,21 +186,20 @@ side may pull it up.
 | Device | Address | Reports |
 |---|---|---|
 | BQ25798 charger | 0x6B | input voltage and current, pack voltage and current, system voltage, temperature, charge state |
-| INA226 monitor | 0x40 | pack current and voltage |
-| TPS25730 PD sink | 0x20–0x23 | USB PD contract, source capabilities, plug orientation |
 
-All three are on the tracker's main I2C bus and powered from this board's own
-3.3 V LDO, which runs from the system rail; the TPS25730 is also powered from USB
-whenever it is plugged in. They are powered whenever the board is,
-and readable whenever the tracker is running; ship mode turns them off with
-everything else. This board fits no I2C pull-ups.
+The charger is the board's only I2C device. It sits on the tracker's main I2C
+bus and is powered internally from the pack or the input, so it is readable
+whenever the tracker is running. This board fits no I2C pull-ups.
 
-None of them reports individual cell voltages, and the protectors report
+The charger's ADC is off at power-up; firmware enables it before reading
+voltages and currents.
+
+The USB PD controller has no I2C connection. The negotiated USB voltage shows up
+as the charger's input voltage reading.
+
+Nothing on the board reports individual cell voltages, and the protectors report
 nothing over I2C. A protection trip shows up as a pack that has disappeared or
 stopped charging.
-
-The INA226 draws about 0.33 mA while converting. Firmware can put it in
-power-down between reads.
 
 ---
 
@@ -245,6 +242,11 @@ suspends charging early rather than over-charging it.
 
 **No per-cell telemetry.** The tracker sees pack voltage and current, not the
 mid-tap.
+
+**USB PD is 15 V or nothing.** The board requests 15 V only. A PD charger
+without a 15 V option is expected to stay at 5 V rather than step down to 12 V
+or 9 V, and QC and other legacy fast-charge protocols are not supported. Both
+cases still charge, slowly.
 
 The board is 2S only. A pack of any other cell count does not fit the 3-pin
 balance connector; one wired to fit anyway is charged toward 8.4 V.

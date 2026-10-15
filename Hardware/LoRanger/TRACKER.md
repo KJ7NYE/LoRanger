@@ -128,7 +128,6 @@ the rest of the tracker carries on.
 |---|---|---|
 | LIS3DH | tracker | 0x19 (JP1 open) or 0x18 (JP1 closed) |
 | BQ25798 charger | 2S power board | 0x6B |
-| INA226 pack monitor | 2S power board | 0x40 |
 
 Add-on devices must avoid these addresses.
 

@@ -7,34 +7,35 @@ stated there as well.
 
 Schematic and PCB: the KiCad project in this folder.
 
-Ref designators in this document match the 2026-10-12 netlist (REV1). They are
+Ref designators in this document match the 2026-10-14 netlist (REV1). They are
 this board's own and unrelated to the tracker's J1–J4.
 
 | Ref | Function |
 |---|---|
 | J1 | USB-C receptacle |
 | J2 | Auxiliary DC, JST-XH 2-pin, right-angle |
-| J3 | Auxiliary DC, JST 2.0 mm 2-pin, right-angle |
 | J4 | Interface, 2 × 6 pin header |
 | J5 | Pack, JST-XH 3-pin, right-angle |
 | TH1 | Pack thermistor, 2-pin header |
 | JP1 | USB shield to ground bond (solder jumper, open) |
-| H1 | Shield frame |
-| H2–H5 | M3 mounting holes |
+| H1 | Shield frame (DNP) |
+| H2–H5 | M3 mounting holes, plated, on GND |
 
 ---
 
 ## Architecture
 
 ```
-USB-C ─ TVS2200 ─ TPS25730S sink ─ AON7544 ×2 ─ VBUS_SW ─ ACFET/RBFET ─┐
- (CC1/CC2)        5–15 V, ≤3 A     (common drain)          (VAC1)       │
- (D+/D− ──────────────────────────────────────────── to interface)     ├─ BQ25798 ─ BAT+ ─ 10 mΩ ─ PACK+ ─ 2 A fuse ─ J5.1 ─┐
-V_EXT ─ TVS2200 ──────────────────────────────────── ACFET/RBFET ─────┘   │  (2S, 750 kHz)        (INA226)                    │ 2S pack
-                                                       (VAC2)              │                     HY2120-AB, BQ29209   J5.2 ─┤ mid-tap
-                                                                          SYS ─ TPS62933F ─ 5.17 V ─ interface                │
-                                                                                500 kHz FCCM          GND (P−) ─ AON7544 ×2 ─ J5.3 ─┘
-                                                                                                                 (B−, PACK−)
+USB-C ─ TVS2200 ─ VBUS ─┬─ CH224A (CC1/CC2, requests 15 V)
+ (D+/D− ────────────────│──────────────────────────────── to interface)
+                        └─ AON7544 ×2 (VAC1) ─┐
+                                              ├─ BQ25798 ─ PACK+ ─ 2 A fuse ─ J5.1 ─┐
+V_EXT ─ TVS2200 ────────── AON7544 ×2 (VAC2) ─┘   │ (2S, 750 kHz)                    │ 2S pack
+                                                  │        HY2120-AB, BQ29209 J5.2 ─┤ mid-tap
+                                                 SYS ─ TPS62933F ─ 5.17 V ─ interface  │
+                                                       500 kHz FCCM                 │
+                                                          GND (P−) ─ AON7544 ×2 ─ J5.3 ─┘
+                                                                         (B−, PACK−)
 ```
 
 The pack is assumed unprotected. Cell protection is on this board: an HY2120-AB
@@ -52,74 +53,67 @@ path.
 
 ## Inputs
 
-### USB-C — TPS25730S
+### USB-C — CH224A
 
-The TPS25730S is a strap-configured USB PD sink. It negotiates the highest
-source voltage inside its window and falls back to plain 5 V from non-PD
-sources. No firmware and no configuration load are involved.
+The CH224A (U8) is a strap-configured USB PD sink controller. It requests one
+fixed voltage, set by a resistor on CFG1, and does no switching: VBUS runs from
+the receptacle straight to the charger's input FETs. Until a contract is made,
+VBUS is 5 V and the charger runs from it. No firmware and no configuration load
+are involved.
 
-| Strap | Divider (from LDO_3V3) | Decode | Setting |
-|---|---|---|---|
-| ADCIN1 | 0 Ω to GND | 0 | minimum 5 V |
-| ADCIN2 | 10 kΩ / 10 kΩ | 5 | maximum 15 V |
-| ADCIN3 | 0 Ω to GND | 0 | operating current 0 A |
-| ADCIN4 | 100 kΩ / 5.1 kΩ | 1 | maximum current 3 A |
+| CH224A pin | Connection |
+|---|---|
+| VHV (1), VBUS (8) | USB VBUS, receptacle side |
+| CC1 (7), CC2 (6) | receptacle CC1/CC2, 330 pF each to GND (C1, C2) |
+| CFG1 (9) | R3, 56 kΩ to GND → 15 V request |
+| CFG2 (2), CFG3 (3) | not connected — I2C mode unused |
+| DP (4), DM (5) | tied together; not connected to the receptacle |
+| PG (10) | not connected |
+| GND (11) | GND |
 
-**15 V maximum** because nearly every PD charger offers 15 V, many skip 12 V, and
-9 V into an 8.4 V pack runs the charger in its buck-boost transition region. 15 V
-is a clean buck into 2S with margin under the TVS2200 and the input capacitors
+VHV and VBUS are rated 32 V maximum, so both go directly to VBUS. Verify the
+CFG1 value against WCH's CH224A datasheet: the CH224A's resistor-to-voltage
+table differs from the CH224K's.
+
+**15 V** because nearly every PD charger offers 15 V, many skip 12 V, and 9 V
+into an 8.4 V pack runs the charger in its buck-boost transition region. 15 V is
+a clean buck into 2S with margin under the TVS2200 and the input capacitors
 (25 V at the receptacle, 50 V at the charger's VBUS and PMID).
 
-**3 A maximum** because 5 A needs an e-marked cable, and 45 W is well above any
-2S charge rate this board uses. **0 A operating current** means no capability
-mismatch is ever flagged, so weak sources are still accepted.
+**Fallback.** A non-PD source supplies 5 V. A PD source with no 15 V option is
+expected to leave VBUS at 5 V rather than step down to the next PDO; confirm at
+bringup. DP and DM are tied together on the CH224A side and do not reach the
+receptacle — the receptacle's D+/D− go to the interface for USB data — so QC and
+other D+/D− fast-charge protocols are never negotiated and those chargers also
+stay at 5 V. Every outcome is within the board's ratings.
 
-The divider ratio, Rdown / (Rup + Rdown), decodes in fixed windows. ADCIN2 sits at
-0.50 in the 0.367–0.706 window and ADCIN4 at 0.049 in the 0.023–0.072 window,
-both near their window centres. ADCIN2 at decode 6 or 7 would negotiate 20 V.
+**Input current.** The CH224A requests a voltage, not a current. Draw is set by
+the BQ25798's 3 A power-on input current limit and by the load: at 15 V with
+1 A charging and the tracker transmitting, about 1 A.
 
-I2Ct_SCL and I2Ct_SDA run to the interface's I2C pins, so the TPS25730 sits on
-the tracker's main bus. Its target address is one of 0x20–0x23, selected by the
-ADCIN1/ADCIN2 decode. The part stretches SCL, which briefly holds the shared bus.
-Nothing safety-related depends on it: the sink negotiates from its straps alone,
-and charge limits stay with the BQ25798.
+**No I2C.** The CH224A's CFG2/CFG3 double as an I2C port, and it stays unused:
 
-The sink path is two AON7544 N-FETs in common-drain: one source on VBUS, driven
-by GATE_VBUS; the other on VBUS_SW, driven by GATE_VSYS. Each gate has a 15 V
-zener to its own source and a 300 Ω series resistor.
+- The CH224A runs only from VBUS. On battery with USB unplugged it is unpowered,
+  and on the tracker's main bus it would be back-fed through the pull-ups.
+- Over I2C it can request up to 28 V — past the TVS2200's 22 V standoff and the
+  25 V input capacitors. A firmware bug should not be able to do that.
+- The BQ25798 already reports VBUS and IBUS.
 
-A TVS2200 sits on VBUS at the receptacle. Its job is hot-plug ringing: cable
-inductance against the input capacitance overshoots toward twice the bus
-voltage on insertion, which at a 15 V contract reaches the absolute maximum of
-both the TPS25730 and BQ25798 VBUS pins.
+A TVS2200 (U1) sits on VBUS at the receptacle and clamps ESD and cable
+transients. Local capacitance on VBUS is C4 4.7 µF 25 V, C15 1 µF 50 V, and C7
+and C10 100 nF.
 
-CC1 and CC2 run directly to the TPS25730 with 330 pF each. D+ and D− do not
-touch any part on this board; they run straight to the interface connector.
-SBU1 and SBU2 are unconnected.
+D+ and D− do not touch any part on this board; they run straight from the
+receptacle to the interface connector. SBU1 and SBU2 are unconnected.
 
-| TPS25730 pin | Connection |
-|---|---|
-| VBUS | receptacle side, 4.7 µF 25 V + 2 × 100 nF |
-| VSYS | VBUS_SW, after the sink FETs |
-| LDO_3V3 | 10 µF; strap dividers |
-| LDO_1V5 | 4.7 µF |
-| VIN_3V3 | 3V3Low |
-| /FAULT_IN | 10 kΩ to LDO_3V3, unused |
-| /SINK_EN | TP1, no LED |
-| CAP_MIS | TP2, no LED |
-| DBG_ACC, PLUG_EVENT, PLUG_FLIP | not connected |
-
-/SINK_EN and CAP_MIS are open-drain status outputs. They go to test pads rather
-than LEDs; probe them at bringup to confirm the contract.
-
-**Shield.** The receptacle shell is AC-coupled to ground through 1 nF 50 V. JP1,
-a solder jumper on the shell, is open by default; close it to bond the shell
-directly to ground if an enclosure needs it.
+**Shield.** The receptacle shell is AC-coupled to ground through 1 nF 50 V (C5).
+JP1, a solder jumper on the shell, is open by default; close it to bond the
+shell directly to ground if an enclosure needs it.
 
 ### Auxiliary DC — V_EXT
 
-A 2-pin JST-XH (J2) or JST 2.0 mm (J3) input, 5–20 V, with its own TVS2200
-and 4.7 µF 25 V + 2 × 100 nF. It feeds VAC2 through its own ACFET/RBFET pair.
+A 2-pin JST-XH input (J2), 5–20 V, with its own TVS2200 (U2) and 4.7 µF 25 V +
+2 × 100 nF. It feeds VAC2 through its own ACFET/RBFET pair.
 
 The 20 V ceiling is set by the TVS2200's 22 V standoff and the 25 V input
 capacitors. A solar panel's open-circuit voltage rises roughly 0.3 %/°C below
@@ -139,9 +133,10 @@ the only reverse-polarity element on this input.
 ### Dual-input selection
 
 Each input has a back-to-back AON7544 pair driven by the BQ25798's ACDRV1 and
-ACDRV2, with a 15 V gate-clamp zener and 300 Ω gate resistor per pair. VAC1
-senses the USB side (VBUS_SW) and VAC2 senses V_EXT, each on the input side of
-its pair. The charger selects between them internally with no host involvement.
+ACDRV2: Q3/Q5 for USB, Q4/Q6 for V_EXT. Each pair has a 15 V gate-clamp zener
+(D3, D4) and a 300 Ω gate resistor (R22, R23). VAC1 senses USB VBUS and VAC2
+senses V_EXT, each on the input side of its pair. The charger selects between
+them internally with no host involvement.
 
 ---
 
@@ -156,7 +151,7 @@ state.
 |---|---|---|
 | PROG | 8.2 kΩ 1 % | 2S, 750 kHz |
 | TS | 5.1 kΩ from REGN, 30 kΩ to GND, TH1 on the pack | JEITA charge qualification |
-| BATP | 100 Ω to BAT+ | battery sense |
+| BATP | 100 Ω to PACK+ | battery sense |
 | ILIM_HIZ | 0 Ω to REGN | input-current clamp ≈ 5 A, so the 3 A POR default governs |
 | /CE | 100 kΩ to GND; 100 kΩ from BQ29209 OUT | charging enabled unless the secondary over-voltage trips |
 | /QON | interface pin 12 | ship-mode exit (see Power control) |
@@ -197,7 +192,7 @@ thresholds shift by about 1 °C at the cold end and under 1 °C at the hot end.
 |---|---|---|
 | VBUS | 2 × 10 µF (0805) + 0.1 µF | 50 V |
 | PMID | 3 × 10 µF (0805) + 0.1 µF | 50 V |
-| SYS | 7 × 10 µF + 1 µF + 2 × 0.1 µF, shared with the TPS62933F and TPS70933 inputs | 25 V (1 µF and 0.1 µF at 50 V) |
+| SYS | 7 × 10 µF + 2 × 0.1 µF, shared with the TPS62933F input | 25 V (0.1 µF at 50 V) |
 | BAT | 2 × 10 µF | 25 V |
 | REGN | 4.7 µF | 16 V |
 | BTST1, BTST2 | 47 nF each | 50 V |
@@ -221,11 +216,12 @@ tracker still running. The HY2120-AB disconnects only if that fails.
 
 ### B− and P−
 
-The HY2120-AB is a low-side protector. Its two AON7544 FETs sit in
+The HY2120-AB is a low-side protector. Its two AON7544 FETs (Q8, Q9) sit in
 common-drain between **PACK− (B−)**, the pack's negative at J5 pin 3, and
-**GND (P−)**, the board ground. The discharge FET has its source on B− and is
-driven by OD; the charge FET has its source on P− and is driven by OC. Each gate
-has a 300 Ω series resistor and a 15 V zener to its own source.
+**GND (P−)**, the board ground. The discharge FET (Q8) has its source on B− and
+is driven by OD; the charge FET (Q9) has its source on P− and is driven by OC.
+Each gate has a 300 Ω series resistor and a 15 V zener to its own source (D6,
+D7).
 
 Everything that measures the cells is referenced to B−: the HY2120-AB VSS and
 both of its filter capacitors, and the BQ29209 GND, thermal pad, VC1 filter, VDD
@@ -234,8 +230,7 @@ drop. With them open, the offset can reach several volts in either direction, so
 only two signals cross between the domains, both through high-value resistors:
 BQ29209 OUT to /CE, and REGN to the balance-enable FET's gate.
 
-The INA226 and BQ25798 are referenced to P−. The INA226 measures on the high
-side between PACK+ and BAT+, so B− does not affect it.
+The BQ25798 is referenced to P−.
 
 ### HY2120-AB — primary
 
@@ -289,7 +284,7 @@ nominal, 5–15 mA, the most the internal switch supports. It starts at a nomina
 30 mV mismatch (17–45 mV) and stops at nominal 0 mV.
 
 **Balance enable.** /CB_EN is active low. A 1 MΩ pull-up to PACK+ holds
-balancing off. A 2N7002 with its source on B− pulls it low, gated from REGN
+balancing off. A 2N7002 (Q7) with its source on B− pulls it low, gated from REGN
 through 10 kΩ with 100 kΩ gate-to-source. REGN exists only while an input is
 present, so balancing runs only when the board is plugged in. It never runs on
 battery, so it cannot drain a stored pack. The gate pulldown goes to the FET's
@@ -300,10 +295,10 @@ precharge violates that briefly; this is accepted.
 
 ### Fuse
 
-AEM MF2410F2.000TM, 2410, 2 A, 250 V, 100 A interrupting, in PACK+ between J5
-pin 1 and the shunt. Nominal I²t 3.0 A²s, cold resistance 38 mΩ. Pack current
-is about 1 A worst case, discharging at the converter's ~6.1 V cutoff or
-charging at the default.
+AEM MF2410F2.000TM (F1), 2410, 2 A, 250 V, 100 A interrupting, in PACK+ between
+J5 pin 1 and the charger's BAT pins. Nominal I²t 3.0 A²s, cold resistance
+38 mΩ. Pack current is about 1 A worst case, discharging at the converter's
+~6.1 V cutoff or charging at the default.
 
 The fuse is the only protection for faults the HY2120-AB cannot see: a short on
 the cell side of the FETs, between PACK+ and B−, or the FET pair failing short.
@@ -338,29 +333,19 @@ FETs off. 18650 packs are built with a 22 AWG three-wire XH lead directly.
 | Device | Address | Measures |
 |---|---|---|
 | BQ25798 | 0x6B | VBUS, IBUS, VBAT, IBAT, VSYS, TS, die temperature, charge state |
-| INA226 | 0x40 | pack current and voltage on a 10 mΩ high-side shunt between PACK+ and BAT+ |
-| TPS25730 | 0x20–0x23 (ADCIN1/ADCIN2) | PD contract, source capabilities, capability mismatch, plug orientation |
 
-**Local 3.3 V — TPS70933.** A TPS70933 runs from SYS with EN tied to its
-input, so it is on whenever SYS is. Its output (3V3Low), with 2 × 10 µF +
-100 nF, powers the INA226, the INA226 Alert pull-up (10 kΩ; Alert is not
-routed off the board) and the TPS25730's VIN_3V3. Nothing crosses the interface
-toward this board except signals.
+The BQ25798 is the board's only I2C device. Pack voltage and current come from
+its ADC; there is no separate shunt monitor. The ADC is disabled at power-on and
+after any register reset, so firmware sets ADC_EN (REG0x2E) before reading.
 
-The tracker's I2C pull-ups sit on the tracker's MCU rail. SYS is up in every
-state in which the tracker is powered, so the telemetry devices are always
-powered when the bus is pulled up and are never back-fed through SDA/SCL. The
-reverse case — SYS up with the TPS62933F below its EN threshold and the tracker
-off — leaves the bus with no pull-up source, which is harmless.
+The CH224A is not on I2C (see [USB-C](#usb-c--ch224a)). The negotiated USB
+voltage is visible as the BQ25798's VBUS reading.
 
-The TPS25730 also runs from VBUS through its own LDO whenever USB is present, so
-PD negotiation works with the pack flat and SYS down. Either way it is powered
-whenever the tracker's pull-ups are live, so it follows the same no-back-feed
-rule as the other two devices.
-
-The INA226 (A0 and A1 to GND) draws about 0.33 mA converting and about 2 µA in
-power-down. In ship mode SYS collapses and the LDO and the telemetry devices go
-with it, unless USB is present. This board fits no I2C pull-ups.
+The tracker's I2C pull-ups sit on the tracker's MCU rail. The BQ25798 is powered
+internally from the pack or the input, so it is powered in every state in which
+the tracker is and is never back-fed through SDA/SCL. In ship mode the tracker
+is off as well, so the bus has no pull-up source. This board fits no I2C
+pull-ups and has no local 3.3 V rail.
 
 ---
 
@@ -437,7 +422,7 @@ See the pinout in [LoRanger_2S_Power.md](LoRanger_2S_Power.md#interface).
 The output uses two pins to share the ~1 A peak.
 D+ and D− are adjacent and guarded by GND.
 
-**CARRIER_ID: 1.0 kΩ 1 % from pin 11 to GND**, read against the tracker's
+**CARRIER_ID: 1.0 kΩ 1 % from pin 11 to GND** (R6), read against the tracker's
 10 kΩ pull-up. Fitted on every build.
 
 ---
@@ -466,22 +451,21 @@ truncated edge through all four layers.
 - Standoffs close to the truncation line; the GPS end is cantilevered.
 - The E22's U.FL pigtail needs mechanical clearance, not a copper void.
 - Bond the two boards' grounds at multiple points through metal standoffs. A
-  single bond makes the pair a dipole driven by the converters. **H2–H5 are
-  currently `MountingHole_3.2mm_M3`: unplated, with no net.** They need a plated
-  footprint on GND for the standoffs to bond anything; as netlisted, the only
-  ground path between the boards is J4.
+  single bond makes the pair a dipole driven by the converters. H2–H5 are plated
+  `MountingHole_3.2mm_M3_Pad` footprints on GND, so each standoff is a ground
+  bond.
 
 **Shield frame.** H1 is a Leader Tech SMS-457F two-piece shield frame,
-27.2 × 33.1 mm and 6.0 mm tall, with all 22 pads on GND. The stack spacing
-between the boards must clear its height plus the cover.
+27.2 × 33.1 mm and 6.0 mm tall, with all 22 pads on GND. It is DNP and excluded
+from the assembly BOM; the footprint stays so the frame can be hand-fitted if
+bringup shows it is needed. If fitted, the stack spacing between the boards must
+clear its height plus the cover.
 
 ### Test points
 
 | Ref | Net | Use |
 |---|---|---|
-| TP1 | TPS25730 /SINK_EN | sink path enabled (low) |
-| TP2 | TPS25730 CAP_MIS | PD capability mismatch |
-| TP3 | VBUS_SW | negotiated USB voltage after the sink FETs |
+| TP3 | USB VBUS | negotiated USB voltage |
 | V_EXT1 | V_EXT | auxiliary input |
 | GND1 | GND | scope and meter ground |
 
@@ -520,40 +504,34 @@ charge sees both converters running.
 | Function | Part | LCSC |
 |---|---|---|
 | Charger | BQ25798RQMR | C2876593 |
-| PD sink | TPS25730SRSMR | C22390380 |
+| PD sink | CH224A | C42459160 |
+| PD voltage strap (R3) | 56 kΩ 1 % | C23206 |
 | Output converter | TPS62933FDRLR | C5219272 |
-| Input and protection FETs (×8) | AON7544, Alpha & Omega | C315567 |
+| Input and protection FETs (×6) | AON7544, Alpha & Omega | C315567 |
 | Primary protector | HY2120-AB | C168776 |
 | Secondary protector and balancer | BQ29209DRBR | C139352 |
 | Balance-enable switch | 2N7002 | C8545 |
 | Pack fuse | AEM MF2410F2.000TM, 2 A | C83797 |
 | Pack connector | JST S3B-XH-A, right-angle | hand-fitted |
 | Input TVS (×2) | TVS2200DRV | C523793 |
-| Pack monitor | INA226AIDGSR | C49851 |
-| Gate clamps (×6) | BZT52C15 | C19077412 |
+| Gate clamps (×4) | BZT52C15 | C19077412 |
 | Charger inductor | 2.2 µH, FXL0650-2R2-M | C475528 |
 | Converter inductor | 8.2 µH, FXL0650-8R2-M | C475529 |
-| Telemetry LDO | TPS70933DBVR | C89347 |
-| Shunt | 10 mΩ, 2512 | C5375464 |
 | ID resistor | 1.0 kΩ 1 % | C21190 |
 | USB-C receptacle | TYPE-C-2MD-16P, 20 V, 3 A | C42418793 |
 | STAT LED | 0805 | C2297 |
 | Thermistor | Semitec 103AT-2, leaded, hand-fitted | |
-| Shield frame (H1) | Leader Tech SMS-457F | none — Mouser 861-SMS-457F |
+| Shield frame (H1) | Leader Tech SMS-457F, DNP | none — Mouser 861-SMS-457F |
 
 Use the Alpha & Omega AON7544 only; other manufacturers' parts listed under the
 same number are not equivalents.
 
-Every passive is a JLCPCB Basic or Preferred part except the shunt; no 10 mΩ
-2512 is Basic.
+Every passive is a JLCPCB Basic or Preferred part.
 
-**Hand-fitted after assembly**, DNP in the assembly BOM: J2, J3, J4, J5 and TH1.
+**Hand-fitted after assembly**, DNP in the assembly BOM: J2, J4, J5 and TH1.
 
-**Not fitted:** R7, R12 and R18 (strap and ILIM_HIZ positions marked OPEN) and
-JP1 (solder jumper, open).
-
-H1 has no LCSC number and is not marked DNP. Either source it as a consigned
-part or mark it DNP and fit it by hand.
+**Not fitted:** R18 (ILIM_HIZ position marked OPEN), JP1 (solder jumper, open)
+and H1 (shield frame).
 
 ---
 
@@ -564,9 +542,10 @@ part or mark it DNP and fit it by hand.
 2. **Charge with no tracker.** Confirm the pack charges at ~1 A to 8.4 V with
    nothing on the interface.
 3. **USB sources.** Charge from a plain 5 V source, then a PD source offering
-   15 V. Confirm 5 V fallback, then that 15 V is negotiated and delivered at
-   VBUS_SW (TP3). TP1 and TP2 are open-drain with no pull-up on the board;
-   probe them through a pull-up to LDO_3V3 or 3V3Low.
+   15 V. Confirm 5 V fallback, then that 15 V is negotiated: TP3 and the
+   BQ25798's VBUS reading both show ~15 V. Then try a PD source offering 12 V
+   but not 15 V, and a QC-only charger, and record what each delivers
+   (expected: 5 V).
 4. **V_EXT.** Charge from 12 V on V_EXT. With USB and V_EXT both present,
    confirm one pair conducts and the other blocks.
 5. **Solar.** Charge from a panel on V_EXT with MPPT disabled, then enabled by
@@ -582,9 +561,8 @@ part or mark it DNP and fit it by hand.
    6.1 V and restarts near 6.4 V.
 9. **Ship mode.** Command ship mode over I2C; confirm the output drops and
    measure pack drain. Confirm /QON and USB plug-in each restore it.
-10. **Telemetry.** Read the devices at 0x6B and 0x40, and find and record the
-    TPS25730's address in 0x20–0x23, with the tracker's Qwiic rail off; compare INA226 pack current with the BQ25798's IBAT. Confirm
-    3V3Low is up with the tracker removed.
+10. **Telemetry.** With the tracker's Qwiic rail off, read the BQ25798 at 0x6B,
+    enable its ADC, and compare VBAT and IBAT against a meter.
 11. **USB data.** Program the tracker through this board's receptacle.
 12. **Ripple and DC shift.** Scope the output during sustained transmit, on
     battery and on charge.

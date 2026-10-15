@@ -174,7 +174,7 @@ Fork-only hardware support: switched-power microSD logging, GPS/Qwiic rail enabl
 
 Rail switching carries one rule: before turning the GPS or microSD rail off, set the ESP32 pins that drive into it to input or low, or the device is powered through its ESD diodes. The expansion ports need no such rule; the TCA9517 isolates them in hardware. See [POWER.md](Hardware/LoRanger/POWER.md#rail-switching-rules-for-firmware).
 
-Power-board support is also fork-only. For the 2S power board: reading pack, input and charge telemetry from the BQ25798 (0x6B) and INA226 (0x40); powering off by putting the charger into ship mode; and enabling solar MPPT when a panel is in use. Charging itself needs no firmware.
+Power-board support is also fork-only. For the 2S power board: reading pack, input and charge telemetry from the BQ25798 (0x6B); powering off by putting the charger into ship mode; and enabling solar MPPT when a panel is in use. Charging itself needs no firmware.
 
 **Set an SD write policy.** With no battery on the tracker, losing the power-board connection is instant power loss. Flush and close after every write rather than holding the card mounted. There is no hold-up capacitance to ride out a disconnect.
 
