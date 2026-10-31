@@ -12,7 +12,7 @@ The tracker does not run without a power board. Tracker-side requirements are in
 [POWER.md](../../LoRanger/POWER.md). Part configuration, component values and layout rules are
 in [LoRanger_2S_Power_DESIGN.md](LoRanger_2S_Power_DESIGN.md).
 
-Schematic and PCB: the KiCad project in this folder.
+Schematic: `Hardware/PowerBoards/LoRanger_2S_Power/`.
 
 ## Origin and license
 
@@ -20,15 +20,15 @@ This board is derived from the
 [Pocket Lab Power Supply](https://github.com/BenMakesEverything/Pocket-Lab-Power-Supply)
 by BenMakesEverything, licensed under
 [CERN-OHL-S-2.0](https://github.com/BenMakesEverything/Pocket-Lab-Power-Supply?tab=CERN-OHL-S-2.0-1-ov-file#).
-The charger and input-path topology come from that design.
+The charger, USB PD sink and input-path topology come from that design.
 
 Changes from the original: the rotary encoder, display, ATtiny3216 controller
 and variable-output buck-boost stage are removed; the output is a fixed
-TPS62933F converter; the charger is strapped for 2S; the USB PD sink is replaced
-by a strap-configured CH224A requesting 15 V; the input FETs are AON7544;
-per-cell protection, secondary over-voltage protection, balancing and a fuse are
-added for unprotected packs; and the interface is the LoRanger 2 × 6 connector
-with USB data passed through to the tracker.
+TPS62933F converter; the charger is strapped for 2S; the PD sink requests 15 V;
+the input FETs are AON7544; per-cell protection, secondary over-voltage
+protection, balancing and a fuse are added for unprotected packs; and the
+interface is the LoRanger 2 × 6 connector with USB data passed through to the
+tracker.
 
 As a derivative of CERN-OHL-S-2.0 hardware, this board's design files are
 released under CERN-OHL-S-2.0, not under the CC-BY-SA-4.0 that covers the rest
@@ -64,22 +64,22 @@ off.
   work but are only charged to 4.20 V per cell.
 - **No built-in protection needed.** The board protects the cells itself. A pack
   that does carry a PCM is fine; its protection is redundant.
-- **3-pin JST-XH lead to J5.** Power and per-cell sensing both run through it.
+- **3-pin JST-XH lead to J4.** Power and per-cell sensing both run through it.
   RC packs connect through an adapter harness (below), not their balance lead
   alone.
 
 | Connector | Type | Pin 1 | Pin 2 | Pin 3 |
 |---|---|---|---|---|
-| Pack (J5) | JST-XH 2.50 mm 3-pin, right-angle | PACK+ | mid-tap (cell junction) | PACK− |
+| Pack (J4) | JST-XH 2.50 mm 3-pin, right-angle | PACK+ | mid-tap (cell junction) | PACK− |
 
 **RC packs — use an adapter harness.** An RC pack's balance lead is sense
 wiring, typically 24–26 AWG, not meant to carry the pack's charge and discharge
 current. Build a short harness that takes **PACK+ and PACK− from the pack's main
 plug** (XT30, Deans and similar) and **only the mid-tap from the balance plug**,
-and terminates all three in a 3-pin XH plug for J5. Use the heaviest wire the XH
+and terminates all three in a 3-pin XH plug for J4. Use the heaviest wire the XH
 crimp accepts (22 AWG) for PACK+ and PACK−.
 
-> **Warning:** Plugging an RC pack's balance lead straight into J5 works, but
+> **Warning:** Plugging an RC pack's balance lead straight into J4 works, but
 > runs the full pack current through the thinnest wires on the pack. Do it only
 > for bench testing.
 
@@ -94,7 +94,7 @@ pairs.
 **Thermistor.** TH1 is a 10 kΩ NTC on a lead. Tape it to the pack, against a
 cell. Charging is blocked if it is unplugged.
 
-All pack current flows through J5, so the board keeps pack current to about
+All pack current flows through J4, so the board keeps pack current to about
 1 A in either direction (see [Charging](#charging)).
 
 ---
@@ -103,18 +103,18 @@ All pack current flows through J5, so the board keeps pack current to about
 
 | Input | Connector | Range | Notes |
 |---|---|---|---|
-| USB-C | USB-C receptacle | 5 V or 15 V | Requests 15 V from a USB PD charger. A charger without a 15 V option, a QC-only fast charger or any plain 5 V source supplies 5 V and charges more slowly. |
-| Auxiliary DC or solar | JST-XH 2-pin (J2) | 5–20 V, **20 V maximum including panel open-circuit voltage** | A regulated DC supply or a small solar panel. Not protected against automotive load dump or reversed polarity. |
+| USB-C | J1, USB-C receptacle | 5–15 V | Requests 15 V from a USB PD charger. A charger without a 15 V profile, or a plain 5 V source, still powers the board and charges more slowly. |
+| Auxiliary DC or solar | J2, JST-XH 2-pin | 5–18 V, **18 V maximum including panel open-circuit voltage**; 20 V on boards fitted with the TVS2200 | A regulated DC supply or a small solar panel. Not protected against automotive load dump or reversed polarity. |
 
 **Solar.** The charger has maximum power point tracking (MPPT) for a panel on
 the auxiliary input. MPPT is off at power-up and turned on by the tracker over
 I2C; without it the panel still charges, less efficiently. Choose a panel whose
-open-circuit voltage stays under 20 V at the coldest expected temperature: a
-rated Voc of about 17.5 V or less. Typical "12 V" panels (Voc 21–22 V) are
-too high.
+open-circuit voltage stays under 18 V at the coldest expected temperature: a
+rated Voc of about 15.9 V or less (about 17.5 V on boards fitted with the
+TVS2200). Typical "12 V" panels (Voc 21–22 V) are too high.
 
-With both inputs present, the board picks one; nothing needs to be set. A USB PD
-charger offering 15 V charges fastest. A weak 5 V source is accepted and simply
+With both inputs present, the board picks one; nothing needs to be set. A 15 V
+USB PD charger charges fastest. A weak 5 V source is accepted and simply
 charges slowly.
 
 ---
@@ -188,24 +188,21 @@ side may pull it up.
 | BQ25798 charger | 0x6B | input voltage and current, pack voltage and current, system voltage, temperature, charge state |
 
 The charger is the board's only I2C device. It sits on the tracker's main I2C
-bus and is powered internally from the pack or the input, so it is readable
+bus and is powered whenever the board's output is on, so it is readable
 whenever the tracker is running. This board fits no I2C pull-ups.
 
-The charger's ADC is off at power-up; firmware enables it before reading
-voltages and currents.
+The USB PD sink is not on the bus. The negotiated contract is not reported; the
+charger's input-voltage reading shows whether 15 V or 5 V arrived.
 
-The USB PD controller has no I2C connection. The negotiated USB voltage shows up
-as the charger's input voltage reading.
-
-Nothing on the board reports individual cell voltages, and the protectors report
-nothing over I2C. A protection trip shows up as a pack that has disappeared or
-stopped charging.
+Nothing reports individual cell voltages, and the protectors report nothing
+over I2C. A protection trip shows up as a pack that has disappeared or stopped
+charging.
 
 ---
 
 ## Interface
 
-J4, a 2 × 6, 0.1" pin header.
+J3, a 2 × 6, 0.1" pin header.
 
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|
@@ -243,11 +240,6 @@ suspends charging early rather than over-charging it.
 **No per-cell telemetry.** The tracker sees pack voltage and current, not the
 mid-tap.
 
-**USB PD is 15 V or nothing.** The board requests 15 V only. A PD charger
-without a 15 V option is expected to stay at 5 V rather than step down to 12 V
-or 9 V, and QC and other legacy fast-charge protocols are not supported. Both
-cases still charge, slowly.
-
 The board is 2S only. A pack of any other cell count does not fit the 3-pin
 balance connector; one wired to fit anyway is charged toward 8.4 V.
 
@@ -257,15 +249,16 @@ connected and the board not in ship mode, the output is on.
 USB D+ and D− have no ESD protection between the receptacle and the tracker. A
 damaged USB PHY usually still boots and beacons but can no longer be flashed.
 
-V_EXT protection is a TVS2200 and the charger's input over-voltage protection.
-The TVS2200 absorbs short spikes (hot-plug ringing, ESD) but not an automotive
-load dump: when a vehicle battery disconnects with the alternator charging, the
-bus can rise to tens of volts for hundreds of milliseconds, far more energy than
-the TVS2200 can dissipate. A vehicle's normal running voltage (about 14.4 V) is
-fine; vehicle installations need a protected or pre-regulated feed. There is no
-reverse-polarity protection on V_EXT: a reversed supply forward-biases the
-TVS2200, which survives a small panel's limited current but not a battery or
-stiff supply.
+V_EXT protection is the input TVS and the charger's input over-voltage
+protection. The TVS absorbs short spikes (hot-plug ringing, ESD) but not an
+automotive load dump: when a vehicle battery disconnects with the alternator
+charging, the bus can rise to tens of volts for hundreds of milliseconds, far
+more energy than the TVS can dissipate. A vehicle's normal running voltage
+(about 14.4 V) is fine; the input is rated to 18 V, or 20 V on boards fitted
+with the TVS2200. Vehicle installations need a protected or pre-regulated feed.
+There is no reverse-polarity protection on V_EXT: a reversed supply
+forward-biases the TVS, which survives a small panel's limited current but not
+a battery or stiff supply.
 
 Solar MPPT depends on tracker firmware enabling it. With the tracker off or not
 servicing the charger, a panel charges at a fixed input-voltage limit instead

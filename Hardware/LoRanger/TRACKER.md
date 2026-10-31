@@ -29,7 +29,7 @@ requirements are in [POWER.md](POWER.md). Project scope is in
 | MCU | ESP32-S3-WROOM-1-N8 |
 | Radio | EBYTE E22-400M30S (SX1268, 30 dBm) |
 | GPS | ATGM336H-5N31, GPS + BeiDou, W3011 chip antenna |
-| Accelerometer | LIS3DH |
+| Accelerometer | Sensortek STK8328-C |
 | Storage | microSD |
 
 The tracker **does not run or program without a power board.** There is no
@@ -60,8 +60,9 @@ of the tracker.
 
 ## Accelerometer
 
-The LIS3DH can wake the MCU from deep sleep on motion, and signal inactivity so
-firmware can put the tracker to sleep. Its I2C address is set by JP1.
+The STK8328-C accelerometer can wake the MCU from deep sleep on motion, and
+signal inactivity so firmware can put the tracker to sleep. Its I2C address is
+set by JP1.
 
 ---
 
@@ -72,7 +73,7 @@ firmware can put the tracker to sleep. Its I2C address is set by JP1.
 | J1 | Qwiic (JST-SH 1.0 mm, 4-pin) | Expansion I2C — add-on sensors and displays |
 | J2 | 1 × 4, 0.1" header | Expansion I2C — display pinout |
 | J3 | 2 × 6, 0.1" pin header | Power-board interface |
-| J4 | microSD socket | Logging |
+| Card1 | microSD socket | Logging |
 
 ### J3 — power-board interface
 
@@ -126,12 +127,12 @@ the rest of the tracker carries on.
 
 | Device | Location | Address |
 |---|---|---|
-| LIS3DH | tracker | 0x19 (JP1 open) or 0x18 (JP1 closed) |
+| STK8328-C accelerometer | tracker | set by JP1 — see [TRACKER_DESIGN.md](TRACKER_DESIGN.md#accelerometer) |
 | BQ25798 charger | 2S power board | 0x6B |
 
 Add-on devices must avoid these addresses.
 
-### J4 — microSD
+### Card1 — microSD
 
 Firmware powers the card only while using it. With no battery on the tracker,
 pulling the power board loses power instantly. Firmware should flush and close
@@ -162,19 +163,14 @@ board.
 
 | Ref | Function | Default | Change |
 |---|---|---|---|
-| JP1 | LIS3DH I2C address | open (0x19) | bridge for 0x18 |
+| JP1 | Accelerometer I2C address | 1–2 bridged (SA0 low) | cut 1–2 and bridge 2–3 for the other address |
 | JP2 | D2 power LED enable | closed | cut to disable |
-| JP3 | microSD shell to ground | open (AC-coupled) | bridge to bond directly |
-| JP4 | D3 GPS LED enable | closed | cut to disable |
-| JP5 | GPS backup power | closed | cut to leave GPS backup unpowered |
+| JP3 | D3 GPS LED enable | closed | cut to disable |
+| JP4 | GPS backup power | closed | cut to leave GPS backup unpowered |
 
-Cut JP2 and JP4 for dark deployment.
+Cut JP2 and JP3 for dark deployment.
 
-Bridge JP3 only if the AC-coupled shell proves inadequate in a particular
-enclosure. AC coupling is the right default for a tracker in a vehicle with its
-own ground reference.
-
-Cutting JP5 gives up hot starts after firmware powers the GPS down.
+Cutting JP4 gives up hot starts after firmware powers the GPS down.
 
 ---
 

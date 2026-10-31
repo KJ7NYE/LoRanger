@@ -712,7 +712,7 @@
       },
       {
         "netclass": "50R",
-        "pattern": "SD*"
+        "pattern": "SD_*"
       },
       {
         "netclass": "POE TAPS",
@@ -725,6 +725,14 @@
       {
         "netclass": "90R",
         "pattern": "USB3*"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SDA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SCL"
       }
     ]
   },
@@ -1260,6 +1268,36 @@
           "label": "JLC Library",
           "name": "JLC Library",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Buy_Link",
+          "name": "Buy_Link",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "SCH_Show_Footprint",
+          "name": "SCH_Show_Footprint",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "DF_Comment",
+          "name": "DF_Comment",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "MANUFACTURER",
+          "name": "MANUFACTURER",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Field-1",
+          "name": "Field-1",
+          "show": false
         }
       ],
       "filter_string": "",
@@ -1318,7 +1356,7 @@
         "uuid": "e3dd3ae4-244d-4cba-9cca-5d2abf83f29a"
       }
     ],
-    "used_designators": "C1-45,D1-5,R1-36,IC1-2,JP1-11,Q1-4,TP1-15,U1-7,#PWR1-129,J1-7,PS1-6,S1,SW1-5,USB1,Y1,F1,Card1,SDA1,H2-5",
+    "used_designators": "C1-45,D1-5,R1-36,IC1-2,JP1-11,Q1-4,TP1-15,U1-7,#PWR1-129,J1-7,PS1-6,S1,SW1-5,USB1,Y1,F1,Card1,SDA1,H1-5",
     "variants": []
   },
   "sheets": [

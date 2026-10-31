@@ -6,7 +6,7 @@ design.
 
 Read this before connecting anything to J3.
 
-**Status:** schematic netlisted. PCB layout is not complete. The tracker
+**Status:** production release; first run of 5 ordered. The tracker
 carries no battery management, no USB-C receptacle and no input mux. See
 [Why the power lives off-board](#why-the-power-lives-off-board).
 
@@ -20,10 +20,10 @@ netlist before citing it in a build note or bringup script.
 
 ```
 J3 (2 × 6, from power board)
-  pins 1/2 ── V_SYS ─┬─ TLV75733 ── 3.3V ──────┬─ ESP32-S3, LIS3DH
+  pins 1/2 ── V_SYS ─┬─ TLV75733 ── 3.3V ──────┬─ ESP32-S3, STK8328-C
                      │                         ├─ main I2C pull-ups, TCA9517 VCCA
                      │                         ├─ CARRIER_ID and power-button pull-ups
-                     │                         ├─ GPS VBAT (JP5)
+                     │                         ├─ GPS VBAT (JP4)
                      │                         └─ D2
                      │
                      ├─ TLV75733 ── 3.3V_GPS ──┬─ ATGM336H
@@ -32,7 +32,7 @@ J3 (2 × 6, from power board)
                      ├─ TLV75733 ── 3.3V_QWIIC ┬─ J1 / J2 (expansion)
                      │                         └─ TCA9517 VCCB/EN, expansion pull-ups
                      │
-                     ├─ TLV75733 ── SD_SWPWR ─── microSD (J4)
+                     ├─ TLV75733 ── SD_SWPWR ─ microSD (Card1)
                      │
                      └─ SY6280 ── V_LORA ─────── E22-400M30S
 
@@ -89,9 +89,9 @@ programmed. It needs a power board. See
 
 ## Input — J3, power-board interface
 
-2 × 6, 0.1" shrouded and keyed box header. A stacked power board mates
-directly; a cabled power board uses a 12-way IDC ribbon. The shroud prevents
-reversed insertion.
+2 × 6, 0.1" unshrouded pin header. The power board stacks directly, board to
+board; there is no cabled option. Orientation is set by the asymmetric mounting
+pattern, not by a key.
 
 | Pin | Signal | Direction | Pin | Signal | Direction |
 |---|---|---|---|---|---|
@@ -102,8 +102,7 @@ reversed insertion.
 | 9 | SDA | ↔ | 10 | SCL | ↔ |
 | 11 | CARRIER_ID | in | 12 | /QON | out (button) |
 
-V_SYS uses two conductors because 28 AWG ribbon carries about 1 A per wire. D+
-and D− are adjacent and guarded by GND on pins 3/4 and 7/8.
+V_SYS uses two pins to share the ~1 A peak. D+ and D− are adjacent and guarded by GND on pins 3/4 and 7/8.
 
 | Parameter | Value |
 |---|---|
@@ -117,11 +116,11 @@ The 5.5 V ceiling is enforced twice over: SY6280 operating maximum 5.5 V (6 V
 absolute) and TLV75733 input maximum 5.5 V.
 
 **There is no reverse-polarity or reverse-current protection on V_SYS.** The
-shrouded, keyed header prevents a reversed ribbon or stacked board. A
-hand-wired lead that reverses V_SYS destroys the regulators.
+asymmetric mounting pattern prevents a rotated stack. A hand-wired lead that
+reverses V_SYS destroys the regulators.
 
-The 10 µF input capacitor damps hot-plug ringing: ribbon inductance resonating
-with the power board's output capacitance overshoots on connection. **Place it
+The 10 µF input capacitor damps hot-plug ringing: connector and trace inductance
+resonating with the power board's output capacitance overshoots on connection. **Place it
 at J3**, not near the regulators.
 
 Peak current budget:
@@ -218,11 +217,11 @@ triggers a system power reset.
 | Rail | Source | Loads |
 |---|---|---|
 | V_SYS (`+5V`) | J3 pins 1/2 | four LDOs, radio load switch |
-| 3.3V | TLV75733 | ESP32-S3, LIS3DH, main I2C pull-ups, TCA9517 VCCA, CARRIER_ID and power-button pull-ups, GPS VBAT via JP5, D2 |
+| 3.3V | TLV75733 | ESP32-S3, STK8328-C, main I2C pull-ups, TCA9517 VCCA, CARRIER_ID and power-button pull-ups, GPS VBAT via JP4, D2 |
 | 3.3V_GPS | TLV75733 | ATGM336H VCC and ON/OFF, D3 |
 | 3.3V_QWIIC | TLV75733 | J1 / J2 (expansion), TCA9517 VCCB and EN, expansion I2C pull-ups |
 | V_LORA | SY6280 from V_SYS | E22-400M30S |
-| SD_SWPWR | TLV75733 from V_SYS | microSD socket (J4), SPI pull-ups, 10 kΩ bleeder |
+| SD_SWPWR | TLV75733 from V_SYS | microSD socket (Card1), SPI pull-ups, 10 kΩ bleeder |
 
 **PS ref-to-rail mapping has shifted across netlist exports** — verify against
 the current netlist before using one in a build note.
@@ -256,7 +255,7 @@ is the main bus (VCCA on the MCU rail); its B side is the expansion segment
 
 The TCA9517's logic and I/O run from VCCB. When IO37 drops the Qwiic rail, the
 whole repeater is unpowered, its pins go high-impedance, and the expansion
-segment sits at 0 V with its devices. The main bus stays up for the LIS3DH and
+segment sits at 0 V with its devices. The main bus stays up for the STK8328-C and
 the power board, and nothing back-feeds the expansion devices through SDA/SCL.
 Firmware sees one bus on IO40/IO41 whenever the Qwiic rail is on.
 
@@ -292,7 +291,7 @@ the interface's resistance.
 
 Ebyte specifies ≥5 V for guaranteed 30 dBm. A power board regulating above
 ~5.07 V clears it; the 2S power board's ~5.17 V does, with ~100 mV of margin for
-ribbon length and transmit sag. A power board at exactly 5.0 V lands short of
+interface resistance and transmit sag. A power board at exactly 5.0 V lands short of
 the guarantee.
 
 The SY6280's 3.9 kΩ ISET resistor sets a nominal 1.74 A limit with ±25 %
@@ -354,7 +353,7 @@ a failure mode that has no other mitigation.
 | Peak current | ≥1 A | transmit burst plus system plus Qwiic allowance |
 | Transient response | 800 mA steps | E22 transmit is pulsed at packet rate |
 | Local bulk | at the regulator output | the interface is inductance the tracker cannot damp |
-| Connector | 2 × 6, 0.1", keyed (box header or IDC socket) | pinout as in [Input](#input--j3-power-board-interface) |
+| Connector | 2 × 6, 0.1" female socket, stacked; mounting pattern matching the tracker's | pinout as in [Input](#input--j3-power-board-interface) |
 
 ### Functional
 
@@ -377,13 +376,13 @@ will not try.
 
 The power board owns, or requires of its pack: cell protection, over-current
 limiting, low-voltage cutoff, and charge thermal qualification. The 2S power
-board meets this with protected packs (PCM) and a strap-configured charger with
-JEITA qualification.
+board meets this with on-board per-cell protection, a fuse and a
+strap-configured charger with JEITA qualification.
 
 ### Intended power boards
 
-**[LoRanger 2S Power](../PowerBoards/LoRanger_2S_Power/LoRanger_2S_Power.md)** (ID1). Protected 2S lithium-ion
-pack, charged from USB-C PD (5–15 V) or an auxiliary DC or solar input, with a
+**[LoRanger 2S Power](../PowerBoards/LoRanger_2S_Power/LoRanger_2S_Power.md)** (ID1). Unprotected 2S lithium-ion or
+LiPo pack, protected and balanced on the board, charged from USB-C PD (5–15 V) or an auxiliary DC or solar input, with a
 fixed ~5.17 V output and ship-mode power control.
 
 **12 V vehicle** (ID2). Buck from vehicle power with input protection sized for
@@ -415,15 +414,15 @@ holding the card open.
 
 ### No reverse protection on V_SYS
 
-There is no blocking FET between J3 and the regulators. The keyed, shrouded
-header is the protection; a hand-wired lead with V_SYS reversed destroys the
+There is no blocking FET between J3 and the regulators. The asymmetric mounting
+pattern is the protection; a hand-wired lead with V_SYS reversed destroys the
 board.
 
 ### No on-board supply telemetry
 
 No fuel gauge, no temperature sensor, no supply sense. The rail is always the
 power board's regulated ~5 V; pack and input state come from the power board
-over I2C. The LIS3DH accelerometer is the only on-board I2C device.
+over I2C. The STK8328-C accelerometer is the only on-board I2C device.
 
 ### No USB ESD protection
 
@@ -449,19 +448,18 @@ small solar panel on its auxiliary input, with MPPT.
 
 ## Bench verification
 
-**Test points need to exist first — see [TRACKER.md](TRACKER_DESIGN.md#test-points).**
-The current schematic has none placed, so every item below describes what to
-measure, not where.
+Test points are listed in
+[TRACKER_DESIGN.md](TRACKER_DESIGN.md#test-points).
 
 1. **Rails at idle.** 5.17 V on J3 pins 1/2. Confirm V_SYS, the 3.3 V rails
    (GPS, Qwiic and microSD only with their enables high), and V_LORA ≈ 5.1 V.
-2. **Hot-plug ring.** Scope V_SYS at the regulators while connecting a power
-   board through the longest intended ribbon. Overshoot must stay well under
+2. **Hot-plug ring.** Scope V_SYS at TP2 while stacking a powered power
+   board. Overshoot must stay well under
    5.5 V.
 3. **Hot-unplug.** Scope V_SYS while pulling J3 under load and confirm a clean
    decay with no ring.
 4. **Radio rail under transmit.** Scope V_LORA during a transmit burst. Sag below
-   ~5.0 V means the power board's transient response or the ribbon is
+   ~5.0 V means the power board's transient response or the interface is
    inadequate, not the tracker.
 5. **GPS rail isolation.** Confirm 3.3V_GPS holds during a transmit burst and
    during WiFi AP mode, with `EN_PWR1` high.
