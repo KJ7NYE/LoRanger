@@ -712,7 +712,7 @@
       "plot": "",
       "pos_files": "",
       "specctra_dsn": "LoRanger_2S_Power.dsn",
-      "step": "../../YouTube-videos/Battery-Charger/models/battery-charger-pcb-v4.step",
+      "step": "LoRanger_2S_Power.step",
       "svg": "",
       "vrml": ""
     },
@@ -1337,7 +1337,7 @@
         "uuid": "8c0b3d8b-46d3-4173-ab1e-a61765f77d61"
       }
     ],
-    "used_designators": "D1-8,#PWR1-51,#PWR56,#PWR58-64,#PWR66,#PWR68-71,#PWR74-76,#PWR102-106,#FLG1-3,R1-43,J1-5,J7-8,Q1-9,C1-47,C57-58,C63-65,JP1-2,USB1-2,U1-9,SW1-2,L1-2,GND1-2,PS1-2,TP1-5,F1,BAT+1-2,H1-5,MOSFET1,TH1,V_{EXT}1,IC1-2",
+    "used_designators": "#PWR1-51,#PWR56,#PWR58-64,#PWR66,#PWR68-71,#PWR74-76,#PWR102-106,D1-8,J1-5,J7-8,#FLG1-3,R1-43,Q1-9,C1-47,C57-58,C63-65,JP1-2,USB1-2,U1-9,SW1-2,L1-2,PS1-2,GND1-2,TP1-5,BAT+1-2,F1,H1-5,MOSFET1,TH1,V_{EXT}1,IC1-2",
     "variants": []
   },
   "sheets": [

@@ -8513,6 +8513,16 @@
 	)
 	(wire
 		(pts
+			(xy 198.12 127) (xy 198.12 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19c3b71e-44dd-4c38-9047-0504536ec0c5")
+	)
+	(wire
+		(pts
 			(xy 243.84 123.19) (xy 243.84 128.27)
 		)
 		(stroke
@@ -8560,16 +8570,6 @@
 			(type default)
 		)
 		(uuid "1f7cb12b-375f-4795-a945-bd4620bb2b24")
-	)
-	(wire
-		(pts
-			(xy 193.04 124.46) (xy 193.04 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "21e2872f-4885-4307-969c-dd2fb56fe2b1")
 	)
 	(wire
 		(pts
@@ -8780,6 +8780,16 @@
 			(type default)
 		)
 		(uuid "3682abf5-637a-4594-af2e-9cdbf6fabd26")
+	)
+	(wire
+		(pts
+			(xy 213.36 124.46) (xy 190.5 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "387954c8-f8eb-452c-9750-7c495b4c5a87")
 	)
 	(wire
 		(pts
@@ -9153,16 +9163,6 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 127) (xy 213.36 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "509899c2-32b5-47b9-8cef-7c55f1b96a38")
-	)
-	(wire
-		(pts
 			(xy 148.59 49.53) (xy 153.67 49.53)
 		)
 		(stroke
@@ -9440,16 +9440,6 @@
 			(type default)
 		)
 		(uuid "69bffc30-a9e4-48c3-bc2c-3ddae444467a")
-	)
-	(wire
-		(pts
-			(xy 193.04 124.46) (xy 213.36 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "69ccf1a9-8ec9-46b8-9a85-3cc3c44669e9")
 	)
 	(wire
 		(pts
@@ -9780,6 +9770,16 @@
 			(type default)
 		)
 		(uuid "84531459-f567-4819-a5fe-8355ff2c4f5e")
+	)
+	(wire
+		(pts
+			(xy 198.12 127) (xy 213.36 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "847eae1d-a789-47a1-8e54-03f7ad467cc8")
 	)
 	(wire
 		(pts
@@ -10443,7 +10443,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 127) (xy 200.66 134.62)
+			(xy 190.5 124.46) (xy 190.5 134.62)
 		)
 		(stroke
 			(width 0)
@@ -17919,10 +17919,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1c6146f9-1d88-437e-9c8e-6a8e9a6be980")
 		(property "Reference" "U1"
@@ -25115,7 +25115,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:GND")
-		(at 200.66 134.62 0)
+		(at 190.5 134.62 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25125,7 +25125,7 @@
 		(dnp no)
 		(uuid "4f6d8c50-a04e-40c2-9832-f0999fd918c8")
 		(property "Reference" "#PWR032"
-			(at 200.66 140.97 0)
+			(at 190.5 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25136,7 +25136,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 200.66 138.43 0)
+			(at 190.5 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25146,7 +25146,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 200.66 134.62 0)
+			(at 190.5 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25157,7 +25157,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 200.66 134.62 0)
+			(at 190.5 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25168,7 +25168,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 200.66 134.62 0)
+			(at 190.5 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46121,7 +46121,7 @@
 	)
 	(symbol
 		(lib_id "SparkFun-PowerSymbol:3.3V")
-		(at 193.04 134.62 180)
+		(at 198.12 134.62 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -46131,7 +46131,7 @@
 		(dnp no)
 		(uuid "db2a300c-f766-49de-a485-76cb0e015e45")
 		(property "Reference" "#PWR029"
-			(at 193.04 130.81 0)
+			(at 198.12 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46142,7 +46142,7 @@
 			)
 		)
 		(property "Value" "3.3V_{QWIIC}"
-			(at 193.04 138.176 0)
+			(at 198.12 138.176 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -46152,7 +46152,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 193.04 134.62 0)
+			(at 198.12 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46163,7 +46163,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 193.04 134.62 0)
+			(at 198.12 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46174,7 +46174,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 193.04 134.62 0)
+			(at 198.12 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
