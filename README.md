@@ -4,7 +4,7 @@
 
 A lightweight, high-power LoRa APRS tracker designed for tracking personnel and vehicles at community events in areas beyond cellular coverage.
 
-> **Status: production release.** The tracker and 2S power board designs are complete, and a first run of 5 boards has been ordered. Bringup and bench verification are pending; treat the design as unproven until those results are in.
+> **Status: tracker Rev 2.1, 2S power board REV1.1.** Rev 2 trackers and REV1 power boards have been built and brought up; Rev 2.1 and REV1.1 carry the fixes from that bring-up.
 
 ---
 
@@ -18,7 +18,7 @@ The project is **two kinds of board**:
 
 **The tracker.** Radio, GPS, MCU, storage. No battery, no charger, no USB-C receptacle, no power management beyond regulation. It accepts one regulated supply and does one job.
 
-**Power boards.** Everything to do with energy and USB: the battery pack, charging, thermal qualification, the USB-C receptacle, and whatever other input the deployment happens to have. A power board delivers regulated power (5.0–5.3 V, 5.5 V absolute maximum), passes USB data through to the tracker, identifies itself with a resistance-coded ID, and reports telemetry over I2C from devices it powers itself — all on one 2 × 6 connector.
+**Power boards.** Everything to do with energy and USB: the battery pack, charging, thermal qualification, the USB-C receptacle, and whatever other input the deployment happens to have. A power board delivers regulated power (5.0–5.3 V, 5.5 V absolute maximum), passes USB data through to the tracker, identifies itself with a resistance-coded ID, and reports telemetry over I2C from devices it powers itself — all on one 2 × 6 connector that mates with the tracker's J3.
 
 That split is the central design decision. See [Architecture](#architecture) for why.
 
@@ -89,12 +89,12 @@ Four arguments drive that:
    │  telemetry ────────────┼◀───────────▶│                          │
    │                        │   /QON      │                          │
    │                        │◀────────────┼─ power button            │
-   └────────────────────────┘  J3 2 × 6   └──────────────────────────┘
+   └────────────────────────┘  J3 (1–12)  └──────────────────────────┘
 ```
 
-Everything crosses one 2 × 6 pin header (J3): two pins of +5 V, ground, USB D+/D−, a resistance-coded ID, I2C and a power-button line. Power flows one way; the power board powers its own telemetry. The power board stacks directly onto it; the asymmetric mounting pattern sets the orientation.
+Everything crosses the tracker's J3, a 2 × 8 pin header. A power board uses pins 1–12: two pins of +5 V, ground, USB D+/D−, a resistance-coded ID, I2C and a power-button line. Power flows one way; the power board powers its own telemetry. The power board stacks directly onto it; the asymmetric mounting pattern sets the orientation. Pins 13–16 carry the tracker's serial port, reset and boot lines for LoRanger Station, a fixed-site backhaul board.
 
-The tracker carries a Qwiic port and a 0.1" display header for add-on sensors and displays. They sit behind a TCA9517 repeater on the switched Qwiic rail, so turning that rail off isolates them from the main bus in hardware, while firmware still sees one I2C bus.
+The tracker carries a Qwiic port and a 0.1" display header for add-on sensors and displays. They are on their own I2C bus, powered from the switched Qwiic rail, so a faulty add-on cannot hang the accelerometer or power-board telemetry on the main bus.
 
 The tracker has no USB-C receptacle and no power switch. Its power-up is unconditional; on/off and USB both live on the power board. See [POWER.md](Hardware/LoRanger/POWER.md).
 
@@ -112,16 +112,16 @@ More are possible — the interface is deliberately generic — but two are plan
 
 | Item | State |
 |---|---|
-| Tracker schematic | Rev 2, review complete |
-| Tracker PCB layout | Complete |
-| LoRanger 2S Power schematic | Review complete |
-| LoRanger 2S Power layout | Complete |
+| Tracker schematic | Rev 2.1, review complete |
+| Tracker PCB layout | Rev 2.1, complete |
+| LoRanger 2S Power schematic | REV1.1, review complete |
+| LoRanger 2S Power layout | REV1.1, complete |
 | 12 V vehicle power board | Not started |
-| Fabrication | First run of 5 ordered |
+| Fabrication | Rev 2 / REV1 built and brought up |
 | Firmware fork | Baseline, hardware support in progress |
 | Enclosure | Not started |
 
-Rev 2 is not compatible with Rev 1 hardware, cables or firmware builds.
+Rev 2.1 trackers mate with REV1 and REV1.1 power boards. Rev 2 and later are not compatible with Rev 1 hardware, cables or firmware builds.
 
 ---
 
@@ -150,8 +150,10 @@ LICENSE.md                        - Per-component licensing; CC BY-SA 4.0 by def
     LICENSE.md                    - 2S license and Pocket Lab attribution
     LoRanger_2S_Power.md          - 2S power board: function
     LoRanger_2S_Power_DESIGN.md   - 2S power board: design notes
-/Documents                        - Datasheets, BOM, assembly notes
-/Enclosure                        - 3D printable enclosure files
+/Documents                        - Datasheets and reference schematics
+    TOOLS.md                      - microSD log tools: usage and output
+/Tools                            - Scripts for working with microSD logs
+/Enclosures                       - 3D printable enclosure files
 ```
 
 ## Manufacturing
@@ -166,11 +168,11 @@ The ESP32-S3 module and the E22 radio are fitted by hand after assembly and are 
 
 ## Firmware
 
-The board is compatible with the upstream [LoRa_APRS_Tracker](https://github.com/richonguzman/LoRa_APRS_Tracker) firmware by Ricardo Guzman (CA2RXU).
+The board runs the [LoRa_APRS_Tracker](https://github.com/richonguzman/LoRa_APRS_Tracker) firmware by Ricardo Guzman (CA2RXU) through its [LoRa_FieldOps_APRS_Tracker](https://github.com/KJ7NYE/LoRa_FieldOps_APRS_Tracker) fork. Every rail except the MCU's — GPS, radio, Qwiic and microSD — is off until firmware raises its enable, so the build needs the fork's LoRanger board definition.
 
-Fork-only hardware support: switched-power microSD logging, GPS/Qwiic rail enable via IO36/IO37, the CARRIER_ID reading on IO3, power-button sense on IO4, and STK8328-C accelerometer support (wake/inactivity on IO2/IO42).
+Fork-only hardware support: rail enables (GPS IO36, Qwiic IO37, radio IO35, microSD IO18), switched-power microSD logging, the expansion I2C bus on IO5/IO1, the CARRIER_ID reading on IO3, power-button sense on IO4, the status LED on IO8, STK8328-C accelerometer support (wake/inactivity on IO2/IO42), and UART0 on J3 for LoRanger Station.
 
-Rail switching carries one rule: before turning the GPS or microSD rail off, set the ESP32 pins that drive into it to input or low, or the device is powered through its ESD diodes. The expansion ports need no such rule; the TCA9517 isolates them in hardware. See [POWER.md](Hardware/LoRanger/POWER.md#rail-switching-rules-for-firmware).
+Rail switching carries one rule: before turning a rail off, set the ESP32 pins that drive into it to input or low, or the device is powered through its ESD diodes. See [POWER.md](Hardware/LoRanger/POWER.md#rail-switching-rules-for-firmware).
 
 Power-board support is also fork-only. For the 2S power board: reading pack, input and charge telemetry from the BQ25798 (0x6B); powering off by putting the charger into ship mode; and enabling solar MPPT when a panel is in use. Charging itself needs no firmware.
 
@@ -189,8 +191,8 @@ Modifications from the SparkFun design:
 - Custom form factor
 - Added ATGM336H GPS with W3011 chip antenna
 - Added E22-400M30S LoRa module (SPI)
-- Replaced the power section entirely: a single regulated input from a power board, four isolated 3.3 V rails (GPS and Qwiic independently firmware-switchable), a load-switched radio rail, and an LDO-switched microSD rail
-- Moved the Qwiic ports behind a TCA9517 repeater on the switched Qwiic rail
+- Replaced the power section entirely: a single regulated input from a power board, four isolated 3.3 V rails (GPS, Qwiic and microSD firmware-switchable), and a load-switched, firmware-switchable radio rail
+- Moved the Qwiic ports to their own I2C bus on the switched Qwiic rail
 - Removed on-board battery management and the USB-C receptacle in favor of the power-board architecture; USB data arrives through the power-board interface
 - Optimized layout for RF performance
 

@@ -7,7 +7,7 @@ stated there as well.
 
 Schematic and PCB: the KiCad project in this folder.
 
-Ref designators in this document match the 2026-10-31 netlist (REV1). They are
+Ref designators in this document match the REV1.1 schematic. They are
 this board's own and unrelated to the tracker's.
 
 | Ref | Function |
@@ -26,10 +26,10 @@ this board's own and unrelated to the tracker's.
 ## Architecture
 
 ```
-USB-C ─ TVS ─────────────────────────────── Q4/Q6 (ACFET/RBFET) ─┐
+USB-C ─ TVS ─────────────────────────────── Q3/Q5 (ACFET/RBFET) ─┐
  (CC1/CC2 ─ CH224A, 15 V request)            (VAC1)              │
- (D+/D− ─────────────────────────────────────────── to interface)  ├─ BQ25798 ─ BAT ─ PACK+ ─ 2 A fuse ─ J4.1 ─┐
-V_EXT ─ TVS ─────────────────────────────── Q5/Q7 (ACFET/RBFET) ─┘   │  (2S, 750 kHz)                          │ 2S pack
+ (D+/D− ─────────────────────────────────────────── to interface)  ├─ BQ25798 ─ BAT ─ Q8 ─ PACK+ ─ 2 A fuse ─ J4.1 ─┐
+V_EXT ─ TVS ─────────────────────────────── Q4/Q6 (ACFET/RBFET) ─┘   │  (2S, 750 kHz)  (ship FET)                    │ 2S pack
                                              (VAC2)                    │                HY2120-AB, BQ29209   J4.2 ─┤ mid-tap
                                                                       SYS ─ TPS62933F ─ 5.17 V ─ interface         │
                                                                             500 kHz FCCM     GND (P−) ─ Q1/Q2 ─ J4.3 ─┘
@@ -53,7 +53,7 @@ path.
 
 ### USB-C — CH224A
 
-U4, a CH224A, is a strap-configured USB PD sink. It handles CC only; it has no
+U2, a CH224A, is a strap-configured USB PD sink. It handles CC only; it has no
 switch in the power path and no connection to the I2C bus.
 
 | Pin | Connection |
@@ -79,11 +79,11 @@ DP and DM are left open. USB D+ and D− run from the receptacle straight to the
 interface connector and touch no part on this board. SBU1 and SBU2 are
 unconnected.
 
-There is no sink switch. The receptacle's VBUS goes directly to the Q4/Q6
+There is no sink switch. The receptacle's VBUS goes directly to the Q3/Q5
 ACFET/RBFET pair, so the charger sees 5 V first and 15 V once the contract is
 made. VAC1 senses the receptacle side.
 
-The input TVS (U1) sits on VBUS at the receptacle. Its job is hot-plug ringing:
+The input TVS (D2, SMF18A) sits on VBUS at the receptacle. Its job is hot-plug ringing:
 cable inductance against the input capacitance overshoots toward twice the bus
 voltage on insertion. Receptacle bulk is 4.7 µF 25 V plus 2 × 100 nF, with C17
 (1 µF 50 V) at the CH224A.
@@ -94,15 +94,12 @@ shell directly to ground if an enclosure needs it.
 
 ### Auxiliary DC — V_EXT
 
-J2, a 2-pin JST-XH, 5–18 V, with its own input TVS (U3) and 4.7 µF 25 V +
+J2, a 2-pin JST-XH, 5–18 V, with its own input TVS (D4, SMF18A) and 4.7 µF 25 V +
 2 × 100 nF. It feeds VAC2 through its own ACFET/RBFET pair.
 
-The 18 V ceiling is set by the input TVS standoff: 18 V for the TVS1800, the
-lower of the two permitted parts. Fitting the TVS2200 only (22 V standoff)
-raises the ceiling to 20 V, which is then set by the 25 V input capacitors.
-A solar panel's open-circuit voltage rises roughly 0.3 %/°C below 25 °C, so a
-panel rated near 15.9 V Voc reaches about 18 V at −20 °C (about 17.5 V Voc for
-the 20 V ceiling).
+The 18 V ceiling is set by the SMF18A's 18 V standoff. A solar panel's
+open-circuit voltage rises roughly 0.3 %/°C below 25 °C, so a panel rated near
+15.9 V Voc reaches about 18 V at −20 °C.
 
 **Solar MPPT** is a BQ25798 feature controlled over I2C: with MPPT enabled, the
 charger periodically pauses to sample the panel's open-circuit voltage and sets
@@ -117,9 +114,9 @@ the only reverse-polarity element on this input.
 
 ### Dual-input selection
 
-Each input has a back-to-back AON7544 pair: Q4/Q6 on USB, driven by ACDRV1
-through R19; Q5/Q7 on V_EXT, driven by ACDRV2 through R20. Each pair has a 15 V
-gate-clamp zener (D3, D4) and a 300 Ω gate resistor. VAC1 and VAC2 sense the
+Each input has a back-to-back AON7544 pair: Q3/Q5 on USB, driven by ACDRV1
+through R16; Q4/Q6 on V_EXT, driven by ACDRV2 through R17. Each pair has a 15 V
+gate-clamp zener (D5, D6) and a 300 Ω gate resistor. VAC1 and VAC2 sense the
 input side of each pair. The charger selects between them internally with no
 host involvement.
 
@@ -127,22 +124,22 @@ host involvement.
 
 ## Charger — BQ25798
 
-U6. Buck-boost, so the same part charges 2S from a negotiated 15 V (buck) or a
+U4. Buck-boost, so the same part charges 2S from a negotiated 15 V (buck) or a
 plain 5 V source (boost). Its integrated NVDC power path supplies SYS from the
 input whenever one is present, which is how USB powers the tracker regardless of
 pack state.
 
 | Pin | Setting | Result |
 |---|---|---|
-| PROG | R28, 8.2 kΩ 1 % | 2S, 750 kHz |
-| TS | R29 5.1 kΩ from REGN, R27 30 kΩ to GND, TH1 on the pack | JEITA charge qualification |
-| BATP | R26, 100 Ω to BAT | battery sense |
-| ILIM_HIZ | R24, 0 Ω to REGN (R25 open) | input-current clamp ≈ 5 A, so the 3 A POR default governs |
-| /CE | R23 100 kΩ to GND; R17 100 kΩ from BQ29209 OUT | charging enabled unless the secondary over-voltage trips |
+| PROG | R30, 8.2 kΩ 1 % | 2S, 750 kHz |
+| TS | R26 5.1 kΩ from REGN, R24 30 kΩ to GND, TH1 on the pack | JEITA charge qualification |
+| BATP | R25, 100 Ω to PACK+ | battery sense, on the pack side of the ship FET |
+| ILIM_HIZ | R27, 0 Ω to REGN (R28 open) | input-current clamp ≈ 5 A, so the 3 A POR default governs |
+| /CE | R23 100 kΩ to GND; R19 100 kΩ from BQ29209 OUT | charging enabled unless the secondary over-voltage trips |
 | /QON | interface pin 12 | ship-mode exit (see Power control) |
-| STAT | D5, R30 1 kΩ from REGN | charge status |
+| STAT | D7, R29 1 kΩ from REGN | charge status |
 | D+/D− | not connected | no BC1.2 detection |
-| SDRV | C43, 1 nF | no external ship FET |
+| SDRV | Q8 gate | external ship FET (see Power control) |
 | /INT | not connected | |
 
 PROG sets the power-on defaults for 2S: **1 A charge current, 8.4 V charge
@@ -205,7 +202,7 @@ The HY2120-AB is a low-side protector. Its two AON7544 FETs sit in
 common-drain between **PACK− (B−)**, the pack's negative at J4 pin 3, and
 **GND (P−)**, the board ground. The discharge FET (Q1) has its source on B− and
 is driven by OD; the charge FET (Q2) has its source on P− and is driven by OC.
-Each gate has a 300 Ω series resistor and a 15 V zener (D1, D2) to its own
+Each gate has a 300 Ω series resistor and a 15 V zener (D1, D3) to its own
 source.
 
 Everything that measures the cells is referenced to B−: the HY2120-AB VSS and
@@ -219,7 +216,7 @@ The BQ25798 is referenced to P−.
 
 ### HY2120-AB — primary
 
-U2.
+U1.
 
 | Pin | Connection |
 |---|---|
@@ -248,17 +245,17 @@ applied. Verify at bringup that the BQ25798 precharges a pack in this state.
 
 ### BQ29209 — secondary over-voltage and balancing
 
-U5.
+U3.
 
 | Pin | Connection | Notes |
 |---|---|---|
-| VDD | R16 100 Ω from PACK+, C25 100 nF to B− | datasheet nominal |
+| VDD | R18 100 Ω from PACK+, C25 100 nF to B− | datasheet nominal |
 | VC2 | R12 1 kΩ from PACK+, C22 100 nF to VC1 | input filter, datasheet nominal |
 | VC1 | R13 1 kΩ from the mid-tap, C23 100 nF to B− | input filter, datasheet nominal |
 | VC1_CB | R14 120 Ω from the mid-tap | sets balance current |
 | CD | C24 220 nF to B− | delay ~2 s (9 s/µF nominal; 1.2–3.0 s over temperature) |
-| OUT | R17 100 kΩ to /CE | /CE has R23 100 kΩ to P− |
-| /CB_EN | R18 1 MΩ to PACK+; Q3 2N7002 to B− | see below |
+| OUT | R19 100 kΩ to /CE | /CE has R23 100 kΩ to P− |
+| /CB_EN | R20 1 MΩ to PACK+; Q7 2N7002 to B− | see below |
 | GND, EP | B− | |
 
 **OUT → /CE.** OUT drives high to 6–9.5 V on an over-voltage trip. The
@@ -273,7 +270,7 @@ nominal, 5–15 mA, the most the internal switch supports. It starts at a nomina
 30 mV mismatch (17–45 mV) and stops at nominal 0 mV.
 
 **Balance enable.** /CB_EN is active low. A 1 MΩ pull-up to PACK+ holds
-balancing off. Q3, a 2N7002 with its source on B−, pulls it low, gated from REGN
+balancing off. Q7, a 2N7002 with its source on B−, pulls it low, gated from REGN
 through R21 10 kΩ with R22 100 kΩ gate-to-source. REGN exists only while an input
 is present, so balancing runs only when the board is plugged in. It never runs on
 battery, so it cannot drain a stored pack. The gate pulldown goes to the FET's
@@ -285,7 +282,7 @@ precharge violates that briefly; this is accepted.
 ### Fuse
 
 F1, AEM MF2410F2.000TM, 2410, 2 A, 250 V, 100 A interrupting, in PACK+ between
-J4 pin 1 and the charger's BAT pins. Nominal I²t 3.0 A²s, cold resistance 38 mΩ.
+J4 pin 1 and PACK+, on the pack side of the ship FET. Nominal I²t 3.0 A²s, cold resistance 38 mΩ.
 Pack current is about 1 A worst case, discharging at the converter's ~6.1 V
 cutoff or charging at the default.
 
@@ -385,11 +382,16 @@ foldback.
 There is no hardware power switch. Whenever SYS is above the EN threshold, the
 output is on.
 
-Off is the BQ25798's ship mode: an I2C command opens the internal BATFET, so
-SYS and the TPS62933F input collapse together and the pack sees only ship-mode
-leakage. /QON low or an input plug-in exits it. No latch, switch or always-on
-rail is needed, and nothing on this board draws from the pack in the off state
-except the charger and the two cell protectors (BQ29209 3 µA typical).
+Off is the BQ25798's ship mode: an I2C command opens the BATFET, and SDRV turns
+off Q8, an external AON7544 ship FET between PACK+ (drain) and the charger's BAT
+pins (source). SYS and the TPS62933F input collapse together, and the charger is
+disconnected from the pack. /QON low or an input plug-in exits it. No latch,
+switch or always-on rail is needed, and nothing on this board draws from the
+pack in the off state except the two cell protectors (BQ29209 3 µA typical) and
+Q8's leakage.
+
+BATP senses through R25 on the PACK+ side of Q8, so the charger reads the pack
+itself rather than the node behind the ship FET.
 
 On the tracker side, /QON is driven by a button to GND through one half of a
 Schottky pair, never directly by a GPIO. An unpowered GPIO's ESD clamp holds the
@@ -491,15 +493,15 @@ charge sees both converters running.
 | Charger | BQ25798RQMR | C2876593 |
 | PD sink | CH224A | C42459160 |
 | Output converter | TPS62933FDRLR | C5219272 |
-| Input and protection FETs | AON7544, Alpha & Omega | C315567 |
+| Input, protection and ship FETs | AON7544, Alpha & Omega | C315567 |
 | Primary protector | HY2120-AB | C168776 |
 | Secondary protector and balancer | BQ29209DRBR | C139352 |
 | Balance-enable switch | 2N7002 | C8545 |
 | Pack fuse | AEM MF2410F2.000TM, 2 A | C83797 |
 | Pack connector | JST S3B-XH-A, right-angle | hand-fitted |
-| Input TVS (U1, U3) | TVS2200DRVR or TVS1800DRVR, Texas Instruments only | C523793 / C2649846 |
+| Input TVS (D2, D4) | SMF18A, SOD-123FL | C19077512 |
 | Gate clamps | BZT52C15 | C19077412 |
-| Charger inductor | 2.2 µH, FXL0650-2R2-M | C475528 |
+| Charger inductor | 2.2 µH, APV APH0630T2R2M | C5349701 |
 | Converter inductor | 8.2 µH, FXL0650-8R2-M | C475529 |
 | Converter output capacitors | 47 µF 10 V 1206 | C96123 |
 | ID resistor | 1.0 kΩ 1 % | C21190 |
@@ -509,15 +511,12 @@ charge sees both converters running.
 | Shield frame (H5) | Leader Tech SMS-457F | none — Mouser 861-SMS-457F |
 
 Use the Alpha & Omega AON7544 only; other manufacturers' parts listed under the
-same number are not equivalents.
-
-The input TVS is either TI part; both are the DRV package on the same footprint.
-Part-number copies from other manufacturers (ElecSuper, Maxinmicro, Leiditech)
-are not equivalents.
+same number are not equivalents. This covers all six input and protection FETs
+and the ship FET.
 
 **Hand-fitted after assembly**, DNP in the assembly BOM: J2, J3, J4, TH1 and H5.
 
-**Not fitted:** R25 (ILIM_HIZ position marked OPEN) and JP1 (solder jumper,
+**Not fitted:** R28 (ILIM_HIZ position marked OPEN) and JP1 (solder jumper,
 open).
 
 ---

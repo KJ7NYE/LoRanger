@@ -44,8 +44,8 @@ with or endorsed by BenMakesEverything.
 
 Modified by KJ7NYE. First modified 2026-10-12.
 
-Retained from the upstream design: the BQ25798 charger, the TPS25730S USB PD
-sink and the dual-input path topology.
+Retained from the upstream design: the BQ25798 charger and the dual-input path
+topology.
 
 Changes from the upstream design:
 
@@ -53,12 +53,14 @@ Changes from the upstream design:
   variable-output buck-boost stage.
 - Replaced the output with a fixed ~5.17 V TPS62933F buck converter.
 - Strapped the BQ25798 for 2S, 1 A charge, 8.4 V charge voltage.
-- Set the TPS25730S sink window to 5–15 V at 3 A.
+- Replaced the TPS25730S USB PD sink with a strap-configured CH224A requesting
+  15 V.
 - Changed the input-path FETs to Alpha & Omega AON7544.
 - Added per-cell protection (HY2120-AB with low-side cutoff FETs), secondary
   over-voltage protection and cell balancing (BQ29209), and a 2 A pack fuse,
   for use with unprotected 2S packs.
-- Added INA226 pack-current telemetry and a TPS70933 local 3.3 V rail.
+- Added an external ship FET on the charger's SDRV output.
+- Used SMF18A input TVS diodes on both inputs.
 - Replaced the interface with the LoRanger 2 × 6 connector, passing USB D+/D−
   through to the tracker, with a CARRIER_ID resistor and /QON power-on line.
 
@@ -66,7 +68,8 @@ Record each later release below with its date and a summary of changes.
 
 | Date | Revision | Changes |
 |---|---|---|
-| 2026-10-12 | 1 | Initial derivative design, as listed above |
+| 2026-10-12 | 1 | Initial derivative design |
+| 2026-12-04 | 1.1 | External ship FET on SDRV; BATP sensed at PACK+; SMF18A input TVS; aux input limit 18 V |
 
 ---
 

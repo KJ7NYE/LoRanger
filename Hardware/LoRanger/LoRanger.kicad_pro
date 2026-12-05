@@ -78,6 +78,10 @@
       ],
       "drc_exclusions": [
         [
+          "courtyards_overlap|106315000|87390000|37fc5b5f-792d-426e-9486-647f892d076b|b8be93f3-ebc9-4779-858c-1024132b4351",
+          "Both hand isntalled parts so not a concenr"
+        ],
+        [
           "items_not_allowed|119770000|144770000|fdc4f39a-70ff-4a6d-b9ff-2f028a54972a|00000000-0000-0000-0000-000000000000",
           ""
         ],
@@ -315,7 +319,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "Rev2"
+      "sch_revision": "2.1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -1300,7 +1304,7 @@
           "show": false
         }
       ],
-      "filter_string": "",
+      "filter_string": "D1",
       "group_symbols": true,
       "include_excluded_from_bom": true,
       "name": "",

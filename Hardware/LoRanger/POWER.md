@@ -6,8 +6,8 @@ design.
 
 Read this before connecting anything to J3.
 
-**Status:** production release; first run of 5 ordered. The tracker
-carries no battery management, no USB-C receptacle and no input mux. See
+**Revision 2.1.** The tracker carries no battery management, no USB-C
+receptacle and no input mux. See
 [Why the power lives off-board](#why-the-power-lives-off-board).
 
 **Ref designators move between netlist exports.** Connector, button, jumper and
@@ -19,24 +19,28 @@ netlist before citing it in a build note or bringup script.
 ## Overview
 
 ```
-J3 (2 × 6, from power board)
+J3 (2 × 8; power boards mate on pins 1–12)
   pins 1/2 ── V_SYS ─┬─ TLV75733 ── 3.3V ──────┬─ ESP32-S3, STK8328-C
-                     │                         ├─ main I2C pull-ups, TCA9517 VCCA
-                     │                         ├─ CARRIER_ID and power-button pull-ups
-                     │                         ├─ GPS VBAT (JP4)
-                     │                         └─ D2
+                     │                         ├─ main I2C pull-ups
+                     │                         ├─ power-button, reset, boot and AUX_RX pull-ups
+                     │                         └─ GPS VBAT (JP4)
                      │
                      ├─ TLV75733 ── 3.3V_GPS ──┬─ ATGM336H
-                     │                         └─ D3
+                     │   (IO36)                └─ D3
                      │
-                     ├─ TLV75733 ── 3.3V_QWIIC ┬─ J1 / J2 (expansion)
-                     │                         └─ TCA9517 VCCB/EN, expansion pull-ups
+                     ├─ TLV75733 ── 3.3V_QWIIC ┬─ J1 / J2 (expansion bus)
+                     │   (IO37)                ├─ expansion I2C pull-ups
+                     │                         └─ CARRIER_ID pull-up
                      │
-                     ├─ TLV75733 ── SD_SWPWR ─ microSD (Card1)
+                     ├─ TLV75733 ── SD_SWPWR ─── microSD (Card1), SPI and card-detect pull-ups
+                     │   (IO18)
                      │
-                     └─ SY6280 ── V_LORA ─────── E22-400M30S
+                     └─ SY6280 ──── V_LORA ───── E22-400M30S
+                         (IO35)
 
-  pins 5/6 ── USB D+/D− ─────────────────────── ESP32-S3 (IO20/IO19)
+  pins 5/6   ── USB D+/D− ───────────────────── ESP32-S3 (IO20/IO19)
+  pins 13/14 ── AUX_TX/AUX_RX ── 1 kΩ ───────── ESP32-S3 UART0 (TXD0/RXD0)
+  pins 15/16 ── ESP_RST / USRBTN ────────────── ESP32-S3 EN / IO0
 ```
 
 One input, five rails (MCU, GPS, Qwiic, microSD, radio). There is no battery, no
@@ -53,9 +57,10 @@ Power flows one way across J3. The tracker supplies nothing to the power board;
 the power board powers its own telemetry.
 
 The MCU rail is unconditionally enabled from V_SYS — there is no switch on the
-tracker. GPS and Qwiic are independently firmware-switched (`EN_PWR1`/`EN_PWR2`
-on IO36/IO37) for duty-cycling. The radio rail runs from V_SYS directly, not
-from 3.3V, and follows the MCU rail with no separate enable.
+tracker. GPS, Qwiic, microSD and radio are each firmware-switched (`EN_PWR1` on
+IO36, `EN_PWR2` on IO37, IO18, `EN_PWR3` on IO35), each with a 100 kΩ pulldown
+so the rail is off until firmware raises it. The radio rail runs from V_SYS
+directly, not from 3.3V.
 
 ### Why the power lives off-board
 
@@ -89,9 +94,12 @@ programmed. It needs a power board. See
 
 ## Input — J3, power-board interface
 
-2 × 6, 0.1" unshrouded pin header. The power board stacks directly, board to
+2 × 8, 0.1" unshrouded pin header. The power board stacks directly, board to
 board; there is no cabled option. Orientation is set by the asymmetric mounting
 pattern, not by a key.
+
+Portable power boards use a 2 × 6 connector on pins 1–12. Pins 13–16 carry the
+tracker's UART0, reset and boot lines for LoRanger Station.
 
 | Pin | Signal | Direction | Pin | Signal | Direction |
 |---|---|---|---|---|---|
@@ -101,8 +109,18 @@ pattern, not by a key.
 | 7 | GND | — | 8 | GND | — |
 | 9 | SDA | ↔ | 10 | SCL | ↔ |
 | 11 | CARRIER_ID | in | 12 | /QON | out (button) |
+| 13 | AUX_TX | out | 14 | AUX_RX | in |
+| 15 | ESP_RST | in (open-drain) | 16 | USRBTN | in (open-drain) |
 
 V_SYS uses two pins to share the ~1 A peak. D+ and D− are adjacent and guarded by GND on pins 3/4 and 7/8.
+
+AUX_TX and AUX_RX pass through 1 kΩ series resistors. A 10 kΩ pull-up to the MCU
+rail holds AUX_RX idle with nothing on pins 13/14. ESP_RST and USRBTN are the
+tracker's own EN and IO0 nets, with their pull-ups and capacitors on the
+tracker; anything driving them from J3 must be open-drain.
+
+3.3V_QWIIC is not on J3. 3.3 V does not cross the interface in either
+direction.
 
 | Parameter | Value |
 |---|---|
@@ -146,11 +164,15 @@ flashed or reach the serial console.
 
 ### CARRIER_ID code table
 
-The tracker fits a 10 kΩ 1 % pull-up from CARRIER_ID (IO3, ADC1) to the MCU 3.3 V
-rail, plus 10 nF to ground at the pin. A power board identifies itself with one
-resistor from J3 pin 11 to GND — no I2C, no negotiation. An absent power board
-means an unpowered tracker, so the "no board" code exists only on a bench
-supply.
+The tracker fits a 10 kΩ 1 % pull-up from CARRIER_ID (IO3, ADC1) to the
+switched 3.3V_QWIIC rail, plus 10 nF to ground at the pin. A power board
+identifies itself with one resistor from J3 pin 11 to GND — no I2C, no
+negotiation. An absent power board means an unpowered tracker, so the "no board"
+code exists only on a bench supply.
+
+The ID reads only with the Qwiic rail on; with it off the pull-up draws nothing.
+Firmware raises `EN_PWR2` at cold boot, waits about 5 ms, reads IO3 and caches
+the result.
 
 | Code | R to GND | V at IO3 (10 kΩ pull-up, 3.3 V rail) | Power board |
 |---|---|---|---|
@@ -162,7 +184,7 @@ supply.
 | ID6 | 7.5 kΩ | 1.41 V | unassigned |
 | ID7 | 10 kΩ | 1.65 V | unassigned |
 | ID8 | 13 kΩ | 1.88 V | unassigned |
-| ID9 | 18 kΩ | 2.12 V | unassigned |
+| ID9 | 18 kΩ | 2.12 V | LoRanger Station |
 | ID10 | 27 kΩ | 2.41 V | unassigned |
 | — | open | 3.30 V (full scale) | none (bench supply) |
 
@@ -185,7 +207,8 @@ case — telemetry powered, tracker off — is harmless: the bus has no pull-up
 source and the devices are open-drain.
 
 Telemetry is readable whenever the tracker runs. The Qwiic rail does not need to
-be on.
+be on. The main bus carries only the tracker's accelerometer and the power
+board; add-on devices are on the separate expansion bus.
 
 ### Power control — pin 12
 
@@ -217,11 +240,11 @@ triggers a system power reset.
 | Rail | Source | Loads |
 |---|---|---|
 | V_SYS (`+5V`) | J3 pins 1/2 | four LDOs, radio load switch |
-| 3.3V | TLV75733 | ESP32-S3, STK8328-C, main I2C pull-ups, TCA9517 VCCA, CARRIER_ID and power-button pull-ups, GPS VBAT via JP4, D2 |
+| 3.3V | TLV75733 | ESP32-S3, STK8328-C, main I2C pull-ups, power-button, reset, boot and AUX_RX pull-ups, GPS VBAT via JP4 |
 | 3.3V_GPS | TLV75733 | ATGM336H VCC and ON/OFF, D3 |
-| 3.3V_QWIIC | TLV75733 | J1 / J2 (expansion), TCA9517 VCCB and EN, expansion I2C pull-ups |
+| 3.3V_QWIIC | TLV75733 | J1 / J2 (expansion), expansion I2C pull-ups, CARRIER_ID pull-up |
 | V_LORA | SY6280 from V_SYS | E22-400M30S |
-| SD_SWPWR | TLV75733 from V_SYS | microSD socket (Card1), SPI pull-ups, 10 kΩ bleeder |
+| SD_SWPWR | TLV75733 from V_SYS | microSD socket (Card1), SPI and card-detect pull-ups, 10 kΩ bleeder |
 
 **PS ref-to-rail mapping has shifted across netlist exports** — verify against
 the current netlist before using one in a build note.
@@ -247,17 +270,13 @@ The MCU rail is unconditionally enabled from V_SYS. GPS and Qwiic are
 independently firmware-switched via `EN_PWR1` (IO36) and `EN_PWR2` (IO37), each
 with a 100 kΩ pulldown so the rail is off until firmware raises it.
 
-### Expansion bus isolation
+### Expansion bus
 
-J1 and J2 sit on a separate I2C segment behind a TCA9517 repeater. Its A side
-is the main bus (VCCA on the MCU rail); its B side is the expansion segment
-(VCCB and EN on 3.3V_QWIIC), with its own 2.2 kΩ pull-ups to the Qwiic rail.
-
-The TCA9517's logic and I/O run from VCCB. When IO37 drops the Qwiic rail, the
-whole repeater is unpowered, its pins go high-impedance, and the expansion
-segment sits at 0 V with its devices. The main bus stays up for the STK8328-C and
-the power board, and nothing back-feeds the expansion devices through SDA/SCL.
-Firmware sees one bus on IO40/IO41 whenever the Qwiic rail is on.
+J1 and J2 are on their own I2C bus, IO5 (SDA_EXT) and IO1 (SCL_EXT), with
+2.2 kΩ pull-ups to 3.3V_QWIIC. Nothing else is on it. When IO37 drops the Qwiic
+rail, the expansion devices and their pull-ups go down together, and the main
+bus stays up for the STK8328-C and the power board. A hung or shorted add-on
+stops only the expansion bus.
 
 ### Rail-switching rules for firmware
 
@@ -270,9 +289,16 @@ held high into an unpowered rail powers the device through its ESD diodes.
 - **microSD.** Before dropping IO18, set the SD SPI pins to input or drive them
   low. Otherwise the card and its pull-ups are fed through the bus, and the
   power cycle that recovers a hung card does not happen.
-- **Qwiic.** No rule. The TCA9517 isolates the expansion segment in hardware.
+- **microSD card detect.** Read IO17 only after raising IO18; with the rail off
+  it reads low. Keep IO17 a plain input — its internal pull-up would back-feed
+  SD_SWPWR through the card-detect pull-up.
+- **Qwiic.** Before dropping `EN_PWR2`, set IO1 and IO5 to input with no
+  internal pull-up.
+- **Radio.** Before dropping `EN_PWR3` (IO35), set IO9–IO14, IO21, IO47 and
+  IO48 low or to input so the E22 is not powered through its I/O. After raising
+  it, wait for BUSY low and run a full SX1268 init.
 
-Rail switching is fork-only code, so upstream firmware is unaffected.
+Rail switching lives in the board definition and fork code.
 
 **Output capacitance limits.** Verify effective COUT against the regulator
 datasheet before changing bulk on any rail. The Qwiic rail is the one to watch:
@@ -296,19 +322,23 @@ the guarantee.
 
 The SY6280's 3.9 kΩ ISET resistor sets a nominal 1.74 A limit with ±25 %
 tolerance, so 1.31–2.18 A. The low corner clears the module's transmit transient
-with margin. Its enable is hardwired to 3.3 V: the radio rail follows the main
-rail with no firmware involvement.
+with margin.
 
-What the switch buys, given it never switches: a 1.74 A fault limit (the radio's
-only over-current protection), inrush control into roughly 30 µF of local bulk,
-and reverse blocking with no body diode so V_LORA cannot back-feed V_SYS on
-shutdown. It costs 80 mΩ, or 52 mV at a 650 mA transmit burst.
+Its enable is IO35 (`EN_PWR3`) with a 100 kΩ pulldown (R19). The radio is off
+through reset and boot, in deep sleep (the pin goes high-impedance) and with the
+MCU dead. Firmware raises it at startup.
+
+The switch also gives a 1.74 A fault limit (the radio's only over-current
+protection), inrush control into roughly 30 µF of local bulk, and reverse
+blocking with no body diode so V_LORA cannot back-feed V_SYS on shutdown. It
+costs 80 mΩ, or 52 mV at a 650 mA transmit burst.
 
 ### SD_SWPWR
 
 A fourth TLV75733 instance, fed from V_SYS. Enable is IO18 with a 100 kΩ
 pulldown, so the card is unpowered until firmware raises it. A 10 kΩ ×4 array
-pulls up the four SD SPI lines to SD_SWPWR.
+pulls up the four SD SPI lines to SD_SWPWR, and the card-detect pull-up is on
+the same rail, so nothing on the socket draws while it is off.
 
 **SD cards lock up, and a power cycle is the only recovery.** Without
 independent enable, a hung card takes the board down with it. A shorted or
@@ -323,18 +353,18 @@ least 0.5 s before re-enabling. The bleeder draws 0.33 mA while the rail is on.
 ## Quiescent draw
 
 With no power board the tracker is unpowered. The figures below are what a
-power board supplies whenever its output is on and firmware has GPS, Qwiic and
-microSD switched off:
+power board supplies whenever its output is on and firmware has GPS, Qwiic,
+microSD and radio switched off:
 
 | Load | Current at 5.17 V |
 |---|---|
 | MCU LDO active | 25 µA typ |
 | GPS, Qwiic and microSD LDOs, all off | ~1 µA total |
-| TCA9517 | 0 (unpowered with the Qwiic rail) |
-| **Total** | **~26 µA** |
+| SY6280, off | <1 µA |
+| **Total** | **~27 µA** |
 
-Roughly 0.6 mAh per day, excluding the ESP32-S3, GPS backup and E22 sleep
-currents. Storage draw is a power-board concern: the 2S power board's ship mode
+Roughly 0.65 mAh per day, excluding the ESP32-S3 and GPS backup currents. The
+E22 is unpowered with its rail off. Storage draw is a power-board concern: the 2S power board's ship mode
 disconnects the pack and the tracker with it.
 
 ---
@@ -353,7 +383,7 @@ a failure mode that has no other mitigation.
 | Peak current | ≥1 A | transmit burst plus system plus Qwiic allowance |
 | Transient response | 800 mA steps | E22 transmit is pulsed at packet rate |
 | Local bulk | at the regulator output | the interface is inductance the tracker cannot damp |
-| Connector | 2 × 6, 0.1" female socket, stacked; mounting pattern matching the tracker's | pinout as in [Input](#input--j3-power-board-interface) |
+| Connector | 2 × 6, 0.1" female socket on tracker J3 pins 1–12, stacked; mounting pattern matching the tracker's | pinout as in [Input](#input--j3-power-board-interface) |
 
 ### Functional
 
@@ -367,6 +397,8 @@ a failure mode that has no other mitigation.
   supply, live whenever the output is on. See
   [Power-board telemetry](#power-board-telemetry).
 - **I2C.** Fit no pull-ups. State any I2C addresses used.
+- **Pins 13–16.** Leave them unconnected, and keep parts clear of the two extra
+  header positions.
 
 ### Safety
 
@@ -424,19 +456,17 @@ No fuel gauge, no temperature sensor, no supply sense. The rail is always the
 power board's regulated ~5 V; pack and input state come from the power board
 over I2C. The STK8328-C accelerometer is the only on-board I2C device.
 
+### CARRIER_ID needs the Qwiic rail
+
+The CARRIER_ID pull-up is on the switched Qwiic rail, so the ID reads only with
+that rail on. Firmware reads it once at cold boot and caches it.
+
 ### No USB ESD protection
 
 D+ and D− run from the power board's receptacle to the ESP32-S3 with no ESD
 array on either board. This is consistent with the SparkFun Thing Plus lineage
 this board derives from and with most ESP32 development boards. The risk is real
 but low-consequence: a damaged PHY typically still boots and beacons.
-
-### Expansion-bus restrictions
-
-The TCA9517's B side holds a buffered low of about 0.5 V. It cannot drive
-another static-offset buffer or a device with rise-time accelerators, so Qwiic
-boards that carry their own I2C buffer, isolator or accelerator do not work on
-J1/J2. Ordinary sensors and displays do.
 
 ### No switching regulators, so no direct solar or vehicle input
 
@@ -452,8 +482,9 @@ Test points are listed in
 [TRACKER_DESIGN.md](TRACKER_DESIGN.md#test-points).
 
 1. **Rails at idle.** 5.17 V on J3 pins 1/2. Confirm V_SYS, the 3.3 V rails
-   (GPS, Qwiic and microSD only with their enables high), and V_LORA ≈ 5.1 V.
-2. **Hot-plug ring.** Scope V_SYS at TP2 while stacking a powered power
+   (GPS, Qwiic and microSD only with their enables high), and V_LORA ≈ 5.1 V
+   with IO35 high.
+2. **Hot-plug ring.** Scope V_SYS at J3 pin 1 while stacking a powered power
    board. Overshoot must stay well under
    5.5 V.
 3. **Hot-unplug.** Scope V_SYS while pulling J3 under load and confirm a clean
@@ -463,20 +494,26 @@ Test points are listed in
    inadequate, not the tracker.
 5. **GPS rail isolation.** Confirm 3.3V_GPS holds during a transmit burst and
    during WiFi AP mode, with `EN_PWR1` high.
-6. **GPS/Qwiic independent switching.** Confirm `EN_PWR1` and `EN_PWR2`
-   independently gate their rails while the MCU rail stays up.
-7. **Rail-off back-power.** With firmware's rail-off sequence, confirm 3.3V_GPS
-   and SD_SWPWR fall to 0 V and stay there, and that D3 stays dark.
+6. **Independent switching.** Confirm `EN_PWR1`, `EN_PWR2`, IO18 and
+   `EN_PWR3` each gate their own rail while the MCU rail stays up.
+7. **Rail-off back-power.** With firmware's rail-off sequence, confirm
+   3.3V_GPS, 3.3V_QWIIC, SD_SWPWR and V_LORA fall to 0 V and stay there, and
+   that D3 stays dark.
 8. **USB through the power board.** Flash the ESP32-S3 and open the serial
    console through the power board's USB-C receptacle.
 9. **Power-board telemetry.** Read the power board's I2C devices with the Qwiic
    rail off.
-10. **Expansion isolation.** With the Qwiic rail off, confirm 3.3V_QWIIC and the
+10. **Expansion bus.** With the Qwiic rail off, confirm 3.3V_QWIIC and the
     J1/J2 SDA/SCL lines sit at 0 V while the main bus idles high. With it on,
-    confirm a device on J1 enumerates and the B-side low is about 0.5 V.
-11. **CARRIER_ID.** Confirm the IO3 reading decodes the fitted power board.
+    confirm a device on J1 enumerates on IO5/IO1.
+11. **CARRIER_ID.** With the Qwiic rail on, confirm the IO3 reading decodes the
+    fitted power board.
 12. **Power button.** Confirm SW2 turns the power board on and IO4 reads the
     press. Command power-off and confirm the board stays off.
+13. **Radio rail in deep sleep.** Enter deep sleep and confirm V_LORA falls to
+    0 V.
+14. **UART0 on J3.** With a USB-serial adapter on pins 13/14, confirm the
+    console. Confirm pin 14 idles high with nothing connected.
 
 ---
 
@@ -489,9 +526,11 @@ Test points are listed in
 | Radio rail current limit | 3.9 kΩ → 1.74 A nominal, 1.31–2.18 A |
 | microSD pull-ups | 10 kΩ ×4 array, on SD_SWPWR |
 | microSD bleeder | 10 kΩ to GND |
-| CARRIER_ID pull-up | 10 kΩ 1 %, to MCU 3.3 V, 10 nF at IO3 |
+| CARRIER_ID pull-up | 10 kΩ 1 %, to 3.3V_QWIIC, 10 nF at IO3 |
+| Card-detect pull-up | 10 kΩ, to SD_SWPWR |
 | Main I2C pull-ups | 2.2 kΩ, on MCU 3.3 V |
 | Expansion I2C pull-ups | 2.2 kΩ, on 3.3V_QWIIC |
 | Power-button sense | IO4, 10 kΩ to MCU 3.3 V, 1 µF |
-| Rail enable pulldowns | 100 kΩ (GPS, Qwiic, microSD) |
+| UART0 on J3 | 1 kΩ series on TX and RX; 10 kΩ AUX_RX pull-up to MCU 3.3 V |
+| Rail enable pulldowns | 100 kΩ (GPS, Qwiic, microSD, radio) |
 | V_SYS input cap | 10 µF 25 V, at J3 |

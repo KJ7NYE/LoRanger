@@ -5,9 +5,9 @@ component values, layout and test points. What the board does and how to use it
 is in [TRACKER.md](TRACKER.md). The power path, rails and power-board
 requirements are in [POWER.md](POWER.md), along with bench verification.
 
-**Ref designators move between netlist exports.** Refs below match the
-2026-10-31 netlist; verify against the netlist before citing one in a build note
-or bringup script.
+**Ref designators move between netlist exports.** Refs below match the Rev 2.1
+schematic; verify against the netlist before citing one in a build note or
+bringup script.
 
 ---
 
@@ -21,9 +21,8 @@ or bringup script.
 | GPS antenna | Pulse W3011 | C6604735 | chip antenna |
 | Regulators | TLV75733PDBVR | C485517 | MCU, GPS, Qwiic, microSD rails |
 | Radio load switch | SY6280AAC | C55136 | V_LORA |
-| Accelerometer | Sensortek STK8328-C | C49230199 | I2C |
-| I2C repeater | TCA9517DR | C182421 | isolates the expansion segment |
-| Power-button steering | BAT54C (Nexperia BAT54C-QR) | C7507567 | common cathode |
+| Accelerometer | Sensortek STK8328-C | C49230199 | I2C, LGA-12 2 × 2 mm |
+| Power-button steering | BAT54C (Nexperia BAT54C,215) | C37704 | common cathode |
 | microSD socket (Card1) | Hroparts TF-01A | C91145 | card detect |
 | Qwiic | JST SM04B-SRSS-TB | C160404 | right angle |
 | Buttons | SHOU HAN TS24CA | C393942 | SMD |
@@ -51,6 +50,9 @@ whole run to Standard PCBA.
 | **USB (from J3 pins 5/6)** | | |
 | USB D− | IO19 | 13 |
 | USB D+ | IO20 | 14 |
+| **UART0 (J3 pins 13/14)** | | |
+| AUX_TX (TXD0), through R23 1 kΩ | TXD0 / IO43 | 37 |
+| AUX_RX (RXD0), through R24 1 kΩ | RXD0 / IO44 | 36 |
 | **LoRa (E22-400M30S, SPI)** | | |
 | SCK | IO14 | 22 |
 | PICO (MOSI) | IO13 | 21 |
@@ -71,30 +73,28 @@ whole run to Standard PCBA.
 | CS (DAT3) | IO6 | 6 |
 | Card detect | IO17 | 10 |
 | Power enable | IO18 | 11 |
-| **I2C (main bus)** | | |
+| **I2C, main bus** | | |
 | SDA | IO40 | 33 |
 | SCL | IO41 | 34 |
+| **I2C, expansion bus (J1/J2)** | | |
+| SDA_EXT | IO5 | 5 |
+| SCL_EXT | IO1 | 39 |
 | **Accelerometer (STK8328-C)** | | |
 | INT1 (wake, RTC-capable) | IO2 | 38 |
 | INT2 (inactivity) | IO42 | 35 |
 | **Power switching** | | |
 | GPS rail enable (`EN_PWR1`) | IO36 | 29 |
 | Qwiic rail enable (`EN_PWR2`) | IO37 | 30 |
+| Radio rail enable (`EN_PWR3`) | IO35 | 28 |
 | **Other** | | |
-| User / BOOT button | IO0 | 27 |
+| User / BOOT button, J3 pin 16 | IO0 | 27 |
+| Status LED (`PWR_LED`) | IO8 | 12 |
 | Carrier ID | IO3 | 15 |
 | Power button sense (`~PWRBTN`, RTC-capable) | IO4 | 4 |
-| Reset | EN | 3 |
+| Reset, J3 pin 15 | EN | 3 |
 
-Unused and available: **IO1, IO5, IO8, IO35, IO45, IO46, TXD0, RXD0.**
-
-IO45 and IO46 are strapping pins — avoid unless you understand the boot
-implications.
-
-Of the free pins, **IO1, IO5 and IO8 are ADC1 channels** and RTC-capable. ADC2
-shares hardware with the WiFi radio and cannot be read while WiFi is active, so
-ADC1 pins are the scarce resource. IO2, IO3 and IO4 are also ADC1 but are taken
-by the accelerometer interrupt, Carrier ID and the power button.
+Unused: **IO45 and IO46**. Both are strapping pins; avoid them unless you
+understand the boot implications.
 
 Schematic and layout use PICO/POCI nomenclature. Firmware macros may retain the
 legacy MOSI/MISO names internally.
@@ -102,7 +102,16 @@ legacy MOSI/MISO names internally.
 ### Reset and boot
 
 EN has a 10 kΩ pull-up (R5) and 1 µF (C6) to ground, with SW1 to ground. IO0
-has a 10 kΩ pull-up (R8) and 100 nF (C9), with SW3 to ground.
+has a 10 kΩ pull-up (R8) and 100 nF (C9), with SW3 to ground. Both also run to
+J3 (pins 15 and 16), where LoRanger Station drives them open-drain only, so the
+networks are the same with or without a Station.
+
+### UART0
+
+TXD0 and RXD0 reach J3 pins 13/14 through 1 kΩ series resistors (R23, R24),
+which limit current if the far end is unpowered or miswired. R25 (10 kΩ) pulls
+AUX_RX up to the MCU 3.3 V rail at the J3 side of R24, so RXD0 idles high on
+portable power boards, which leave pins 13–16 unconnected.
 
 ---
 
@@ -114,7 +123,7 @@ because standard LoRa APRS uses SF12 and the LLCC68 only supports SF5–SF11.
 TXEN and RXEN are driven from GPIO (IO48/IO47). DIO2 is not connected. The
 module's ANT pad is not connected; the antenna is the module's own U.FL.
 
-The module runs from V_LORA, a load-switched copy of V_SYS. See
+The module runs from V_LORA, a load-switched copy of V_SYS enabled by IO35. See
 [POWER.md](POWER.md#v_lora) for the switch, its current limit and the voltage at
 the module pin.
 
@@ -169,14 +178,17 @@ SA0 is pulled to ground by default through JP1, a three-pad jumper bridged 1–2
 To select the other address, cut 1–2 and bridge 2–3. Take the two addresses
 from the STK8328-C datasheet and confirm at bringup.
 
+**Footprint.** The land pattern follows the datasheet: NSMD pads, 0.28 ×
+0.41 mm, 0.5 mm pitch, solder-mask openings 0.38 × 0.51 mm (0.05 mm expansion
+per side).
+
 **Decoupling.** Place C4 (100 nF) at U2's VS/VDDIO pins, on the same side as
 U2, with a short return to its ground pins.
 
 ### 6-DOF IMU — evaluated and deferred
 
-A gyro (6-DOF IMU) was evaluated in October 2026 and deferred on cost. The
-accelerometer covers the board's actual job: wake on motion and detect
-stillness.
+A gyro (6-DOF IMU) was evaluated and deferred on cost. The accelerometer covers
+the board's actual job: wake on motion and detect stillness.
 
 - **Most LGA-14 IMUs are Standard Only at JLCPCB**, so they cannot go on an
   Economic run. Confirmed Standard Only: LSM6DS3TR-C, LSM6DSL, LSM6DSOW,
@@ -188,14 +200,17 @@ stillness.
   TDK clone: different register map, CHIP_ID 0xA1, I2C address 0x36/0x37, and
   about 199 µA in accelerometer low-power mode. Unsuitable for always-on wake.
 - **Where a gyro or 9-DOF is needed**, add a breakout on the Qwiic port (J1). It
-  runs on the switched expansion rail and leaves the base board unchanged.
+  runs on the switched expansion rail and leaves the base board unchanged. An ST
+  IMU breakout can sit at 0x6A or 0x6B; on the expansion bus it does not share
+  a bus with the BQ25798.
 
 ---
 
 ## Power-board interface — J3
 
-2 × 6, 0.1" unshrouded pin header, through-hole, hand-fitted. The power board
-stacks directly; there is no cabled build.
+2 × 8, 0.1" unshrouded pin header, through-hole, hand-fitted. The power board
+stacks directly; there is no cabled build. Portable power boards carry a 2 × 6
+connector that mates on pins 1–12; pins 13–16 serve LoRanger Station.
 
 **Orientation comes from the mounting pattern.** There is no shroud or key, and
 no reverse protection on V_SYS. Place the mounting holes asymmetrically so the
@@ -204,13 +219,33 @@ stack cannot be assembled rotated 180°.
 C25 (10 µF 25 V) on V_SYS damps hot-plug ringing. Place it at J3, not at the
 regulators.
 
+| Pin | Signal | Tracker side |
+|---|---|---|
+| 1, 2 | V_SYS | `+5V` |
+| 3, 4, 7, 8 | GND | |
+| 5, 6 | USB D+, D− | IO20, IO19 |
+| 9, 10 | SDA, SCL | IO40, IO41, main bus |
+| 11 | CARRIER_ID | IO3 |
+| 12 | /QON | D1 anode |
+| 13 | AUX_TX | TXD0 through R23 |
+| 14 | AUX_RX | RXD0 through R24, R25 pull-up |
+| 15 | ESP_RST | EN |
+| 16 | USRBTN | IO0 |
+
+3.3V_QWIIC is not on J3.
+
 ### Carrier ID
 
 A resistance-coded identifier read on IO3 (ADC1), so firmware can identify the
-power board without I2C. R6 (10 kΩ 1 %) pulls up to the MCU 3.3 V rail — not
-the Qwiic rail, so ID reads with the Qwiic rail off — with C7 (10 nF) to ground
-at the pin. The power board fits one resistor to ground on pin 11. Code table in
-[POWER.md](POWER.md#carrier_id-code-table).
+power board without I2C. R6 (10 kΩ 1 %) pulls up to 3.3V_QWIIC, with C7 (10 nF)
+to ground at the pin. The power board fits one resistor to ground on pin 11.
+Code table in [POWER.md](POWER.md#carrier_id-code-table).
+
+The pull-up on the switched rail draws nothing (about 300 µA with ID1) while the
+Qwiic rail is off. Firmware raises `EN_PWR2` at cold boot, waits about 5 ms,
+reads IO3, and drops the rail again unless Qwiic is in use. Cache the ID in RTC
+memory so timer and motion wakes skip the read; the power board cannot change
+while the tracker stays powered.
 
 ### Power button
 
@@ -227,22 +262,23 @@ line. **Never drive pin 12 from a GPIO.** See
 
 ## I2C
 
-| Segment | Pull-ups | Rail | Devices |
-|---|---|---|---|
-| Main (IO40/IO41) | R2 SDA, R1 SCL, 2.2 kΩ | MCU 3.3 V | STK8328-C, power board, TCA9517 A side |
-| Expansion | R4 SDA, R3 SCL, 2.2 kΩ | 3.3V_QWIIC | J1, J2, TCA9517 B side |
+Two independent buses.
 
-The TCA9517 (U3) has VCCA on the MCU rail and VCCB and EN on 3.3V_QWIIC. Its
-logic runs from VCCB, so when IO37 drops the Qwiic rail the whole repeater is
-unpowered, its pins go high-impedance, and the expansion segment sits at 0 V
-with its devices while the main bus carries on. Firmware sees one bus whenever
-the Qwiic rail is on.
+| Bus | Pins | Pull-ups | Rail | Devices |
+|---|---|---|---|---|
+| Main | IO40 SDA, IO41 SCL | R2 SDA, R1 SCL, 2.2 kΩ | MCU 3.3 V | STK8328-C, power board |
+| Expansion | IO5 SDA_EXT, IO1 SCL_EXT | R4 SDA, R3 SCL, 2.2 kΩ | 3.3V_QWIIC | J1, J2 |
 
-The B side holds a buffered low of about 0.5 V, which is why expansion devices
-with their own buffer or accelerator do not work.
+The main bus carries only the accelerometer and the power board, so a faulty
+expansion device cannot hang telemetry or the power-off command. The expansion
+bus and its pull-ups sit on the switched Qwiic rail; with `EN_PWR2` low the
+whole segment is unpowered.
 
 Power boards fit no pull-ups. The 2S power board has one device on the main bus,
 the BQ25798 charger at 0x6B.
+
+Suggested firmware mapping: display and expansion on `Wire`, accelerometer and
+power board on `Wire1`. Verify against the upstream display code.
 
 ---
 
@@ -256,12 +292,13 @@ Powered from SD_SWPWR (PS3), enabled by IO18 with a 100 kΩ pulldown (R12).
 | SPI pull-ups | R10, 10 kΩ × 4 array, on CLK, CMD, DAT0 and DAT3, to SD_SWPWR |
 | Rail bulk | C24 10 µF + C20 100 nF |
 | Rail bleeder | R15, 10 kΩ to ground |
-| Card detect | DET to IO17, 10 kΩ (R9) pull-up to MCU 3.3 V |
+| Card detect | DET to IO17, 10 kΩ (R9) pull-up to SD_SWPWR |
 | DAT1, DAT2 | not connected |
 | Shell | pads 10–13 tied directly to ground; no AC coupling, no bond jumper |
 
-The pull-ups are on the switched rail so the card and its bus power down
-together. Rail-off sequencing for firmware is in
+The pull-ups, including card detect, are on the switched rail so the card and
+its bus power down together and nothing draws while the card is off. Card detect
+is valid only with the rail on. Rail-off sequencing for firmware is in
 [POWER.md](POWER.md#rail-switching-rules-for-firmware).
 
 ---
@@ -274,7 +311,7 @@ together. Rail-off sequencing for firmware is in
 | PS4 | TLV75733 | 3.3V_GPS | IO36 (`EN_PWR1`), R13 100 kΩ pulldown |
 | PS2 | TLV75733 | 3.3V_QWIIC | IO37 (`EN_PWR2`), R11 100 kΩ pulldown |
 | PS3 | TLV75733 | SD_SWPWR | IO18, R12 100 kΩ pulldown |
-| PS5 | SY6280AAC | V_LORA | tied to MCU 3.3 V; ISET R16 3.9 kΩ |
+| PS5 | SY6280AAC | V_LORA | IO35 (`EN_PWR3`), R19 100 kΩ pulldown; ISET R16 3.9 kΩ |
 
 Rail design, capacitance and current limits are in [POWER.md](POWER.md#rails).
 
@@ -284,8 +321,11 @@ Rail design, capacitance and current limits are in [POWER.md](POWER.md#rails).
 
 | LED | Part | Driven by | Series resistor | Disable |
 |---|---|---|---|---|
-| D2 | KT-0805G green | MCU 3.3 V | R14, 1 kΩ | JP2 |
+| D2 | KT-0805G green | IO8 (`PWR_LED`), active high | R14, 1 kΩ | JP2 |
 | D3 | KT-0805Y yellow | 3.3V_GPS, sinking into 1PPS | R17, 1 kΩ | JP3 |
+
+D2 shows firmware state (on, low power, sleep). It is dark in deep sleep and
+with the MCU unpowered. R14 can be raised to 2.2–4.7 kΩ for a dimmer LED.
 
 ---
 
@@ -312,18 +352,14 @@ the BOM and position files.
 
 | TP | Net |
 |---|---|
-| TP1 | GND |
-| TP2 | +5V (V_SYS) |
-| TP3 | 3.3V |
 | TP4 | 3.3V_GPS |
 | TP5 | 3.3V_QWIIC |
 | TP6 | V_LORA |
 | TP7 | SD_SWPWR |
 | TP8, TP9 | GPS_TX, GPS_RX |
-| TP10, TP11 | SCL, SDA (main I2C) |
 
-The voltage test points (TP2–TP7) are grouped together beside TP1 (GND), so
-every rail can be read against one ground with a meter.
+The switched rails (TP4–TP7) are grouped together. V_SYS, ground and the MCU
+3.3 V rail are reached at J3 and the mounting holes.
 
 The bench procedure using them is in
 [POWER.md](POWER.md#bench-verification).

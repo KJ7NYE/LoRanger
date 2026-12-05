@@ -1,0 +1,2 @@
+# Class overrides for bom_flags.py (REF class; class = assembled, hand-fit or no-part)
+H5  hand-fit   # shield mount (SMS-457F), ordered from Mouser

@@ -20,11 +20,12 @@ This board is derived from the
 [Pocket Lab Power Supply](https://github.com/BenMakesEverything/Pocket-Lab-Power-Supply)
 by BenMakesEverything, licensed under
 [CERN-OHL-S-2.0](https://github.com/BenMakesEverything/Pocket-Lab-Power-Supply?tab=CERN-OHL-S-2.0-1-ov-file#).
-The charger, USB PD sink and input-path topology come from that design.
+The charger and input-path topology come from that design.
 
 Changes from the original: the rotary encoder, display, ATtiny3216 controller
 and variable-output buck-boost stage are removed; the output is a fixed
-TPS62933F converter; the charger is strapped for 2S; the PD sink requests 15 V;
+TPS62933F converter; the charger is strapped for 2S; the USB PD sink is a CH224A
+requesting 15 V; an external ship FET is added;
 the input FETs are AON7544; per-cell protection, secondary over-voltage
 protection, balancing and a fuse are added for unprotected packs; and the
 interface is the LoRanger 2 × 6 connector with USB data passed through to the
@@ -104,14 +105,13 @@ All pack current flows through J4, so the board keeps pack current to about
 | Input | Connector | Range | Notes |
 |---|---|---|---|
 | USB-C | J1, USB-C receptacle | 5–15 V | Requests 15 V from a USB PD charger. A charger without a 15 V profile, or a plain 5 V source, still powers the board and charges more slowly. |
-| Auxiliary DC or solar | J2, JST-XH 2-pin | 5–18 V, **18 V maximum including panel open-circuit voltage**; 20 V on boards fitted with the TVS2200 | A regulated DC supply or a small solar panel. Not protected against automotive load dump or reversed polarity. |
+| Auxiliary DC or solar | J2, JST-XH 2-pin | 5–18 V, **18 V maximum including panel open-circuit voltage** | A regulated DC supply or a small solar panel. Not protected against automotive load dump or reversed polarity. |
 
 **Solar.** The charger has maximum power point tracking (MPPT) for a panel on
 the auxiliary input. MPPT is off at power-up and turned on by the tracker over
 I2C; without it the panel still charges, less efficiently. Choose a panel whose
 open-circuit voltage stays under 18 V at the coldest expected temperature: a
-rated Voc of about 15.9 V or less (about 17.5 V on boards fitted with the
-TVS2200). Typical "12 V" panels (Voc 21–22 V) are too high.
+rated Voc of about 15.9 V or less. Typical "12 V" panels (Voc 21–22 V) are too high.
 
 With both inputs present, the board picks one; nothing needs to be set. A 15 V
 USB PD charger charges fastest. A weak 5 V source is accepted and simply
@@ -169,8 +169,9 @@ The output is on whenever the board has power, with no switch:
 
 **Turning off** is a tracker command: the tracker puts the charger into ship
 mode over I2C, which disconnects the pack from the system and drops the output.
-Pack drain in ship mode is a few microamps — the charger plus the two cell
-protectors — suitable for storage.
+Ship mode also opens an external ship FET between the pack and the charger, so
+pack drain is a few microamps — the two cell protectors — suitable for
+storage.
 
 **Turning on** from ship mode: press the power button (pulls /QON to GND), or
 plug in USB or auxiliary power.
@@ -202,7 +203,9 @@ charging.
 
 ## Interface
 
-J3, a 2 × 6, 0.1" pin header.
+J3, a 2 × 6, 0.1" pin header. It mates on pins 1–12 of the tracker's 2 × 8 J3;
+the tracker's pins 13–16 (UART0, reset and boot, for LoRanger Station) are left
+unconnected.
 
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|
@@ -254,8 +257,7 @@ protection. The TVS absorbs short spikes (hot-plug ringing, ESD) but not an
 automotive load dump: when a vehicle battery disconnects with the alternator
 charging, the bus can rise to tens of volts for hundreds of milliseconds, far
 more energy than the TVS can dissipate. A vehicle's normal running voltage
-(about 14.4 V) is fine; the input is rated to 18 V, or 20 V on boards fitted
-with the TVS2200. Vehicle installations need a protected or pre-regulated feed.
+(about 14.4 V) is fine; the input is rated to 18 V. Vehicle installations need a protected or pre-regulated feed.
 There is no reverse-polarity protection on V_EXT: a reversed supply
 forward-biases the TVS, which survives a small panel's limited current but not
 a battery or stiff supply.

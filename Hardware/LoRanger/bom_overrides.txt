@@ -1,0 +1,3 @@
+# Class overrides for bom_flags.py (REF class; class = assembled, hand-fit or no-part)
+U1  hand-fit   # ESP32-S3-WROOM-1, fitted after JLC assembly
+U4  hand-fit   # E22-400M30S radio, fitted after JLC assembly
